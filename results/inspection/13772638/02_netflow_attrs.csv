@@ -1,0 +1,5 @@
+col,n_rows,n_missing,n_distinct
+dst_addr,186100,0,202
+dst_port,186100,0,832
+src_addr,186100,0,9
+src_port,186100,0,29154

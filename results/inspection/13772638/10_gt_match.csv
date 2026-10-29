@@ -1,0 +1,13 @@
+version,attack,node_type,n_uuid
+orthrus,Browser_Extension_Drakon_Dropper,file,8
+orthrus,Browser_Extension_Drakon_Dropper,netflow,4
+orthrus,Browser_Extension_Drakon_Dropper,subject,49
+orthrus,Firefox_Backdoor_Drakon_In_Memory,file,4
+orthrus,Firefox_Backdoor_Drakon_In_Memory,netflow,7
+orthrus,Firefox_Backdoor_Drakon_In_Memory,subject,47
+reapr,Browser_Extension_Drakon_Dropper,subject,42
+reapr,Firefox_Backdoor_Drakon_In_Memory,subject,81
+threatrace,all,file,7
+threatrace,all,netflow,25305
+threatrace,all,not_in_db,4
+threatrace,all,subject,42

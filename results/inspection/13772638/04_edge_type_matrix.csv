@@ -1,0 +1,16 @@
+operation,src_type,dst_type,n
+EVENT_RECVFROM,netflow,subject,14216098
+EVENT_READ,file,subject,8363322
+EVENT_OPEN,file,subject,6606629
+EVENT_READ_SOCKET_PARAMS,netflow,subject,3894694
+EVENT_WRITE,subject,file,3678040
+EVENT_RECVMSG,netflow,subject,3030523
+EVENT_SENDMSG,subject,netflow,2407595
+EVENT_SENDTO,subject,netflow,635486
+EVENT_CONNECT,subject,netflow,591943
+EVENT_UNLINK,subject,file,410061
+EVENT_CLONE,subject,subject,238489
+EVENT_WRITE_SOCKET_PARAMS,subject,netflow,176455
+EVENT_EXECUTE,file,subject,116621
+EVENT_MODIFY_FILE_ATTRIBUTES,subject,file,158
+EVENT_BOOT,subject,subject,3

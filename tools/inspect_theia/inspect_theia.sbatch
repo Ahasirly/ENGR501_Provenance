@@ -14,7 +14,8 @@
 # pg_env.sh (used unmodified), runs SELECT-only queries in read-only sessions, writes
 # aggregate CSVs to scratch, and deletes the database when the job exits.
 #   mkdir -p /scratch/ALLOCATION/USERNAME/engr501/logs
-#   sbatch tools/inspect_theia/inspect_theia.sbatch
+#   cd /scratch/ALLOCATION/USERNAME/engr501   # sbatch refuses /arc/home as cwd
+#   sbatch --time=03:00:00 /arc/home/USERNAME/coursework/ENGR501_Provenance/tools/inspect_theia/inspect_theia.sbatch
 set -uo pipefail
 
 REPO=${REPO:-/arc/home/USERNAME/coursework/ENGR501_Provenance}

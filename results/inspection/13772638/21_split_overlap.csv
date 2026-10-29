@@ -1,0 +1,16 @@
+combo,n_nodes
+test,603962
+train,341082
+unused,182707
+test+train+unused,44252
+test+train,19670
+val,16302
+test+unused,15323
+test+unused+val,13870
+train+unused,7975
+test+val,3134
+test+train+unused+val,950
+test+train+val,152
+unused+val,40
+train+val,37
+train+unused+val,25

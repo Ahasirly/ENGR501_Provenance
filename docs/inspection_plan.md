@@ -1,6 +1,9 @@
 # THEIA_E3 Read-Only Inspection Plan
 
-> **Status: prepared and reviewed, NOT yet executed.**
+> **Status: EXECUTED.** Job 13772638 COMPLETED in 15 min 27 s; all queries returned exit
+> code 0. Results are in `data_inspection.md`.
+>
+> Pre-run notes:
 >
 > - Allocation use is confirmed (2026-10-29).
 > - A concurrency-safety review of `pg_env.sh` and `inspect_theia.sbatch` passed: the job
@@ -55,8 +58,9 @@
 
 ```bash
 mkdir -p /scratch/ALLOCATION/USERNAME/engr501/logs
-cd /arc/home/USERNAME/coursework/ENGR501_Provenance
-sbatch --time=03:00:00 tools/inspect_theia/inspect_theia.sbatch
+# Sockeye refuses submissions from /arc/home: submit from scratch
+cd /scratch/ALLOCATION/USERNAME/engr501
+sbatch --time=03:00:00 /arc/home/USERNAME/coursework/ENGR501_Provenance/tools/inspect_theia/inspect_theia.sbatch
 ```
 
 ## Resources
