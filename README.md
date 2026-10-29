@@ -1,92 +1,138 @@
-# Comparing MLP and GraphSAGE for Anomaly Detection in System Provenance Graphs
+# MLP vs GraphSAGE on THEIA_E3
 
-ENGR 501 Deep Learning, UBC Okanagan. Course project (self-defined, 40% of course grade).
+ENGR 501 Deep Learning, UBC Okanagan. Dr. Ling Bai confirmed that workflow completeness
+and quality are the priority; high detection performance is not required.
 
-> **Status: Phase 1, implementation preparation.** The instructor (Dr. Ling Bai) has approved
-> the project. A read-only THEIA_E3 inspection job has been prepared but **not yet run**.
-> No model code, environment or results exist yet.
+**Status: paused at the user's request.** See [development checkpoint](docs/PROGRESS.md)
+for the saved state and exact resume sequence. Implementation is present. Dependency-free checks pass; PyTorch checks and
+real-data execution are pending environment setup and reviewed Slurm submissions. No
+model performance has been measured. Additional diversity queries are deferred, not a gate.
+THEIA_E3 only, two models only, 15-minute windows, no hyperparameter search or ablations.
 
-## Research question
+## Implemented comparison
 
-Does incorporating graph structural information improve anomaly detection performance
-compared with using node features alone?
+- **Features (355 dimensions):** node-type one-hot (3); path tokens (128 hash bins), command
+  tokens (128), remote address (64), remote port (32). SHA-256 hashing is deterministic;
+  each field block is L2-normalized. Case is preserved; missing values have explicit tokens.
+  No UUID, index, timestamp, degree, operation or label features. Local addresses/ephemeral
+  source ports are omitted. The encoding is stateless: no test vocabulary/statistics are fitted.
+- **MLP:** two 64-wide ReLU layers. **GraphSAGE:** two 64-wide mean-aggregation layers,
+  each combining a self linear map and neighbor linear map, followed by ReLU. Its adjacency
+  is binary, undirected, within one window, without self loops; no operation labels or
+  event multiplicities enter message passing. Only GraphSAGE constructs/uses adjacency.
+- **Shared objective:** predict each node's incident operation type from its own embedding using identical
+  `Linear(64,64) → ReLU → Linear(64,15)` heads and cross-entropy. The 15 operation classes
+  are fixed from the verified schema, not fitted to test labels. Each event supplies one
+  incident-operation target to each endpoint. The event loss averages the two endpoint
+  cross-entropies. Neither head sees the partner's attributes; only GraphSAGE sees graph
+  connectivity. This avoids both a trivial static-attribute copy task and a relational
+  input to the MLP. Both architectures learn the same benign operation distribution.
+- **Training:** benign-period windows only; Adam, identical seed/data order/configuration,
+  one update per window, event-weighted loss within each window, chunked incident-operation decoding.
+  Repeated `(src,dst,operation)` rows retain their event counts: compression preserves the
+  objective and maximum score exactly because there is no dropout. Loss reporting is
+  event-weighted across windows. Best checkpoint is selected by benign-validation loss.
+- **Scoring:** node-specific cross-entropy per incident operation; node score is the maximum such loss
+  over all evaluated windows in its split. Threshold is the benign-validation node-score
+  99th percentile (empirical inverse CDF); an alert requires score **strictly greater**.
+  Threshold selection happens before test scoring, with the same rule for both models.
+- **Evaluation:** Orthrus membership is positive; all other evaluated test nodes are
+  negative. Report Precision, Recall, F1 and PR-AUC, defined as tie-grouped average precision.
+  No-positive subsets produce null Recall/F1/PR-AUC, not invented zeros. Scores and counts
+  are saved. No test labels enter training or checkpoint/threshold selection.
 
-This is a controlled deep-learning comparison. It is not a production intrusion detection
-system, and it is not a new security method. GraphSAGE is **not** assumed to outperform the
-MLP. "No improvement" is a valid answer.
+Same features, windows, splits, hidden width/depth, decoder, objective, optimizer and
+protocol; standard GraphSAGE adds neighbor weights. At width 64, MLP has **32,079** parameters
+and GraphSAGE **58,895**; this capacity difference is disclosed rather than claiming exact
+parameter matching. Actual counts, training wall time and process peak RSS are recorded.
 
-## Models
+## Limitations to state in the report
 
-| Model | Input | Uses graph connectivity |
+Static-only MLP embeddings are invariant for the same attributes across windows. The shared
+node head can still produce different scores for different observed operation targets;
+it cannot infer unobserved context changes or identify a changed partner from its inputs. GraphSAGE can respond to different neighbors,
+but two layers see only local context inside each 15-minute window. Message passing uses
+all unlabeled edges in that window: this is offline window inference, not causal streaming.
+
+Rare benign operations, unfamiliar attributes and hashing collisions can produce errors
+unrelated to attacks. Endpoint types constrain operation choice, so low loss alone is not
+evidence of attack detection. Static final-state attributes lack historical versions;
+feature availability at each event cannot be independently established from this export.
+Training contains some long-lived entities later listed in Orthrus: retain their benign-day
+activity without filtering by future GT. Orthrus is not exhaustive. These limitations and
+limited benign behavioral coverage constrain conclusions; they do not make the dataset
+unusable. No further diversity investigation is required before implementation/training.
+
+## Lightweight checks (no training, no installs)
+
+```bash
+cd /arc/home/USERNAME/coursework/ENGR501_Provenance
+PYTHONPATH=src python3 -B -m unittest discover -s tests -v
+for script in slurm/*.sbatch scripts/*.sh; do bash -n "$script" || break; done
+```
+
+The stdlib tests cover feature rules, checksums, time leakage, multiplicity-preserving
+export SELECT semantics on a tiny SQLite fixture, labels excluded from the loader,
+thresholds and tie-aware PR-AUC. Three PyTorch tests cover connectivity isolation,
+finite gradients/checkpoint round trips, and node max scores/weighted loss. They skip if
+PyTorch is absent; the Slurm smoke job explicitly requires PyTorch and runs them first.
+SQLite checks do not validate PostgreSQL COPY/SET or the research-side helper.
+
+## Real-data smoke test: prepared for review, not submitted
+
+The fixed selection in `configs/export_smoke.json` has **12 complete 15-minute windows**:
+4 train (04-04 00:00–01:00 ET), 2 val (04-09 09:00–09:30), and 6 test
+(04-10 14:30–15:00; 04-12 12:30–13:30). Existing inspection outputs confirm every window
+is nonempty: **74,442 train / 9,428 val / 502,438 test events**, max 26,262 nodes/window.
+This is an engineering smoke test. Its partial test-date population is not the full
+PIDSMaker benchmark; coverage and positive counts are reported explicitly.
+
+First review the isolated environment setup: `bash scripts/setup_env.sh`. This creates
+`/scratch/ALLOCATION/USERNAME/engr501/envs/theia_cpu` using system Python 3.9 and installs
+pinned CPU PyTorch 2.5.1 + NumPy 1.26.4 (and their dependencies), with caches on scratch and
+an installed-package lock file. No research environment is activated or modified.
+This requires approved downloads/network access; it has **not** been run.
+
+After environment setup is approved and succeeds, these are the proposed job commands:
+
+```bash
+REPO=/arc/home/USERNAME/coursework/ENGR501_Provenance
+BASE=/scratch/ALLOCATION/USERNAME/engr501
+mkdir -p "$BASE/logs"
+cd "$BASE"
+export_job=$(sbatch --parsable --export=ALL,REPO_COMMIT="$(git -C "$REPO" rev-parse HEAD)" "$REPO/slurm/export_smoke.sbatch")
+sbatch --dependency="afterok:$export_job" --export=ALL,EXPORT_ROOT="$BASE/exports/theia_e3/smoke_$export_job" "$REPO/slurm/smoke.sbatch"
+```
+
+| Job | Resources | Action |
 |---|---|---|
-| MLP (baseline) | Node features | No |
-| GraphSAGE | The same node features plus graph connectivity | Yes |
+| `slurm/export_smoke.sbatch` | `ALLOCATION/skylake`, 1 node, 8 CPUs, 32 GB, 2 h | Use the existing unmodified helper to restore a disposable node-local DB; SELECT/COPY TO only; export the chosen windows/attributes; read Orthrus files; checksum and validate the export |
+| `slurm/smoke.sbatch` | Same account/partition, 1 node, 4 CPUs, 16 GB, 1 h | Run checks, then train each model for 2 epochs and evaluate each once, CPU only |
 
-Both models use the same data, features, time-based split, training objective, training
-procedure, anomaly scoring and evaluation protocol.
+DB queries have a 40-minute timeout each. No persistent research database or PIDSMaker
+files are modified. SQL/Slurm execution against THEIA_E3 is still unverified. Both jobs
+snapshot source inputs into coursework scratch. Failure stops the job; training refuses
+execution outside Slurm. Nothing is pushed to GitHub.
 
-The training objective and loss are **not yet decided**. They will be chosen after we
-inspect the real dataset (see [`docs/dataset_verification.md`](docs/dataset_verification.md)).
+## Outputs and reproduction
 
-## Dataset
+- Export: `engr501/exports/theia_e3/smoke_<jobid>/`: raw attributes, per-window operation
+  triples with counts, windows, separate labels, exact SQL, config, hashes and manifest.
+  See [data interface](docs/data_interface.md) for the CSV format.
+- Run: `engr501/runs/smoke_<jobid>/`: source snapshot, package lock, checks, Slurm logs and `comparison.csv`;
+  each model gets `config.json`, `metadata.json`, `history.jsonl`, `best.pt`, `threshold.json`,
+  `val_scores.csv`, `test_scores.csv`, and `evaluation.json`. Per-window train/val losses,
+  events/groups/node counts are in history; those values support loss-curve plotting later.
+- A fresh run from the frozen source, recorded environment and hashed export uses the
+  `train`/`evaluate` commands shown in `slurm/smoke.sbatch`. Existing run directories cannot
+  be overwritten. Evaluation verifies code/data/checkpoint consistency and refuses a
+  second test evaluation in the same run directory.
 
-The dataset is DARPA Transparent Computing Engagement 3, **THEIA** (THEIA_E3).
+After the real-data smoke test passes, expand the export to the agreed train/val periods
+and **all active windows on test dates 04-10, 04-12, 04-13**. `configs/core.json` provides
+one fixed 10-epoch configuration; review scaling resources after smoke measurements.
+Do not tune on smoke test detection metrics or claim smoke results as final performance.
 
-- **Ready:** the PostgreSQL database dump. It has been verified on the research side and is
-  not part of this repository.
-- **Not yet verified:** graph features and the mapping from ground truth to graph nodes.
-
-The coursework reads only a **small exported subset**: raw nodes, events and labels, plus a
-manifest. A loader written in this repository reads that subset. The format is defined in
-[`docs/data_interface.md`](docs/data_interface.md).
-
-No dataset files are stored in this repository. A small synthetic provenance graph will be
-used **only** to validate the pipeline.
-
-## Documentation
-
-| File | Contents |
-|---|---|
-| [`docs/proposal.md`](docs/proposal.md) | One-page project proposal (approved by the instructor) |
-| [`docs/project_plan.md`](docs/project_plan.md) | Frozen scope, roadmap, constraints and decision log |
-| [`docs/data_interface.md`](docs/data_interface.md) | Export format, subset strategy and leakage controls |
-| [`docs/dataset_verification.md`](docs/dataset_verification.md) | Dataset properties to verify before choosing the objective |
-| [`docs/inspection_plan.md`](docs/inspection_plan.md) | Read-only THEIA_E3 inspection: scope, exact commands, resources (not yet executed) |
-
-## Planned repository layout
-
-These directories are created as each phase begins. Large files never go into git.
-
-```
-configs/    experiment configs (YAML)
-src/        package: data loading, featurisation, models, objectives, scoring, evaluation
-scripts/    command-line entry points (train, evaluate, inspect, figures)
-slurm/      Slurm batch scripts (compute nodes only)
-tools/      read-only export/inspection scripts for THEIA_E3
-tests/      unit tests (shapes, determinism, leakage checks)
-docs/       project documentation
-report/     technical report (two-column LaTeX)
-results/    small summary tables and figures only
-data/, runs/  symlinks to external storage (gitignored)
-```
-
-## Computing environment
-
-The project runs on the UBC Sockeye HPC cluster with Slurm.
-
-- Training and inspection run only as Slurm jobs, never on login nodes.
-- The coursework environment is separate from the research (PIDSMaker) environment.
-- Coursework use of the research group's allocation is confirmed. Coursework outputs go only
-  under `/scratch/ALLOCATION/USERNAME/engr501/`.
-
-## Reproduction
-
-To be written once the pipeline exists. The aim is to go from a fresh clone, plus the export
-manifest, to the reported tables using documented commands.
-
-## Deliverables
-
-- 4–6-page double-column technical report
-- This repository, with a comprehensive README
-- Results, plus trained models or reproduction instructions
-- A 3-minute presentation video
+Approved proposal/history: [proposal](docs/proposal.md), [project scope](docs/project_plan.md).
+Existing dataset evidence: [inspection](docs/data_inspection.md),
+[verification](docs/dataset_verification.md). THEIA_E5 is outside the current project.

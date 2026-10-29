@@ -1,0 +1,25 @@
+Local lightweight checks; synthetic fixtures only, not THEIA detection results.
+Command: PYTHONPATH=src python3 -B -m unittest discover -s tests -v
+PyTorch/NumPy not installed; model tests await coursework environment.
+
+test_config_rejects_wrong_split_and_overlaps (test_export.ExportTests) ... ok
+test_export_prepare_and_finalize_without_db (test_export.ExportTests) ... ok
+test_checksum_failure (test_pipeline.DataTests) ... ok
+test_counts_split_local_indices_and_no_label_read (test_pipeline.DataTests) ... ok
+test_event_outside_window_rejected (test_pipeline.DataTests) ... ok
+test_temporal_split_rejected_even_with_valid_checksum (test_pipeline.DataTests) ... ok
+test_no_identity_time_or_ephemeral_port_features (test_pipeline.FeaturesTests) ... ok
+test_normalization_missing_and_field_separation (test_pipeline.FeaturesTests) ... ok
+test_calibration_ties_and_no_positive_population (test_pipeline.MetricTests) ... ok
+test_known_metrics (test_pipeline.MetricTests) ... ok
+test_ties_use_groups (test_pipeline.MetricTests) ... ok
+test_finite_gradients_and_checkpoint_round_trip (test_pipeline.ModelTests) ... skipped 'PyTorch not installed; run these in the coursework env'
+test_multiplicity_weighted_loss_and_node_max_scores (test_pipeline.ModelTests) ... skipped 'PyTorch not installed; run these in the coursework env'
+test_only_graphsage_uses_connectivity_and_labels_are_not_graph_inputs (test_pipeline.ModelTests) ... skipped 'PyTorch not installed; run these in the coursework env'
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.067s
+
+OK (skipped=3)
+Prepared 4 windows; no database queries executed.
+{"train": 10, "val": 3, "test": 4}

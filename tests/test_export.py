@@ -1,0 +1,85 @@
+import argparse
+import importlib.util
+import json
+import sqlite3
+import tempfile
+import unittest
+from pathlib import Path
+
+from helpers import fixture, write_csv
+from engr501.data import Dataset, read_csv
+
+path = Path(__file__).resolve().parents[1] / 'tools/export_theia/export.py'
+spec = importlib.util.spec_from_file_location('theia_export', path)
+export = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(export)
+
+
+class ExportTests(unittest.TestCase):
+    def config(self):
+        return dict(dataset='THEIA_E3', purpose='synthetic_unit_fixture', window_minutes=15, ranges=[
+            dict(split='train', start='2018-04-04T00:00:00-04:00', end='2018-04-04T00:30:00-04:00'),
+            dict(split='val', start='2018-04-09T09:00:00-04:00', end='2018-04-09T09:15:00-04:00'),
+            dict(split='test', start='2018-04-10T14:30:00-04:00', end='2018-04-10T14:45:00-04:00')])
+
+    def test_export_prepare_and_finalize_without_db(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            config = root / 'config.json'
+            config.write_text(json.dumps(self.config()))
+            out = root / 'export'
+            export.prepare(argparse.Namespace(config=str(config), out=str(out)))
+            for sql in (out / 'sql').glob('*.sql'):
+                text = sql.read_text()
+                self.assertIn('default_transaction_read_only=on', text)
+                self.assertIn('TO STDOUT', text)
+                for mutation in ('INSERT ', 'UPDATE ', 'DELETE ', 'CREATE ', 'ALTER ', 'DROP '):
+                    self.assertNotIn(mutation, text.upper())
+            raw = fixture(root / 'fixture')
+            # Execute the generated SELECTs on a tiny raw-event fixture. SQLite is used
+            # only as a local semantic check; PostgreSQL COPY/SET still need Slurm validation.
+            db = sqlite3.connect(':memory:')
+            self.addCleanup(db.close)
+            db.execute('CREATE TABLE subject_node_table (hash_id, node_uuid, path, cmd)')
+            db.execute('CREATE TABLE file_node_table (hash_id, node_uuid, path)')
+            db.execute('CREATE TABLE netflow_node_table (hash_id, node_uuid, src_addr, src_port, dst_addr, dst_port)')
+            db.execute('CREATE TABLE event_table (src_node, dst_node, operation, timestamp_rec)')
+            for row in read_csv(raw / 'nodes.csv'):
+                u = row['node_uuid']
+                if row['node_type'] == 'subject':
+                    db.execute('INSERT INTO subject_node_table VALUES (?,?,?,?)', (u,u,row['path'],row['cmd']))
+                elif row['node_type'] == 'file':
+                    db.execute('INSERT INTO file_node_table VALUES (?,?,?)', (u,u,row['path']))
+                else:
+                    db.execute('INSERT INTO netflow_node_table VALUES (?,?,?,?,?,?)', (u,u,'local','ephemeral',row['dst_addr'],row['dst_port']))
+            for csv_path in (raw / 'events').glob('*.csv'):
+                for row in read_csv(csv_path):
+                    for i in range(int(row['count'])):
+                        db.execute('INSERT INTO event_table VALUES (?,?,?,?)',
+                            (row['src_uuid'],row['dst_uuid'],row['event_type'],int(row['timestamp'])+i))
+            for sql in (out / 'sql').glob('*.sql'):
+                text = sql.read_text()
+                query = text.split('COPY (', 1)[1].rsplit(') TO STDOUT', 1)[0]
+                query = query.replace('::text', '').replace('::bigint', '')
+                cursor = db.execute(query)
+                columns = [d[0] for d in cursor.description]
+                destination = out / 'nodes.csv' if sql.stem == 'nodes' else out / f'events/{sql.stem}.csv'
+                write_csv(destination, columns, [dict(zip(columns, row)) for row in cursor])
+            gt = root / 'gt'
+            gt.mkdir()
+            for attack in export.ATTACKS:
+                (gt / f'node_{attack}.csv').write_text('p,unused,0\n')
+            export.finalize(argparse.Namespace(out=str(out), gt=str(gt), dump_md5='synthetic', commit='unit_test'))
+            dataset = Dataset(out)
+            self.assertEqual(sum(w.event_count for w in dataset.iter_split('train')), 10)
+            self.assertEqual(sum(w.event_count for w in dataset.iter_split('test')), 4)
+
+    def test_config_rejects_wrong_split_and_overlaps(self):
+        config = self.config()
+        config['ranges'][0]['split'] = 'test'
+        with self.assertRaises(ValueError):
+            export.selected_windows(config)
+        config = self.config()
+        config['ranges'].append(config['ranges'][0])
+        with self.assertRaises(ValueError):
+            export.selected_windows(config)

@@ -88,3 +88,42 @@ count and run time of every query.
 - Exporting raw data.
 - Training.
 - Raw CDM fields.
+
+## Focused benign-diversity follow-up (deferred, not executed)
+
+This earlier proposal is deferred by the final scope; it is not a pre-training requirement.
+The next reviewed jobs are the real-data export and model smoke test documented in README. Existing evidence,
+metric definitions and interpretation are in `data_inspection.md` §Benign-diversity
+assessment. It uses train/benign-val only; no new dataset, model, feature construction or
+raw export. Earlier queries `30`/`32`/`33` remain separate; this job does not rerun GT checks.
+
+Files: `inspect_diversity.sbatch`, shared SQL prefix `39_diversity_base.sql`, attribute
+query `40_diversity_attributes.sql`, behavior query `41_diversity_behavior.sql`, shared
+suffix `49_diversity_metrics.sql`. Each assembled statement is SELECT-only, with read-only
+sessions and a 40-minute statement timeout. The batch script snapshots/hashes executed
+SQL, records failures and metadata, and invokes the existing unmodified disposable-DB
+helper. No installs/downloads are required. No job has been submitted for this check.
+
+Exact proposed submission commands (for review before running):
+
+```bash
+mkdir -p /scratch/ALLOCATION/USERNAME/engr501/logs
+cd /scratch/ALLOCATION/USERNAME/engr501
+REPO=/arc/home/USERNAME/coursework/ENGR501_Provenance
+sbatch --export=ALL,REPO_COMMIT="$(git -C "$REPO" rev-parse HEAD)" "$REPO/tools/inspect_theia/inspect_diversity.sbatch"
+```
+
+Resources: `ALLOCATION`, `skylake`, one node, 8 CPUs, 32 GB RAM, 2 hours, no GPU.
+Two aggregate queries each scan/group train+val events. Existing restore measured ~90 s;
+query runtimes are unmeasured. `work_mem=128MB` and at most 2 parallel workers per gather
+bound individual operations, not total memory. Materialized CTEs/sorts may spill to
+node-local temporary disk in addition to the ~23 GB restore footprint; peak is unknown.
+Respect timeout/failure evidence before resizing; do not change the window length to fit.
+Outputs: scratch `engr501/inspection/<jobid>/` aggregate CSVs, errors, status, manifest,
+input SQL snapshots/hashes and batch script. Copy only small summaries back to the repo.
+
+Validation so far is local/static only; SQL has not been executed against PostgreSQL.
+Successful database execution and sane denominators are required before any new metric
+is reported as a measurement. Review both `.err` files and `status.txt`, then compare
+split totals to `05_events_per_hour.csv` (18,602,775 train; 712,059 val events). A failed
+or empty query is missing evidence, not evidence of low diversity.

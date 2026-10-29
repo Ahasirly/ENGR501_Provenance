@@ -1,0 +1,4 @@
+# Reviewed setup only; do not install into the research environment.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.5.1+cpu
+numpy==1.26.4
