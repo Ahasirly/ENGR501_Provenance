@@ -1,0 +1,41 @@
+ENGR 501 environment setup attempt — 2026-11-12
+
+This is a summary reconstructed from the actual command outputs in the development
+session, not a verbatim complete terminal log. No real-data experiment results exist.
+
+Repository checkpoint before this attempt:
+5062278eed31a3a9205750d4bc8c8caa01873be4
+
+1. Approved coursework environment setup
+   Command (from the course repo): bash scripts/setup_env.sh
+   Intended destination: /scratch/ALLOCATION/USERNAME/engr501/envs/theia_cpu
+   Exit status: 1
+   Reported error:
+   Error: [Errno 30] Read-only file system: '/scratch/ALLOCATION/USERNAME/engr501/envs'
+   Outcome: the scratch coursework environment was not created; package installation
+   did not start in that destination.
+
+2. Temporary environment check
+   Created a system-Python venv at /tmp/engr501_cpu_env.ijivay.
+   Attempted command:
+   PIP_CACHE_DIR=/tmp/engr501_pip_cache /tmp/engr501_cpu_env.ijivay/bin/python -m pip install -r requirements-cpu.txt
+   Configured indexes: https://pypi.org/simple and https://download.pytorch.org/whl/cpu
+   Required packages: torch==2.5.1+cpu and numpy==1.26.4
+   Exit status: 1
+   Relevant output excerpts:
+   Failed to establish a new connection: [Errno -2] Name or service not known
+   ERROR: Could not find a version that satisfies the requirement torch==2.5.1+cpu (from versions: none)
+   ERROR: No matching distribution found for torch==2.5.1+cpu
+   Interpretation: the package indexes could not be reached/resolved. The downstream
+   version-resolution error is not evidence that the requested wheel does not exist.
+
+3. Archive review verification
+   importlib.util.find_spec in the temporary environment: torch absent, numpy absent.
+   Coursework scratch contains inspection/ and logs/ only; no export/env/run artifacts.
+   The previous recorded test status remains 11 passed / 3 skipped; no model tests were
+   newly completed. No Slurm jobs were submitted and no training was started.
+   Research/PIDSMaker files were not modified; nothing was pushed to GitHub.
+
+The user then requested an archive audit for the eventual formal report. Permission
+guidance and environment execution were set aside. See docs/REPORT_EVIDENCE.md for the
+evidence index. A future resume still needs scratch write access and package network access.

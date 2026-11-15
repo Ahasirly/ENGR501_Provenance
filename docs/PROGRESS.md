@@ -1,5 +1,15 @@
 # ENGR 501 development checkpoint
 
+> **Update, 2026-11-12:** The user approved resuming the prepared setup/export/smoke
+> sequence. Setup stopped on read-only coursework scratch; a temporary-venv attempt
+> also failed because package indexes could not be resolved. No PyTorch/NumPy was
+> installed, no new model tests completed, and no jobs/training started. The user then
+> requested an archive review for the formal report. See [report evidence index](REPORT_EVIDENCE.md)
+> and [setup attempt record](../results/setup_attempt_2026-11-12.txt). The original
+> 2026-10-29 checkpoint below remains the historical implementation state. Before any
+> future execution, recheck scratch/network access; approval for the unchanged smoke
+> sequence was already given on 2026-11-12, so do not request that same approval again.
+
 **Status: paused at the user's request, 2026-10-29.** Implementation is saved, but no
 real-data export, package installation, training or new Slurm submission has been performed.
 No detection performance has been measured. Resume only when explicitly requested.

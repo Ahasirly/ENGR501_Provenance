@@ -3,10 +3,12 @@
 ENGR 501 Deep Learning, UBC Okanagan. Dr. Ling Bai confirmed that workflow completeness
 and quality are the priority; high detection performance is not required.
 
-**Status: paused at the user's request.** See [development checkpoint](docs/PROGRESS.md)
-for the saved state and exact resume sequence. Implementation is present. Dependency-free checks pass; PyTorch checks and
-real-data execution are pending environment setup and reviewed Slurm submissions. No
-model performance has been measured. Additional diversity queries are deferred, not a gate.
+**Status (2026-11-12): implementation archived; real-data execution pending.** The approved
+setup attempt was blocked by read-only coursework scratch and package-index DNS failures.
+The current focus is the archive review; no jobs or training have started. See the
+[development checkpoint](docs/PROGRESS.md) and [formal report evidence index](docs/REPORT_EVIDENCE.md).
+The saved checks remain 11 passed / 3 PyTorch tests skipped. No model performance has been
+measured. Additional diversity queries are deferred, not a gate.
 THEIA_E3 only, two models only, 15-minute windows, no hyperparameter search or ablations.
 
 ## Implemented comparison
@@ -78,7 +80,7 @@ finite gradients/checkpoint round trips, and node max scores/weighted loss. They
 PyTorch is absent; the Slurm smoke job explicitly requires PyTorch and runs them first.
 SQLite checks do not validate PostgreSQL COPY/SET or the research-side helper.
 
-## Real-data smoke test: prepared for review, not submitted
+## Real-data smoke test: prepared, not submitted
 
 The fixed selection in `configs/export_smoke.json` has **12 complete 15-minute windows**:
 4 train (04-04 00:00–01:00 ET), 2 val (04-09 09:00–09:30), and 6 test
@@ -87,13 +89,15 @@ is nonempty: **74,442 train / 9,428 val / 502,438 test events**, max 26,262 node
 This is an engineering smoke test. Its partial test-date population is not the full
 PIDSMaker benchmark; coverage and positive counts are reported explicitly.
 
-First review the isolated environment setup: `bash scripts/setup_env.sh`. This creates
+The isolated environment setup command is `bash scripts/setup_env.sh`. It is intended to create
 `/scratch/ALLOCATION/USERNAME/engr501/envs/theia_cpu` using system Python 3.9 and installs
 pinned CPU PyTorch 2.5.1 + NumPy 1.26.4 (and their dependencies), with caches on scratch and
 an installed-package lock file. No research environment is activated or modified.
-This requires approved downloads/network access; it has **not** been run.
+The unchanged setup and smoke sequence was approved on 2026-11-12. Setup was attempted but
+failed before the scratch environment could be created; the temporary fallback also failed
+to download packages. See [setup attempt record](results/setup_attempt_2026-11-12.txt).
 
-After environment setup is approved and succeeds, these are the proposed job commands:
+Once execution resumes and environment setup succeeds, these are the prepared job commands:
 
 ```bash
 REPO=/arc/home/USERNAME/coursework/ENGR501_Provenance
