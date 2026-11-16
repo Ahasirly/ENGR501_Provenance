@@ -3,6 +3,10 @@
 **Engineering check on a partial subset. These are not benchmark results and must not be
 used for tuning or reported as final performance.**
 
+> Superseded method: this run used the original one-update-per-window training and the
+> 99th-percentile threshold. Both were replaced on 2026-11-15 by PIDSMaker-style 1,024-group
+> update batches and the `max_val_loss` threshold (see `docs/PROGRESS.md`).
+
 | Item | Value |
 |---|---|
 | Code | commit `051df41` (snapshot in `engr501/runs/smoke_14044276/code/`) |

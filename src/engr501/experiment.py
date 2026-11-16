@@ -39,14 +39,21 @@ def setup(config):
 def load_config(path):
     config = json.loads(Path(path).read_text())
     required = {'seed', 'epochs', 'hidden_dim', 'learning_rate', 'weight_decay', 'edge_batch_size',
-                'threshold_quantile', 'device', 'threads'}
+                'threshold_method', 'device', 'threads'}
     if set(config) != required:
         raise ValueError(f'expected config fields: {sorted(required)}')
     if min(config[k] for k in ('epochs', 'hidden_dim', 'edge_batch_size', 'threads')) < 1:
         raise ValueError('invalid positive integer config')
-    if not 0 < config['threshold_quantile'] <= 1 or config['learning_rate'] <= 0 or config['weight_decay'] < 0:
-        raise ValueError('invalid optimizer/calibration config')
+    if config['threshold_method'] not in THRESHOLD_METHODS:
+        raise ValueError(f'threshold_method must be one of {sorted(THRESHOLD_METHODS)}')
+    if config['learning_rate'] <= 0 or config['weight_decay'] < 0:
+        raise ValueError('invalid optimizer config')
     return config
+
+
+# PIDSMaker `max_val_loss` with alpha=1.0: the largest benign-validation loss. Each node's
+# score is the max of its incident losses, so this equals the largest validation node score.
+THRESHOLD_METHODS = {'max_val_loss': 1.0}
 
 
 def make_model(architecture, config):
@@ -58,22 +65,30 @@ def pass_split(model, dataset, split, config, optimizer=None, collect_scores=Fal
     import torch
     from torch.nn.functional import cross_entropy
     from .models import tensors
-    model.train(optimizer is not None)
-    total_loss, total_events, total_groups, n_windows = 0.0, 0, 0, 0
+    training = optimizer is not None
+    if training and collect_scores:
+        raise ValueError('scores are collected only in inference passes')
+    model.train(training)
+    total_loss, total_events, total_groups, n_windows, n_updates = 0.0, 0, 0, 0, 0
     scores = {}
     window_log = []
+    batch_size = config['edge_batch_size']
     for window in dataset.iter_split(split):
         x, adjacency, edges = tensors(window, with_graph=model.architecture == 'graphsage')
         event_count = window.event_count
-        if optimizer is not None:
-            optimizer.zero_grad(set_to_none=True)
-        with torch.set_grad_enabled(optimizer is not None):
-            h = model.embed(x, adjacency)
-            window_loss = 0.0
-            node_scores = torch.full((len(x),), -torch.inf) if collect_scores else None
-            batch_size = config['edge_batch_size']
+        window_loss = 0.0
+        node_scores = torch.full((len(x),), -torch.inf) if collect_scores else None
+        with torch.set_grad_enabled(training):
+            h = None if training else model.embed(x, adjacency)
+            # Contiguous, temporally ordered batches of `edge_batch_size` groups. Training makes
+            # one Adam update per batch (PIDSMaker intra-graph edge batching); embeddings are
+            # recomputed over the WHOLE window for each batch, so GraphSAGE still aggregates the
+            # full in-window neighborhood. Inference embeds once and only chunks decoding.
             for start in range(0, len(edges), batch_size):
                 batch = edges[start:start + batch_size]
+                if training:
+                    optimizer.zero_grad(set_to_none=True)
+                    h = model.embed(x, adjacency)
                 # Each node predicts its incident operation, using ONLY its embedding.
                 # Even the MLP head never sees the partner's attributes or connectivity.
                 source_losses = cross_entropy(model.predict(h[batch[:, 0]]), batch[:, 2], reduction='none')
@@ -82,13 +97,14 @@ def pass_split(model, dataset, split, config, optimizer=None, collect_scores=Fal
                 if not torch.isfinite(weighted_loss):
                     raise RuntimeError(f'non-finite loss in {split}/{window.window_id}')
                 window_loss += weighted_loss.detach().item()
-                if optimizer is not None:
-                    (weighted_loss / event_count).backward(retain_graph=start + batch_size < len(edges))
+                if training:
+                    # Event-weighted mean within the batch.
+                    (weighted_loss / batch[:, 3].sum()).backward()
+                    optimizer.step()
+                    n_updates += 1
                 if collect_scores:
                     node_scores.scatter_reduce_(0, batch[:, 0], source_losses.detach(), reduce='amax', include_self=True)
                     node_scores.scatter_reduce_(0, batch[:, 1], destination_losses.detach(), reduce='amax', include_self=True)
-            if optimizer is not None:
-                optimizer.step()
         if collect_scores:
             for uuid, score in zip(window.uuids, node_scores.tolist()):
                 if not math.isfinite(score):
@@ -102,8 +118,9 @@ def pass_split(model, dataset, split, config, optimizer=None, collect_scores=Fal
                                groups=len(edges), nodes=len(window.nodes), loss=window_loss / event_count))
     if not n_windows:
         raise ValueError(f'no {split} windows in dataset')
+    # Training loss is the running loss of each batch just before its own update.
     return dict(loss=total_loss / total_events, events=total_events, groups=total_groups,
-                windows=n_windows, window_log=window_log), scores
+                windows=n_windows, updates=n_updates, window_log=window_log), scores
 
 
 def train(args):
@@ -134,7 +151,8 @@ def train(args):
             record = dict(epoch=epoch, train=train_stats, val=val_stats,
                           elapsed_seconds=time.monotonic() - started)
             history.write(json.dumps(record, allow_nan=False) + '\n')
-            print(f"{args.model} epoch={epoch} train={train_stats['loss']:.6f} val={val_stats['loss']:.6f}", flush=True)
+            print(f"{args.model} epoch={epoch} updates={train_stats['updates']} "
+                  f"train={train_stats['loss']:.6f} val={val_stats['loss']:.6f}", flush=True)
             if val_stats['loss'] < best:
                 best = val_stats['loss']
                 torch.save(dict(model=model.state_dict(), optimizer=optimizer.state_dict(), epoch=epoch,
@@ -169,9 +187,11 @@ def evaluate(args):
     model = make_model(metadata['architecture'], config)
     model.load_state_dict(checkpoint['model'])
     val_stats, val_scores = pass_split(model, dataset, 'val', config, collect_scores=True)
-    threshold = threshold_from_benign(list(val_scores.values()), config['threshold_quantile'])
+    alpha = THRESHOLD_METHODS[config['threshold_method']]
+    threshold = alpha * threshold_from_benign(list(val_scores.values()), quantile=1.0)
     # Persist threshold BEFORE scoring test. No ground-truth calibration.
-    save_json(out / 'threshold.json', dict(value=threshold, quantile=config['threshold_quantile'],
+    save_json(out / 'threshold.json', dict(value=threshold, method=config['threshold_method'], alpha=alpha,
+        reference='PIDSMaker evaluation.node_evaluation.threshold_method=max_val_loss',
         comparison='strict_greater_than', calibration='max_node_score_over_benign_val_windows',
         val_nodes=len(val_scores), val_alert_rate=sum(s > threshold for s in val_scores.values()) / len(val_scores)))
     test_stats, test_scores = pass_split(model, dataset, 'test', config, collect_scores=True)

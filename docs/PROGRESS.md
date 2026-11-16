@@ -12,8 +12,17 @@
 > 2 epochs, evaluated once, `comparison.csv` written. Summary and caveats:
 > [results/smoke_14044276/README.md](../results/smoke_14044276/README.md). The smoke models
 > received only 8 updates each and the threshold rests on 117 val nodes, so these metrics
-> are engineering checks only. **Steps 1-7 of the resume sequence below are done.** Next is
-> step 8: propose the bounded full-period export and fixed 10-epoch core run for review.
+> are engineering checks only. **Steps 1-7 of the resume sequence below are done.**
+>
+> **Method change after PIDSMaker review (user decision, 2026-11-15).** Reviewing PIDSMaker's
+> `orthrus*.yml`, `default.yml` and `training_loop.py`: it splits each window into contiguous
+> 1,024-edge batches with one optimizer step each, and thresholds at `max_val_loss`. The user
+> approved (a) per-batch updates and (b) the PIDSMaker threshold. Implemented: time-ordered
+> groups, 1,024-group update batches (`edge_batch_size`), `threshold_method: max_val_loss`
+> replacing `threshold_quantile: 0.99` in both configs. 17/17 tests pass (3 new). Smoke run
+> 14044276 used the OLD method (per-window updates, 99th percentile); rerun the smoke test with the
+> new code before the full-period run. Kept from our design rather than PIDSMaker: 10 epochs without
+> early stopping, no dropout, no test scoring during training, and no word2vec or clustering.
 
 > **Update, 2026-11-12:** The user approved resuming the prepared setup/export/smoke
 > sequence. Setup stopped on read-only coursework scratch; a temporary-venv attempt
@@ -84,8 +93,9 @@ to validation or test data.
 Both models have two 64-wide encoder layers and an identical `64 → 64 → 15` prediction
 head. For an event, compute operation cross-entropy independently at each endpoint, average
 the two losses, and weight by event multiplicity. Neither prediction head receives the
-partner's features. Adam makes one update per window, with gradients accumulated across
-decoding chunks. Reported split loss is event-weighted; each window contributes one update.
+partner's features. *(Changed 2026-11-15, see top update.)* Adam makes one update per
+contiguous, time-ordered batch of 1,024 groups (PIDSMaker intra-window edge batching), with
+whole-window embeddings recomputed per batch. Reported split loss is event-weighted.
 Best checkpoint is chosen by benign-validation loss. Seed is 42; no dropout or search.
 
 **GraphSAGE graph:** binary, undirected, within one window, no self loops, mean aggregation
@@ -96,8 +106,9 @@ but parameter counts are not identical.
 
 **Node score:** maximum of that node's own incident-operation cross-entropies over all
 evaluated windows in the split. Repeated `(src,dst,operation)` triples are compressed with
-counts; without dropout this preserves the loss and maximum scores. Threshold is the
-benign-validation node-score empirical 99th percentile; alerts use strict `>`.
+counts; without dropout this preserves the loss and maximum scores. *(Changed 2026-11-15.)*
+Threshold is PIDSMaker `max_val_loss` (alpha 1.0): the maximum benign-validation node score;
+alerts use strict `>`.
 Ground truth is opened only in evaluation, after calibration/test scoring, not training.
 
 ## Existing evidence and test status

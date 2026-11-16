@@ -45,6 +45,23 @@ class DataTests(unittest.TestCase):
         self.assertTrue(all(max(s, d) < len(w.nodes) for w in train for s, d, _, _ in w.edges))
         self.assertEqual(len(list(data.iter_split('test'))), 1)
 
+    def test_edges_follow_first_event_time(self):
+        data = Dataset(self.root)
+        record = next(w for w in data.windows if w['split'] == 'train')
+        relative = f"events/{record['window_id']}.csv"
+        start = int(record['t_start'])
+        # Lexicographic key order (f->p, p->f, p->n) is the reverse of time order.
+        write_csv(self.root / relative, ['src_uuid', 'dst_uuid', 'event_type', 'timestamp', 'count'],
+                  [dict(src_uuid='f', dst_uuid='p', event_type='EVENT_READ', timestamp=start + 30, count=1),
+                   dict(src_uuid='p', dst_uuid='f', event_type='EVENT_WRITE', timestamp=start + 20, count=1),
+                   dict(src_uuid='p', dst_uuid='n', event_type='EVENT_SENDTO', timestamp=start + 10, count=2),
+                   dict(src_uuid='f', dst_uuid='p', event_type='EVENT_READ', timestamp=start + 5, count=4)])
+        rehash(self.root, relative)
+        window = next(Dataset(self.root).iter_split('train'))
+        named = [(window.uuids[s], window.uuids[d], OPERATIONS[op], n) for s, d, op, n in window.edges]
+        self.assertEqual(named, [('f', 'p', 'EVENT_READ', 5), ('p', 'n', 'EVENT_SENDTO', 2),
+                                 ('p', 'f', 'EVENT_WRITE', 1)])
+
     def test_checksum_failure(self):
         data = Dataset(self.root)
         relative = f"events/{data.windows[0]['window_id']}.csv"
@@ -94,6 +111,27 @@ class MetricTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             threshold_from_benign([math.nan])
 
+    def test_config_uses_pidsmaker_max_val_loss(self):
+        from engr501.experiment import load_config
+        root = Path(__file__).resolve().parents[1] / 'configs'
+        for name in ('smoke.json', 'core.json'):
+            self.assertEqual(load_config(root / name)['threshold_method'], 'max_val_loss')
+        # quantile=1.0 is the maximum: no benign validation node exceeds the threshold.
+        self.assertEqual(threshold_from_benign([0.5, 3.0, 2.0], quantile=1.0), 3.0)
+        with tempfile.TemporaryDirectory() as tmp:
+            old = json.loads((root / 'smoke.json').read_text())
+            old.pop('threshold_method')
+            old['threshold_quantile'] = 0.99
+            path = Path(tmp) / 'old.json'
+            path.write_text(json.dumps(old))
+            with self.assertRaises(ValueError):
+                load_config(path)
+            old.pop('threshold_quantile')
+            old['threshold_method'] = 'percentile'
+            path.write_text(json.dumps(old))
+            with self.assertRaises(ValueError):
+                load_config(path)
+
 
 @unittest.skipUnless(importlib.util.find_spec('torch'), 'PyTorch not installed; run these in the coursework env')
 class ModelTests(unittest.TestCase):
@@ -140,6 +178,26 @@ class ModelTests(unittest.TestCase):
             reloaded = EventModel(architecture, INPUT_DIM, 8, len(OPERATIONS))
             reloaded.load_state_dict(torch.load(path, weights_only=True))
             self.assertTrue(torch.equal(logits, reloaded.predict(reloaded.embed(x, adjacency))))
+
+    def test_one_update_per_edge_batch(self):
+        import torch
+        from engr501.models import EventModel
+        from engr501.experiment import pass_split
+        groups = [len(w.edges) for w in self.data.iter_split('train')]
+        for architecture in ('mlp', 'graphsage'):
+            for batch_size, expected in ((1, sum(groups)), (1024, len(groups))):
+                model = EventModel(architecture, INPUT_DIM, 8, len(OPERATIONS))
+                before = [p.detach().clone() for p in model.parameters()]
+                optimizer = torch.optim.Adam(model.parameters(), lr=1e-2)
+                steps = []
+                optimizer.register_step_post_hook(lambda *_: steps.append(1))
+                stats, _ = pass_split(model, self.data, 'train', {'edge_batch_size': batch_size}, optimizer=optimizer)
+                self.assertEqual(stats['updates'], expected)
+                self.assertEqual(len(steps), expected)
+                self.assertTrue(math.isfinite(stats['loss']))
+                self.assertTrue(any(not torch.equal(a, b) for a, b in zip(before, model.parameters())))
+        with self.assertRaises(ValueError):
+            pass_split(model, self.data, 'train', {'edge_batch_size': 1}, optimizer=optimizer, collect_scores=True)
 
     def test_multiplicity_weighted_loss_and_node_max_scores(self):
         import torch

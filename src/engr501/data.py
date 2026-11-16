@@ -97,6 +97,7 @@ class Dataset:
             relative = f"events/{record['window_id']}.csv"
             self._verify(relative)
             counts = Counter()
+            first_seen = {}
             for row in read_csv(self.root / relative):
                 ts = int(row['timestamp'])
                 if not int(record['t_start']) <= ts < int(record['t_end']):
@@ -106,12 +107,18 @@ class Dataset:
                 count = int(row['count'])
                 if count < 1:
                     raise ValueError('event count must be positive')
-                counts[(row['src_uuid'], row['dst_uuid'], row['event_type'])] += count
+                key = (row['src_uuid'], row['dst_uuid'], row['event_type'])
+                counts[key] += count
+                first_seen[key] = min(first_seen.get(key, ts), ts)
             if not counts:
                 continue  # Explicit empty files remain recorded in the export manifest.
             uuids = sorted({u for src, dst, _ in counts for u in (src, dst)})
             index = {u: i for i, u in enumerate(uuids)}
             nodes = [self.nodes[u] for u in uuids]  # Fail on dangling endpoints.
-            edges = [(index[s], index[d], OPERATIONS.index(op), count)
-                     for (s, d, op), count in sorted(counts.items())]
+            # Temporal order (earliest event of each group, ties by key), as in PIDSMaker's
+            # contiguous edge batches. Loss sums and node max scores do not depend on order;
+            # only the sequence of training updates does.
+            ordered = sorted(counts, key=lambda k: (first_seen[k], k))
+            edges = [(index[s], index[d], OPERATIONS.index(op), counts[(s, d, op)])
+                     for s, d, op in ordered]
             yield Window(record['window_id'], split, uuids, nodes, edges)

@@ -30,13 +30,17 @@ THEIA_E3 only, two models only, 15-minute windows, no hyperparameter search or a
   connectivity. This avoids both a trivial static-attribute copy task and a relational
   input to the MLP. Both architectures learn the same benign operation distribution.
 - **Training:** benign-period windows only; Adam, identical seed/data order/configuration,
-  one update per window, event-weighted loss within each window, chunked incident-operation decoding.
-  Repeated `(src,dst,operation)` rows retain their event counts: compression preserves the
-  objective and maximum score exactly because there is no dropout. Loss reporting is
-  event-weighted across windows. Best checkpoint is selected by benign-validation loss.
+  PIDSMaker-style intra-window edge batching: each window's groups are ordered by first event time
+  and split into contiguous batches of 1,024; **one update per batch** with event-weighted loss
+  inside the batch. Embeddings are recomputed over the whole window for each batch, so GraphSAGE
+  still aggregates the full in-window neighborhood. Repeated `(src,dst,operation)` rows retain
+  their event counts: compression preserves the objective and maximum score exactly because
+  there is no dropout. Reported training loss is the running per-batch loss, event-weighted
+  across windows. Best checkpoint is selected by benign-validation loss.
 - **Scoring:** node-specific cross-entropy per incident operation; node score is the maximum such loss
-  over all evaluated windows in its split. Threshold is the benign-validation node-score
-  99th percentile (empirical inverse CDF); an alert requires score **strictly greater**.
+  over all evaluated windows in its split. Threshold follows PIDSMaker `max_val_loss` (alpha 1.0):
+  the largest benign-validation loss, i.e. the maximum validation node score; an alert requires
+  score **strictly greater**, as in PIDSMaker.
   Threshold selection happens before test scoring, with the same rule for both models.
 - **Evaluation:** Orthrus membership is positive; all other evaluated test nodes are
   negative. Report Precision, Recall, F1 and PR-AUC, defined as tie-grouped average precision.
