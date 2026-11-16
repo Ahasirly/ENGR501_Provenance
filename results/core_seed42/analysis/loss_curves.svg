@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" font-family="sans-serif" font-size="12">
+<rect width="640" height="400" fill="white"/>
+<text x="240.0" y="22" text-anchor="middle" font-size="14">Core seed 42 loss per epoch</text>
+<line x1="70" y1="350" x2="480" y2="350" stroke="black"/>
+<line x1="70" y1="40" x2="70" y2="350" stroke="black"/>
+<text x="275.0" y="388" text-anchor="middle">epoch</text>
+<text x="16" y="195.0" transform="rotate(-90 16 195.0)" text-anchor="middle">event-weighted cross-entropy</text>
+<text x="70.0" y="366" text-anchor="middle">1</text>
+<line x1="70" y1="350.0" x2="480" y2="350.0" stroke="#ddd"/>
+<text x="64" y="354.0" text-anchor="end">0.725</text>
+<text x="152.0" y="366" text-anchor="middle">2.8</text>
+<line x1="70" y1="288.0" x2="480" y2="288.0" stroke="#ddd"/>
+<text x="64" y="292.0" text-anchor="end">0.877</text>
+<text x="234.0" y="366" text-anchor="middle">4.6</text>
+<line x1="70" y1="226.0" x2="480" y2="226.0" stroke="#ddd"/>
+<text x="64" y="230.0" text-anchor="end">1.029</text>
+<text x="316.0" y="366" text-anchor="middle">6.4</text>
+<line x1="70" y1="164.0" x2="480" y2="164.0" stroke="#ddd"/>
+<text x="64" y="168.0" text-anchor="end">1.181</text>
+<text x="398.0" y="366" text-anchor="middle">8.2</text>
+<line x1="70" y1="101.99999999999999" x2="480" y2="101.99999999999999" stroke="#ddd"/>
+<text x="64" y="105.99999999999999" text-anchor="end">1.333</text>
+<text x="480.0" y="366" text-anchor="middle">10</text>
+<line x1="70" y1="40.0" x2="480" y2="40.0" stroke="#ddd"/>
+<text x="64" y="44.0" text-anchor="end">1.485</text>
+<polyline points="70.0,84.1 115.6,151.6 161.1,156.5 206.7,158.1 252.2,160.1 297.8,161.8 343.3,161.2 388.9,163.1 434.4,163.4 480.0,163.5" fill="none" stroke="#1f77b4" stroke-width="2"/>
+<circle cx="70.0" cy="84.1" r="3" fill="#1f77b4"/>
+<circle cx="115.6" cy="151.6" r="3" fill="#1f77b4"/>
+<circle cx="161.1" cy="156.5" r="3" fill="#1f77b4"/>
+<circle cx="206.7" cy="158.1" r="3" fill="#1f77b4"/>
+<circle cx="252.2" cy="160.1" r="3" fill="#1f77b4"/>
+<circle cx="297.8" cy="161.8" r="3" fill="#1f77b4"/>
+<circle cx="343.3" cy="161.2" r="3" fill="#1f77b4"/>
+<circle cx="388.9" cy="163.1" r="3" fill="#1f77b4"/>
+<circle cx="434.4" cy="163.4" r="3" fill="#1f77b4"/>
+<circle cx="480.0" cy="163.5" r="3" fill="#1f77b4"/>
+<line x1="490" y1="50" x2="514" y2="50" stroke="#1f77b4" stroke-width="2"/>
+<text x="520" y="54">mlp train</text>
+<polyline points="70.0,40.0 115.6,44.3 161.1,57.9 206.7,71.3 252.2,81.1 297.8,90.6 343.3,99.9 388.9,108.1 434.4,120.0 480.0,132.6" fill="none" stroke="#1f77b4" stroke-width="2" stroke-dasharray="6,4"/>
+<circle cx="70.0" cy="40.0" r="3" fill="#1f77b4"/>
+<circle cx="115.6" cy="44.3" r="3" fill="#1f77b4"/>
+<circle cx="161.1" cy="57.9" r="3" fill="#1f77b4"/>
+<circle cx="206.7" cy="71.3" r="3" fill="#1f77b4"/>
+<circle cx="252.2" cy="81.1" r="3" fill="#1f77b4"/>
+<circle cx="297.8" cy="90.6" r="3" fill="#1f77b4"/>
+<circle cx="343.3" cy="99.9" r="3" fill="#1f77b4"/>
+<circle cx="388.9" cy="108.1" r="3" fill="#1f77b4"/>
+<circle cx="434.4" cy="120.0" r="3" fill="#1f77b4"/>
+<circle cx="480.0" cy="132.6" r="3" fill="#1f77b4"/>
+<line x1="490" y1="68" x2="514" y2="68" stroke="#1f77b4" stroke-width="2" stroke-dasharray="6,4"/>
+<text x="520" y="72">mlp val</text>
+<polyline points="70.0,249.7 115.6,333.1 161.1,339.5 206.7,342.9 252.2,345.6 297.8,346.9 343.3,348.1 388.9,348.7 434.4,349.5 480.0,350.0" fill="none" stroke="#d62728" stroke-width="2"/>
+<circle cx="70.0" cy="249.7" r="3" fill="#d62728"/>
+<circle cx="115.6" cy="333.1" r="3" fill="#d62728"/>
+<circle cx="161.1" cy="339.5" r="3" fill="#d62728"/>
+<circle cx="206.7" cy="342.9" r="3" fill="#d62728"/>
+<circle cx="252.2" cy="345.6" r="3" fill="#d62728"/>
+<circle cx="297.8" cy="346.9" r="3" fill="#d62728"/>
+<circle cx="343.3" cy="348.1" r="3" fill="#d62728"/>
+<circle cx="388.9" cy="348.7" r="3" fill="#d62728"/>
+<circle cx="434.4" cy="349.5" r="3" fill="#d62728"/>
+<circle cx="480.0" cy="350.0" r="3" fill="#d62728"/>
+<line x1="490" y1="86" x2="514" y2="86" stroke="#d62728" stroke-width="2"/>
+<text x="520" y="90">graphsage train</text>
+<polyline points="70.0,106.0 115.6,140.9 161.1,199.4 206.7,197.9 252.2,184.1 297.8,226.5 343.3,227.1 388.9,263.4 434.4,234.9 480.0,237.2" fill="none" stroke="#d62728" stroke-width="2" stroke-dasharray="6,4"/>
+<circle cx="70.0" cy="106.0" r="3" fill="#d62728"/>
+<circle cx="115.6" cy="140.9" r="3" fill="#d62728"/>
+<circle cx="161.1" cy="199.4" r="3" fill="#d62728"/>
+<circle cx="206.7" cy="197.9" r="3" fill="#d62728"/>
+<circle cx="252.2" cy="184.1" r="3" fill="#d62728"/>
+<circle cx="297.8" cy="226.5" r="3" fill="#d62728"/>
+<circle cx="343.3" cy="227.1" r="3" fill="#d62728"/>
+<circle cx="388.9" cy="263.4" r="3" fill="#d62728"/>
+<circle cx="434.4" cy="234.9" r="3" fill="#d62728"/>
+<circle cx="480.0" cy="237.2" r="3" fill="#d62728"/>
+<line x1="490" y1="104" x2="514" y2="104" stroke="#d62728" stroke-width="2" stroke-dasharray="6,4"/>
+<text x="520" y="108">graphsage val</text>
+</svg>

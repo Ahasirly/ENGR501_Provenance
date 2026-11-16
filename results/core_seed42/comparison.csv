@@ -1,0 +1,3 @@
+precision,recall,f1,pr_auc,apparent_false_positive_rate,n_nodes,n_positive,model,export_kind,parameter_count,training_wall_seconds,peak_rss_kib,best_val_loss
+0.0,0.0,0.0,0.0013274824162661449,9.982957665128815e-06,701313,118,mlp,full_period_core_export,32079,1596.2011078307405,1236344,1.25802888401732
+0.0,0.0,0.0,0.02405644144240824,1.4261368093041166e-06,701313,118,graphsage,full_period_core_export,58895,1966.7301873108372,1345704,0.9372436276878203

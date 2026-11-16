@@ -1,0 +1,4 @@
+4880549dd898f8c0eac042ef87d66cf34f75d9142791f29ad040c971607d5454  mlp/best.pt
+fe55eeeef51a00a89dc62bee63adb4d6203e32afe9ccdf6357dde7767c26f987  mlp/last.pt
+4a78d86e6fc983cd7c869641ef1d5ba1a6a2dc83cdaf6b88681dedc9e9f12e40  mlp/test_scores.csv
+7ccd7282b94a00c8768ca3077613a3fefe81e9c86cfb9e20e3eb6d73fe7d6b7c  mlp/val_scores.csv
