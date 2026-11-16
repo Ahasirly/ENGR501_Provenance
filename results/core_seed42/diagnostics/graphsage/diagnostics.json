@@ -1,0 +1,582 @@
+{
+  "run": "/scratch/ALLOCATION/USERNAME/engr501/runs/core_graphsage_14049273/graphsage",
+  "threshold": 21.338825225830078,
+  "splits": {
+    "train": {
+      "nodes": 414143,
+      "events": 18602775,
+      "operation_events": {
+        "EVENT_BOOT": 2,
+        "EVENT_CLONE": 67751,
+        "EVENT_CONNECT": 223750,
+        "EVENT_EXECUTE": 36337,
+        "EVENT_MODIFY_FILE_ATTRIBUTES": 0,
+        "EVENT_OPEN": 2091949,
+        "EVENT_READ": 3417715,
+        "EVENT_READ_SOCKET_PARAMS": 3681434,
+        "EVENT_RECVFROM": 4033280,
+        "EVENT_RECVMSG": 1797295,
+        "EVENT_SENDMSG": 1417565,
+        "EVENT_SENDTO": 286468,
+        "EVENT_UNLINK": 178710,
+        "EVENT_WRITE": 1348883,
+        "EVENT_WRITE_SOCKET_PARAMS": 21636
+      },
+      "top1000_by_max_operation": [
+        [
+          "EVENT_CLONE",
+          792
+        ],
+        [
+          "EVENT_UNLINK",
+          99
+        ],
+        [
+          "EVENT_EXECUTE",
+          81
+        ],
+        [
+          "EVENT_WRITE",
+          7
+        ],
+        [
+          "EVENT_RECVFROM",
+          6
+        ],
+        [
+          "EVENT_SENDTO",
+          5
+        ],
+        [
+          "EVENT_CONNECT",
+          4
+        ],
+        [
+          "EVENT_READ_SOCKET_PARAMS",
+          2
+        ],
+        [
+          "EVENT_READ",
+          2
+        ],
+        [
+          "EVENT_SENDMSG",
+          1
+        ],
+        [
+          "EVENT_WRITE_SOCKET_PARAMS",
+          1
+        ]
+      ],
+      "top1000_by_node_type": [
+        [
+          "subject",
+          895
+        ],
+        [
+          "file",
+          105
+        ]
+      ],
+      "top1000_by_role_partner": [
+        [
+          "dst<-subject",
+          876
+        ],
+        [
+          "dst<-file",
+          71
+        ],
+        [
+          "src<-subject",
+          21
+        ],
+        [
+          "src<-file",
+          13
+        ],
+        [
+          "src<-netflow",
+          11
+        ],
+        [
+          "dst<-netflow",
+          8
+        ]
+      ],
+      "all_nodes_by_max_operation": [
+        [
+          "EVENT_UNLINK",
+          152265
+        ],
+        [
+          "EVENT_CLONE",
+          57005
+        ],
+        [
+          "EVENT_CONNECT",
+          50927
+        ],
+        [
+          "EVENT_OPEN",
+          43787
+        ],
+        [
+          "EVENT_WRITE",
+          32670
+        ],
+        [
+          "EVENT_READ",
+          29922
+        ],
+        [
+          "EVENT_EXECUTE",
+          25534
+        ],
+        [
+          "EVENT_SENDTO",
+          18723
+        ],
+        [
+          "EVENT_RECVFROM",
+          1521
+        ],
+        [
+          "EVENT_SENDMSG",
+          1079
+        ],
+        [
+          "EVENT_WRITE_SOCKET_PARAMS",
+          466
+        ],
+        [
+          "EVENT_RECVMSG",
+          126
+        ],
+        [
+          "EVENT_READ_SOCKET_PARAMS",
+          117
+        ],
+        [
+          "EVENT_BOOT",
+          1
+        ]
+      ],
+      "nodes_above_threshold": 0
+    },
+    "val": {
+      "nodes": 34510,
+      "events": 712059,
+      "operation_events": {
+        "EVENT_BOOT": 0,
+        "EVENT_CLONE": 13170,
+        "EVENT_CONNECT": 1908,
+        "EVENT_EXECUTE": 9660,
+        "EVENT_MODIFY_FILE_ATTRIBUTES": 18,
+        "EVENT_OPEN": 193674,
+        "EVENT_READ": 143036,
+        "EVENT_READ_SOCKET_PARAMS": 6750,
+        "EVENT_RECVFROM": 229791,
+        "EVENT_RECVMSG": 20527,
+        "EVENT_SENDMSG": 19757,
+        "EVENT_SENDTO": 2874,
+        "EVENT_UNLINK": 11,
+        "EVENT_WRITE": 64408,
+        "EVENT_WRITE_SOCKET_PARAMS": 6475
+      },
+      "max_abs_diff_vs_saved_scores": 0.0,
+      "same_node_set_as_saved": true,
+      "top1000_by_max_operation": [
+        [
+          "EVENT_CLONE",
+          773
+        ],
+        [
+          "EVENT_EXECUTE",
+          144
+        ],
+        [
+          "EVENT_WRITE",
+          35
+        ],
+        [
+          "EVENT_UNLINK",
+          17
+        ],
+        [
+          "EVENT_WRITE_SOCKET_PARAMS",
+          11
+        ],
+        [
+          "EVENT_SENDMSG",
+          9
+        ],
+        [
+          "EVENT_MODIFY_FILE_ATTRIBUTES",
+          7
+        ],
+        [
+          "EVENT_CONNECT",
+          3
+        ],
+        [
+          "EVENT_RECVFROM",
+          1
+        ]
+      ],
+      "top1000_by_node_type": [
+        [
+          "subject",
+          973
+        ],
+        [
+          "file",
+          17
+        ],
+        [
+          "netflow",
+          10
+        ]
+      ],
+      "top1000_by_role_partner": [
+        [
+          "dst<-subject",
+          784
+        ],
+        [
+          "dst<-file",
+          136
+        ],
+        [
+          "src<-file",
+          50
+        ],
+        [
+          "src<-subject",
+          16
+        ],
+        [
+          "src<-netflow",
+          13
+        ],
+        [
+          "dst<-netflow",
+          1
+        ]
+      ],
+      "all_nodes_by_max_operation": [
+        [
+          "EVENT_OPEN",
+          19109
+        ],
+        [
+          "EVENT_CLONE",
+          12160
+        ],
+        [
+          "EVENT_WRITE",
+          1366
+        ],
+        [
+          "EVENT_CONNECT",
+          679
+        ],
+        [
+          "EVENT_READ",
+          509
+        ],
+        [
+          "EVENT_EXECUTE",
+          273
+        ],
+        [
+          "EVENT_SENDTO",
+          163
+        ],
+        [
+          "EVENT_WRITE_SOCKET_PARAMS",
+          132
+        ],
+        [
+          "EVENT_RECVFROM",
+          77
+        ],
+        [
+          "EVENT_UNLINK",
+          22
+        ],
+        [
+          "EVENT_SENDMSG",
+          12
+        ],
+        [
+          "EVENT_MODIFY_FILE_ATTRIBUTES",
+          7
+        ],
+        [
+          "EVENT_RECVMSG",
+          1
+        ]
+      ],
+      "nodes_above_threshold": 0
+    },
+    "test": {
+      "nodes": 701313,
+      "events": 17554093,
+      "operation_events": {
+        "EVENT_BOOT": 1,
+        "EVENT_CLONE": 103572,
+        "EVENT_CONNECT": 274605,
+        "EVENT_EXECUTE": 49203,
+        "EVENT_MODIFY_FILE_ATTRIBUTES": 95,
+        "EVENT_OPEN": 3024914,
+        "EVENT_READ": 2940771,
+        "EVENT_READ_SOCKET_PARAMS": 161164,
+        "EVENT_RECVFROM": 7545561,
+        "EVENT_RECVMSG": 829025,
+        "EVENT_SENDMSG": 668663,
+        "EVENT_SENDTO": 240498,
+        "EVENT_UNLINK": 148700,
+        "EVENT_WRITE": 1462193,
+        "EVENT_WRITE_SOCKET_PARAMS": 105128
+      },
+      "max_abs_diff_vs_saved_scores": 0.0,
+      "same_node_set_as_saved": true,
+      "top1000_by_max_operation": [
+        [
+          "EVENT_CLONE",
+          290
+        ],
+        [
+          "EVENT_WRITE",
+          231
+        ],
+        [
+          "EVENT_UNLINK",
+          185
+        ],
+        [
+          "EVENT_WRITE_SOCKET_PARAMS",
+          175
+        ],
+        [
+          "EVENT_EXECUTE",
+          41
+        ],
+        [
+          "EVENT_SENDTO",
+          24
+        ],
+        [
+          "EVENT_MODIFY_FILE_ATTRIBUTES",
+          23
+        ],
+        [
+          "EVENT_CONNECT",
+          22
+        ],
+        [
+          "EVENT_RECVFROM",
+          4
+        ],
+        [
+          "EVENT_READ_SOCKET_PARAMS",
+          2
+        ],
+        [
+          "EVENT_SENDMSG",
+          2
+        ],
+        [
+          "EVENT_RECVMSG",
+          1
+        ]
+      ],
+      "top1000_by_node_type": [
+        [
+          "subject",
+          432
+        ],
+        [
+          "file",
+          386
+        ],
+        [
+          "netflow",
+          182
+        ]
+      ],
+      "top1000_by_role_partner": [
+        [
+          "dst<-subject",
+          843
+        ],
+        [
+          "src<-file",
+          67
+        ],
+        [
+          "src<-netflow",
+          42
+        ],
+        [
+          "dst<-file",
+          27
+        ],
+        [
+          "src<-subject",
+          15
+        ],
+        [
+          "dst<-netflow",
+          6
+        ]
+      ],
+      "all_nodes_by_max_operation": [
+        [
+          "EVENT_WRITE",
+          220070
+        ],
+        [
+          "EVENT_UNLINK",
+          136700
+        ],
+        [
+          "EVENT_CLONE",
+          94443
+        ],
+        [
+          "EVENT_OPEN",
+          92459
+        ],
+        [
+          "EVENT_SENDTO",
+          82693
+        ],
+        [
+          "EVENT_CONNECT",
+          48491
+        ],
+        [
+          "EVENT_READ",
+          14500
+        ],
+        [
+          "EVENT_RECVFROM",
+          7011
+        ],
+        [
+          "EVENT_EXECUTE",
+          2389
+        ],
+        [
+          "EVENT_SENDMSG",
+          1141
+        ],
+        [
+          "EVENT_RECVMSG",
+          720
+        ],
+        [
+          "EVENT_WRITE_SOCKET_PARAMS",
+          511
+        ],
+        [
+          "EVENT_READ_SOCKET_PARAMS",
+          161
+        ],
+        [
+          "EVENT_MODIFY_FILE_ATTRIBUTES",
+          23
+        ],
+        [
+          "EVENT_BOOT",
+          1
+        ]
+      ],
+      "nodes_above_threshold": 1,
+      "positives_by_max_operation": [
+        [
+          "EVENT_SENDTO",
+          65
+        ],
+        [
+          "EVENT_WRITE",
+          13
+        ],
+        [
+          "EVENT_CONNECT",
+          10
+        ],
+        [
+          "EVENT_EXECUTE",
+          9
+        ],
+        [
+          "EVENT_CLONE",
+          9
+        ],
+        [
+          "EVENT_RECVFROM",
+          4
+        ],
+        [
+          "EVENT_UNLINK",
+          4
+        ],
+        [
+          "EVENT_OPEN",
+          2
+        ],
+        [
+          "EVENT_READ_SOCKET_PARAMS",
+          1
+        ],
+        [
+          "EVENT_READ",
+          1
+        ]
+      ],
+      "positives_by_node_type": [
+        [
+          "subject",
+          96
+        ],
+        [
+          "netflow",
+          11
+        ],
+        [
+          "file",
+          11
+        ]
+      ],
+      "positives_by_role_partner": [
+        [
+          "src<-netflow",
+          65
+        ],
+        [
+          "dst<-subject",
+          25
+        ],
+        [
+          "src<-file",
+          11
+        ],
+        [
+          "dst<-file",
+          7
+        ],
+        [
+          "src<-subject",
+          6
+        ],
+        [
+          "dst<-netflow",
+          4
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,550 @@
+{
+  "run": "/scratch/ALLOCATION/USERNAME/engr501/runs/core_mlp_14049272/mlp",
+  "threshold": 17.393787384033203,
+  "splits": {
+    "train": {
+      "nodes": 414143,
+      "events": 18602775,
+      "operation_events": {
+        "EVENT_BOOT": 2,
+        "EVENT_CLONE": 67751,
+        "EVENT_CONNECT": 223750,
+        "EVENT_EXECUTE": 36337,
+        "EVENT_MODIFY_FILE_ATTRIBUTES": 0,
+        "EVENT_OPEN": 2091949,
+        "EVENT_READ": 3417715,
+        "EVENT_READ_SOCKET_PARAMS": 3681434,
+        "EVENT_RECVFROM": 4033280,
+        "EVENT_RECVMSG": 1797295,
+        "EVENT_SENDMSG": 1417565,
+        "EVENT_SENDTO": 286468,
+        "EVENT_UNLINK": 178710,
+        "EVENT_WRITE": 1348883,
+        "EVENT_WRITE_SOCKET_PARAMS": 21636
+      },
+      "top1000_by_max_operation": [
+        [
+          "EVENT_READ_SOCKET_PARAMS",
+          517
+        ],
+        [
+          "EVENT_EXECUTE",
+          315
+        ],
+        [
+          "EVENT_UNLINK",
+          134
+        ],
+        [
+          "EVENT_WRITE",
+          24
+        ],
+        [
+          "EVENT_WRITE_SOCKET_PARAMS",
+          6
+        ],
+        [
+          "EVENT_CLONE",
+          2
+        ],
+        [
+          "EVENT_BOOT",
+          1
+        ],
+        [
+          "EVENT_CONNECT",
+          1
+        ]
+      ],
+      "top1000_by_node_type": [
+        [
+          "subject",
+          819
+        ],
+        [
+          "file",
+          181
+        ]
+      ],
+      "top1000_by_role_partner": [
+        [
+          "dst<-netflow",
+          517
+        ],
+        [
+          "dst<-file",
+          291
+        ],
+        [
+          "dst<-subject",
+          159
+        ],
+        [
+          "src<-subject",
+          25
+        ],
+        [
+          "src<-netflow",
+          7
+        ],
+        [
+          "src<-file",
+          1
+        ]
+      ],
+      "all_nodes_by_max_operation": [
+        [
+          "EVENT_UNLINK",
+          170658
+        ],
+        [
+          "EVENT_CLONE",
+          51917
+        ],
+        [
+          "EVENT_WRITE",
+          40571
+        ],
+        [
+          "EVENT_OPEN",
+          31064
+        ],
+        [
+          "EVENT_EXECUTE",
+          31037
+        ],
+        [
+          "EVENT_RECVFROM",
+          28183
+        ],
+        [
+          "EVENT_CONNECT",
+          24665
+        ],
+        [
+          "EVENT_SENDTO",
+          19206
+        ],
+        [
+          "EVENT_READ",
+          15135
+        ],
+        [
+          "EVENT_READ_SOCKET_PARAMS",
+          1007
+        ],
+        [
+          "EVENT_SENDMSG",
+          319
+        ],
+        [
+          "EVENT_WRITE_SOCKET_PARAMS",
+          293
+        ],
+        [
+          "EVENT_RECVMSG",
+          87
+        ],
+        [
+          "EVENT_BOOT",
+          1
+        ]
+      ],
+      "nodes_above_threshold": 1
+    },
+    "val": {
+      "nodes": 34510,
+      "events": 712059,
+      "operation_events": {
+        "EVENT_BOOT": 0,
+        "EVENT_CLONE": 13170,
+        "EVENT_CONNECT": 1908,
+        "EVENT_EXECUTE": 9660,
+        "EVENT_MODIFY_FILE_ATTRIBUTES": 18,
+        "EVENT_OPEN": 193674,
+        "EVENT_READ": 143036,
+        "EVENT_READ_SOCKET_PARAMS": 6750,
+        "EVENT_RECVFROM": 229791,
+        "EVENT_RECVMSG": 20527,
+        "EVENT_SENDMSG": 19757,
+        "EVENT_SENDTO": 2874,
+        "EVENT_UNLINK": 11,
+        "EVENT_WRITE": 64408,
+        "EVENT_WRITE_SOCKET_PARAMS": 6475
+      },
+      "max_abs_diff_vs_saved_scores": 0.0,
+      "same_node_set_as_saved": true,
+      "top1000_by_max_operation": [
+        [
+          "EVENT_CLONE",
+          790
+        ],
+        [
+          "EVENT_EXECUTE",
+          92
+        ],
+        [
+          "EVENT_WRITE_SOCKET_PARAMS",
+          51
+        ],
+        [
+          "EVENT_UNLINK",
+          15
+        ],
+        [
+          "EVENT_SENDMSG",
+          14
+        ],
+        [
+          "EVENT_WRITE",
+          13
+        ],
+        [
+          "EVENT_READ_SOCKET_PARAMS",
+          13
+        ],
+        [
+          "EVENT_MODIFY_FILE_ATTRIBUTES",
+          7
+        ],
+        [
+          "EVENT_CONNECT",
+          5
+        ]
+      ],
+      "top1000_by_node_type": [
+        [
+          "subject",
+          969
+        ],
+        [
+          "file",
+          21
+        ],
+        [
+          "netflow",
+          10
+        ]
+      ],
+      "top1000_by_role_partner": [
+        [
+          "dst<-subject",
+          815
+        ],
+        [
+          "dst<-file",
+          91
+        ],
+        [
+          "src<-netflow",
+          60
+        ],
+        [
+          "src<-file",
+          15
+        ],
+        [
+          "dst<-netflow",
+          13
+        ],
+        [
+          "src<-subject",
+          6
+        ]
+      ],
+      "all_nodes_by_max_operation": [
+        [
+          "EVENT_OPEN",
+          18481
+        ],
+        [
+          "EVENT_CLONE",
+          9233
+        ],
+        [
+          "EVENT_EXECUTE",
+          3345
+        ],
+        [
+          "EVENT_WRITE",
+          1148
+        ],
+        [
+          "EVENT_READ",
+          809
+        ],
+        [
+          "EVENT_SENDTO",
+          599
+        ],
+        [
+          "EVENT_RECVFROM",
+          463
+        ],
+        [
+          "EVENT_WRITE_SOCKET_PARAMS",
+          166
+        ],
+        [
+          "EVENT_CONNECT",
+          84
+        ],
+        [
+          "EVENT_SENDMSG",
+          80
+        ],
+        [
+          "EVENT_RECVMSG",
+          65
+        ],
+        [
+          "EVENT_UNLINK",
+          17
+        ],
+        [
+          "EVENT_READ_SOCKET_PARAMS",
+          13
+        ],
+        [
+          "EVENT_MODIFY_FILE_ATTRIBUTES",
+          7
+        ]
+      ],
+      "nodes_above_threshold": 0
+    },
+    "test": {
+      "nodes": 701313,
+      "events": 17554093,
+      "operation_events": {
+        "EVENT_BOOT": 1,
+        "EVENT_CLONE": 103572,
+        "EVENT_CONNECT": 274605,
+        "EVENT_EXECUTE": 49203,
+        "EVENT_MODIFY_FILE_ATTRIBUTES": 95,
+        "EVENT_OPEN": 3024914,
+        "EVENT_READ": 2940771,
+        "EVENT_READ_SOCKET_PARAMS": 161164,
+        "EVENT_RECVFROM": 7545561,
+        "EVENT_RECVMSG": 829025,
+        "EVENT_SENDMSG": 668663,
+        "EVENT_SENDTO": 240498,
+        "EVENT_UNLINK": 148700,
+        "EVENT_WRITE": 1462193,
+        "EVENT_WRITE_SOCKET_PARAMS": 105128
+      },
+      "max_abs_diff_vs_saved_scores": 0.0,
+      "same_node_set_as_saved": true,
+      "top1000_by_max_operation": [
+        [
+          "EVENT_WRITE",
+          456
+        ],
+        [
+          "EVENT_EXECUTE",
+          225
+        ],
+        [
+          "EVENT_WRITE_SOCKET_PARAMS",
+          171
+        ],
+        [
+          "EVENT_UNLINK",
+          132
+        ],
+        [
+          "EVENT_SENDMSG",
+          8
+        ],
+        [
+          "EVENT_READ_SOCKET_PARAMS",
+          6
+        ],
+        [
+          "EVENT_MODIFY_FILE_ATTRIBUTES",
+          1
+        ],
+        [
+          "EVENT_BOOT",
+          1
+        ]
+      ],
+      "top1000_by_node_type": [
+        [
+          "file",
+          599
+        ],
+        [
+          "subject",
+          231
+        ],
+        [
+          "netflow",
+          170
+        ]
+      ],
+      "top1000_by_role_partner": [
+        [
+          "dst<-subject",
+          758
+        ],
+        [
+          "dst<-file",
+          215
+        ],
+        [
+          "src<-subject",
+          12
+        ],
+        [
+          "src<-netflow",
+          10
+        ],
+        [
+          "dst<-netflow",
+          5
+        ]
+      ],
+      "all_nodes_by_max_operation": [
+        [
+          "EVENT_WRITE",
+          221078
+        ],
+        [
+          "EVENT_UNLINK",
+          143557
+        ],
+        [
+          "EVENT_OPEN",
+          86765
+        ],
+        [
+          "EVENT_SENDTO",
+          85881
+        ],
+        [
+          "EVENT_CLONE",
+          75595
+        ],
+        [
+          "EVENT_CONNECT",
+          28784
+        ],
+        [
+          "EVENT_RECVFROM",
+          27498
+        ],
+        [
+          "EVENT_EXECUTE",
+          21277
+        ],
+        [
+          "EVENT_READ",
+          9267
+        ],
+        [
+          "EVENT_WRITE_SOCKET_PARAMS",
+          513
+        ],
+        [
+          "EVENT_READ_SOCKET_PARAMS",
+          441
+        ],
+        [
+          "EVENT_SENDMSG",
+          321
+        ],
+        [
+          "EVENT_RECVMSG",
+          312
+        ],
+        [
+          "EVENT_MODIFY_FILE_ATTRIBUTES",
+          23
+        ],
+        [
+          "EVENT_BOOT",
+          1
+        ]
+      ],
+      "nodes_above_threshold": 7,
+      "positives_by_max_operation": [
+        [
+          "EVENT_CLONE",
+          45
+        ],
+        [
+          "EVENT_SENDTO",
+          27
+        ],
+        [
+          "EVENT_EXECUTE",
+          21
+        ],
+        [
+          "EVENT_CONNECT",
+          14
+        ],
+        [
+          "EVENT_UNLINK",
+          5
+        ],
+        [
+          "EVENT_WRITE",
+          3
+        ],
+        [
+          "EVENT_WRITE_SOCKET_PARAMS",
+          1
+        ],
+        [
+          "EVENT_OPEN",
+          1
+        ],
+        [
+          "EVENT_RECVFROM",
+          1
+        ]
+      ],
+      "positives_by_node_type": [
+        [
+          "subject",
+          96
+        ],
+        [
+          "netflow",
+          11
+        ],
+        [
+          "file",
+          11
+        ]
+      ],
+      "positives_by_role_partner": [
+        [
+          "dst<-subject",
+          62
+        ],
+        [
+          "src<-netflow",
+          31
+        ],
+        [
+          "dst<-file",
+          17
+        ],
+        [
+          "src<-subject",
+          5
+        ],
+        [
+          "src<-file",
+          2
+        ],
+        [
+          "dst<-netflow",
+          1
+        ]
+      ]
+    }
+  }
+}
