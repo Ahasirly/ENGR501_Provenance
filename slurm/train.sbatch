@@ -11,6 +11,7 @@
 # One model per job. Required: EXPORT_ROOT, MODEL (mlp|graphsage), CONFIG (repo-relative),
 # RUN_NAME. EVALUATE=1 runs the single test evaluation after training; EVALUATE=0 (pilot)
 # trains and scores validation only and never opens test windows or labels.
+# Submit with REPO_COMMIT=$(git -C $REPO rev-parse HEAD) REPO_DIRTY=$(git -C $REPO status --porcelain | wc -l).
 set -euo pipefail
 : "${EXPORT_ROOT:?}" "${MODEL:?}" "${CONFIG:?}" "${RUN_NAME:?}"
 EVALUATE=${EVALUATE:-1}
@@ -21,8 +22,9 @@ JOB_ROOT=$BASE/runs/${RUN_NAME}_$SLURM_JOB_ID
 mkdir -p "$JOB_ROOT/code"
 cp -R "$REPO/src" "$REPO/configs" "$REPO/tests" "$REPO/tools" "$REPO/scripts" "$JOB_ROOT/code/"
 cp "$0" "$JOB_ROOT/batch_script.sh"
-git -C "$REPO" rev-parse HEAD > "$JOB_ROOT/repo_commit.txt"
-git -C "$REPO" status --porcelain > "$JOB_ROOT/repo_status.txt"
+# Compute nodes have no git: pass REPO_COMMIT (and REPO_DIRTY) from the submitting shell.
+echo "${REPO_COMMIT:-not_supplied}" > "$JOB_ROOT/repo_commit.txt"
+echo "${REPO_DIRTY:-not_supplied}" > "$JOB_ROOT/repo_status.txt"
 export PYTHONPATH=$JOB_ROOT/code/src PYTHONHASHSEED=42 OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK MKL_NUM_THREADS=$SLURM_CPUS_PER_TASK
 "$ENV/bin/python" -m pip freeze > "$JOB_ROOT/environment.lock.txt" 2>/dev/null
 "$ENV/bin/python" -m unittest discover -s "$JOB_ROOT/code/tests" 2>&1 | tee "$JOB_ROOT/tests.log"

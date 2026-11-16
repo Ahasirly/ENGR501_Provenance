@@ -1,5 +1,21 @@
 # ENGR 501 development checkpoint
 
+> **Overnight autonomous run, 2026-11-15/16 (user-authorized: Slurm jobs ≤ 6 h, ≤ 2 concurrent
+> training jobs, no push).** Log, newest last:
+>
+> 1. *Audit* of the batching/threshold implementation: no correctness bug found (details in
+>    [REPORT_DRAFT.md](REPORT_DRAFT.md) §4 and the morning report).
+> 2. *Export restructured* (`ee6b55a`): one scan per contiguous range plus a byte-exact `split`
+>    into the unchanged per-window CSV schema; `slurm/export_smoke.sbatch` → `slurm/export.sbatch`.
+>    Equivalence job **14049208** reproduced all 15 files of export 14044085 bit-for-bit in
+>    5.5 min instead of 16.5 ([record](../results/export_equivalence_14049208.txt)).
+> 3. *Full-period export* **14049209** (`configs/export_core.json`, 672 windows, 13.8 min):
+>    train 18,602,775 events / 3,093,894 groups / 203 non-empty windows; val 712,059 / 216,461 / 39;
+>    test 17,554,093 / 3,805,943 / 211; 1,066,774 nodes; 118 Orthrus nodes. Per-day totals match
+>    `dataset_verification.md` exactly. Path: `engr501/exports/theia_e3/core_14049209/`.
+> 4. *Pilot* (`configs/pilot.json` = core with 1 epoch, training + validation only, no test
+>    access): jobs **14049240** (MLP) and **14049241** (GraphSAGE).
+
 > **Update, 2026-11-15:** Execution resumed. Scratch is writable again and package indexes
 > resolve. `bash scripts/setup_env.sh` succeeded at commit `051df41`: the coursework env
 > `engr501/envs/theia_cpu` has torch 2.5.1+cpu and numpy 1.26.4 (lock in the env). With it,
