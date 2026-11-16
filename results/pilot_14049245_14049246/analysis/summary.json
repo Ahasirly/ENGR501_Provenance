@@ -1,0 +1,92 @@
+{
+  "graphsage": {
+    "best_epoch_by_val_loss": 1,
+    "best_val_loss": 1.3234880603034003,
+    "checkpoint_sha256": "d733b09c16122b97882dabfa852cfac9ff630a55553b3009e2c7a18a0cb2f83a",
+    "config": {
+      "device": "cpu",
+      "edge_batch_size": 1024,
+      "epochs": 1,
+      "hidden_dim": 64,
+      "learning_rate": 0.001,
+      "seed": 42,
+      "threads": 8,
+      "threshold_method": "max_val_loss",
+      "weight_decay": 1e-05
+    },
+    "epoch_seconds": [
+      159.07992736482993
+    ],
+    "epochs_completed": 1,
+    "parameter_count": 58895,
+    "peak_rss_mib": 1262.1328125,
+    "run_dir": "/scratch/ALLOCATION/USERNAME/engr501/runs/pilot_graphsage_14049246/graphsage",
+    "seed": 42,
+    "total_updates": 3112,
+    "train_loss": [
+      0.9716664600176097
+    ],
+    "train_split": {
+      "events": 18602775,
+      "groups": 3093894,
+      "windows": 203
+    },
+    "training_wall_seconds": 181.80148786492646,
+    "updates_per_epoch": [
+      3112
+    ],
+    "val_loss": [
+      1.3234880603034003
+    ],
+    "val_split": {
+      "events": 712059,
+      "groups": 216461,
+      "windows": 39
+    }
+  },
+  "mlp": {
+    "best_epoch_by_val_loss": 1,
+    "best_val_loss": 1.485087281298124,
+    "checkpoint_sha256": "54030009f42abe00b38eb02455ea584c887705448122a971e39a3121855859fe",
+    "config": {
+      "device": "cpu",
+      "edge_batch_size": 1024,
+      "epochs": 1,
+      "hidden_dim": 64,
+      "learning_rate": 0.001,
+      "seed": 42,
+      "threads": 8,
+      "threshold_method": "max_val_loss",
+      "weight_decay": 1e-05
+    },
+    "epoch_seconds": [
+      145.82203833805397
+    ],
+    "epochs_completed": 1,
+    "parameter_count": 32079,
+    "peak_rss_mib": 1204.2421875,
+    "run_dir": "/scratch/ALLOCATION/USERNAME/engr501/runs/pilot_mlp_14049245/mlp",
+    "seed": 42,
+    "total_updates": 3112,
+    "train_loss": [
+      1.3770522712761009
+    ],
+    "train_split": {
+      "events": 18602775,
+      "groups": 3093894,
+      "windows": 203
+    },
+    "training_wall_seconds": 175.31398771097884,
+    "updates_per_epoch": [
+      3112
+    ],
+    "val_loss": [
+      1.485087281298124
+    ],
+    "val_split": {
+      "events": 712059,
+      "groups": 216461,
+      "windows": 39
+    }
+  }
+}

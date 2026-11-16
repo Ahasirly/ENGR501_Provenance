@@ -1,0 +1,11 @@
+{
+  "seed": 44,
+  "epochs": 10,
+  "hidden_dim": 64,
+  "learning_rate": 0.001,
+  "weight_decay": 0.00001,
+  "edge_batch_size": 1024,
+  "threshold_method": "max_val_loss",
+  "device": "cpu",
+  "threads": 8
+}
