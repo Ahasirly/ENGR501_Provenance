@@ -1,0 +1,31 @@
+Export equivalence check, 2026-11-15/16
+Old: per-window queries, job 14044085 (/scratch/ALLOCATION/USERNAME/engr501/exports/theia_e3/smoke_14044085), slurm/export_smoke.sbatch @ 051df41
+New: range queries + split, job 14049208 (/scratch/ALLOCATION/USERNAME/engr501/exports/theia_e3/smokecheck_14049208), slurm/export.sbatch @ ee6b55a
+Same config: configs/export_smoke.json (12 windows).
+
+SHA-256 per exported file (old == new):
+  events/1692016.csv: MATCH e7df34d1eeae8014
+  events/1692017.csv: MATCH 2af18e1a4b1f6cb3
+  events/1692018.csv: MATCH 236c0a3ba64ab8e7
+  events/1692019.csv: MATCH b971c3265de9fbb8
+  events/1692532.csv: MATCH 8dc70dfda2373e0d
+  events/1692533.csv: MATCH 0b2fe78feaa907e7
+  events/1692650.csv: MATCH a96ebc337ce7730e
+  events/1692651.csv: MATCH d8a99c94c7c7c860
+  events/1692834.csv: MATCH a460cd0459f3ab4f
+  events/1692835.csv: MATCH a07202bcfc484cf2
+  events/1692836.csv: MATCH 82cffe9ddab746a8
+  events/1692837.csv: MATCH a0dc273a916a287f
+  labels.csv: MATCH 25dfa66ac0579f80
+  nodes.csv: MATCH 70422230540c8aea
+  windows.csv: MATCH 6a8811e3a7fb0692
+Result: 15/15 identical; extra in new: []
+
+Wall time: old 16 min 32 s; new 5 min 27 s (query timings in the job log):
+  query nodes.sql: 35s, 48108 lines
+  query range_00_train.sql: 11s, 6749 lines
+  query range_01_val.sql: 27s, 407 lines
+  query range_02_test.sql: 21s, 48214 lines
+  query range_03_test.sql: 31s, 74187 lines
+  split: 14s
+  finalize: 40s
