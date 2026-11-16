@@ -199,6 +199,45 @@ class ModelTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             pass_split(model, self.data, 'train', {'edge_batch_size': 1}, optimizer=optimizer, collect_scores=True)
 
+    def test_resume_after_interruption_matches_uninterrupted_run(self):
+        import argparse
+        import os
+        from unittest import mock
+        import torch
+        from engr501 import experiment
+        config = dict(seed=3, epochs=3, hidden_dim=8, learning_rate=0.01, weight_decay=0.0, edge_batch_size=1,
+                      threshold_method='max_val_loss', device='cpu', threads=1)
+        path = Path(self.tmp.name) / 'config.json'
+        path.write_text(json.dumps(config))
+        args = lambda out, resume=False: argparse.Namespace(config=str(path), data=str(self.data.root), model='graphsage',
+                                                            out=str(Path(self.tmp.name) / out), resume=resume)
+        real = experiment.pass_split
+        calls = []
+
+        def interrupt_at_epoch_two(*a, **k):
+            calls.append(1)
+            if len(calls) == 3:  # train e1, val e1, then train e2 is interrupted
+                raise KeyboardInterrupt
+            return real(*a, **k)
+
+        with mock.patch.dict(os.environ, {'SLURM_JOB_ID': 'unit'}):
+            experiment.train(args('full'))
+            with mock.patch.object(experiment, 'pass_split', interrupt_at_epoch_two):
+                with self.assertRaises(KeyboardInterrupt):
+                    experiment.train(args('cut'))
+            with self.assertRaises(FileExistsError):
+                experiment.train(args('cut'))  # a fresh run never reuses a directory
+            experiment.train(args('cut', resume=True))
+        root = Path(self.tmp.name)
+        full, cut = [torch.load(root / d / 'best.pt', weights_only=True) for d in ('full', 'cut')]
+        self.assertEqual(full['epoch'], cut['epoch'])
+        for key in full['model']:
+            self.assertTrue(torch.equal(full['model'][key], cut['model'][key]))
+        strip = lambda d: [{k: v for k, v in json.loads(l).items() if k != 'elapsed_seconds'}
+                           for l in (root / d / 'history.jsonl').read_text().splitlines()]
+        self.assertEqual(strip('full'), strip('cut'))
+        self.assertEqual(len(json.loads((root / 'cut/metadata.json').read_text())['segments']), 1)
+
     def test_multiplicity_weighted_loss_and_node_max_scores(self):
         import torch
         from engr501.models import EventModel, tensors

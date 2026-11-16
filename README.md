@@ -84,50 +84,46 @@ finite gradients/checkpoint round trips, and node max scores/weighted loss. They
 PyTorch is absent; the Slurm smoke job explicitly requires PyTorch and runs them first.
 SQLite checks do not validate PostgreSQL COPY/SET or the research-side helper.
 
-## Real-data smoke test: prepared, not submitted
+## Real-data jobs
 
-The fixed selection in `configs/export_smoke.json` has **12 complete 15-minute windows**:
-4 train (04-04 00:00–01:00 ET), 2 val (04-09 09:00–09:30), and 6 test
-(04-10 14:30–15:00; 04-12 12:30–13:30). Existing inspection outputs confirm every window
-is nonempty: **74,442 train / 9,428 val / 502,438 test events**, max 26,262 nodes/window.
-This is an engineering smoke test. Its partial test-date population is not the full
-PIDSMaker benchmark; coverage and positive counts are reported explicitly.
+The environment (`bash scripts/setup_env.sh`, done 2026-11-15) lives at
+`/scratch/ALLOCATION/USERNAME/engr501/envs/theia_cpu`: system Python 3.9, CPU PyTorch
+2.5.1 and NumPy 1.26.4 with a lock file. No research environment is activated or modified.
 
-The isolated environment setup command is `bash scripts/setup_env.sh`. It is intended to create
-`/scratch/ALLOCATION/USERNAME/engr501/envs/theia_cpu` using system Python 3.9 and installs
-pinned CPU PyTorch 2.5.1 + NumPy 1.26.4 (and their dependencies), with caches on scratch and
-an installed-package lock file. No research environment is activated or modified.
-The unchanged setup and smoke sequence was approved on 2026-11-12. Setup was attempted but
-failed before the scratch environment could be created; the temporary fallback also failed
-to download packages. See [setup attempt record](results/setup_attempt_2026-11-12.txt).
-
-Once execution resumes and environment setup succeeds, these are the prepared job commands:
+| Config | Windows | Use |
+|---|---|---|
+| `configs/export_smoke.json` | 12 (4 train 04-04 00:00–01:00, 2 val 04-09 09:00–09:30, 6 test 04-10 14:30–15:00 / 04-12 12:30–13:30) | Engineering smoke test only |
+| `configs/export_core.json` | 672 full calendar days: train 04-03..04-05, val 04-09, test 04-10, 04-12, 04-13 | Full-period experiment |
 
 ```bash
 REPO=/arc/home/USERNAME/coursework/ENGR501_Provenance
 BASE=/scratch/ALLOCATION/USERNAME/engr501
-mkdir -p "$BASE/logs"
-cd "$BASE"
-export_job=$(sbatch --parsable --export=ALL,REPO_COMMIT="$(git -C "$REPO" rev-parse HEAD)" "$REPO/slurm/export_smoke.sbatch")
-sbatch --dependency="afterok:$export_job" --export=ALL,EXPORT_ROOT="$BASE/exports/theia_e3/smoke_$export_job" "$REPO/slurm/smoke.sbatch"
+C=$(git -C "$REPO" rev-parse HEAD); D=$(git -C "$REPO" status --porcelain | wc -l)
+cd "$BASE"   # compute nodes have no git: the commit is passed in
+EXPORT=$(sbatch --parsable --export=ALL,REPO=$REPO,REPO_COMMIT=$C,EXPORT_CONFIG=configs/export_core.json,EXPORT_NAME=core "$REPO/slurm/export.sbatch")
+# after the export validates (exports/theia_e3/core_$EXPORT/validated.json):
+for m in mlp graphsage; do
+  sbatch --export=ALL,REPO=$REPO,REPO_COMMIT=$C,REPO_DIRTY=$D,EXPORT_ROOT=$BASE/exports/theia_e3/core_$EXPORT,MODEL=$m,CONFIG=configs/core.json,RUN_NAME=core_$m,EVALUATE=1 "$REPO/slurm/train.sbatch"
+done
 ```
 
 | Job | Resources | Action |
 |---|---|---|
-| `slurm/export_smoke.sbatch` | `ALLOCATION/skylake`, 1 node, 8 CPUs, 32 GB, 2 h | Use the existing unmodified helper to restore a disposable node-local DB; SELECT/COPY TO only; export the chosen windows/attributes; read Orthrus files; checksum and validate the export |
-| `slurm/smoke.sbatch` | Same account/partition, 1 node, 4 CPUs, 16 GB, 1 h | Run checks, then train each model for 2 epochs and evaluate each once, CPU only |
+| `slurm/export.sbatch` | `ALLOCATION/skylake`, 8 CPUs, 48 GB, 4 h | Restore a disposable node-local DB with the unmodified `pg_env.sh` helper; read-only SELECT/COPY TO, one scan per contiguous range; byte-exact split into per-window CSVs; Orthrus labels in a separate file; checksums, manifest and loader validation |
+| `slurm/train.sbatch` | same partition, 8 CPUs, 48 GB, ≤ 6 h | One model per job: run all tests, train, then (EVALUATE=1) one test evaluation |
+| `slurm/smoke.sbatch` | 4 CPUs, 16 GB, 1 h | Both models on the smoke export, 2 epochs each, plus `comparison.csv` |
 
 DB queries have a 40-minute timeout each. No persistent research database or PIDSMaker
-files are modified. SQL/Slurm execution against THEIA_E3 is still unverified. Both jobs
-snapshot source inputs into coursework scratch. Failure stops the job; training refuses
-execution outside Slurm. Nothing is pushed to GitHub.
+files are modified. Jobs snapshot their source inputs into coursework scratch; training
+refuses execution outside Slurm. Nothing is pushed to GitHub. Executed jobs and results
+are logged in [PROGRESS](docs/PROGRESS.md).
 
 ## Outputs and reproduction
 
-- Export: `engr501/exports/theia_e3/smoke_<jobid>/`: raw attributes, per-window operation
+- Export: `engr501/exports/theia_e3/<name>_<jobid>/`: raw attributes, per-window operation
   triples with counts, windows, separate labels, exact SQL, config, hashes and manifest.
   See [data interface](docs/data_interface.md) for the CSV format.
-- Run: `engr501/runs/smoke_<jobid>/`: source snapshot, package lock, checks, Slurm logs and `comparison.csv`;
+- Run: `engr501/runs/<run_name>_<jobid>/`: source snapshot, package lock, checks and Slurm logs (`comparison.csv` from the smoke job or `scripts/compare_runs.py`);
   each model gets `config.json`, `metadata.json`, `history.jsonl`, `best.pt`, `threshold.json`,
   `val_scores.csv`, `test_scores.csv`, and `evaluation.json`. Per-window train/val losses,
   events/groups/node counts are in history; those values support loss-curve plotting later.

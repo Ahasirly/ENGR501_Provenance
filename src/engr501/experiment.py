@@ -61,7 +61,7 @@ def make_model(architecture, config):
     return EventModel(architecture, INPUT_DIM, config['hidden_dim'], len(OPERATIONS))
 
 
-def pass_split(model, dataset, split, config, optimizer=None, collect_scores=False):
+def pass_split(model, dataset, split, config, optimizer=None, collect_scores=False, progress=None):
     import torch
     from torch.nn.functional import cross_entropy
     from .models import tensors
@@ -116,11 +116,20 @@ def pass_split(model, dataset, split, config, optimizer=None, collect_scores=Fal
         n_windows += 1
         window_log.append(dict(window_id=window.window_id, events=event_count,
                                groups=len(edges), nodes=len(window.nodes), loss=window_loss / event_count))
+        if progress and n_windows % 50 == 0:
+            print(f'{progress} {split} windows={n_windows} updates={n_updates} '
+                  f'running_loss={total_loss / total_events:.6f} t={time.monotonic():.0f}', flush=True)
     if not n_windows:
         raise ValueError(f'no {split} windows in dataset')
     # Training loss is the running loss of each batch just before its own update.
     return dict(loss=total_loss / total_events, events=total_events, groups=total_groups,
                 windows=n_windows, updates=n_updates, window_log=window_log), scores
+
+
+def _save_atomic(torch, value, path):
+    tmp = path.with_suffix('.tmp')
+    torch.save(value, tmp)
+    os.replace(tmp, path)
 
 
 def train(args):
@@ -129,37 +138,66 @@ def train(args):
     config = load_config(args.config)
     torch = setup(config)
     out = Path(args.out).resolve()
-    out.mkdir(parents=True, exist_ok=False)  # Never overwrite a run or test results.
     dataset = Dataset(args.data)
     model = make_model(args.model, config)
     optimizer = torch.optim.Adam(model.parameters(), lr=config['learning_rate'], weight_decay=config['weight_decay'])
-    save_json(out / 'config.json', config)
-    metadata = dict(architecture=args.model, dataset=str(dataset.root), dataset_manifest_sha256=dataset.manifest_hash,
-                    source_sha256=source_hashes(), torch_version=torch.__version__, python=sys.version,
-                    parameter_count=sum(p.numel() for p in model.parameters()), operations=OPERATIONS,
-                    feature_blocks=BLOCKS, input_dim=INPUT_DIM, slurm_job_id=os.environ.get('SLURM_JOB_ID'),
-                    command=sys.argv, objective='node_incident_operation_cross_entropy',
-                    score='max_incident_node_operation_cross_entropy_across_split',
-                    graph='binary_undirected_within_window_no_operation_inputs')
-    save_json(out / 'metadata.json', metadata)
-    best = math.inf
-    started = time.monotonic()
+    if not args.resume:
+        out.mkdir(parents=True, exist_ok=False)  # Never overwrite a run or test results.
+        save_json(out / 'config.json', config)
+        metadata = dict(architecture=args.model, dataset=str(dataset.root), dataset_manifest_sha256=dataset.manifest_hash,
+                        source_sha256=source_hashes(), torch_version=torch.__version__, python=sys.version,
+                        parameter_count=sum(p.numel() for p in model.parameters()), operations=OPERATIONS,
+                        feature_blocks=BLOCKS, input_dim=INPUT_DIM, slurm_job_id=os.environ.get('SLURM_JOB_ID'),
+                        command=sys.argv, objective='node_incident_operation_cross_entropy',
+                        score='max_incident_node_operation_cross_entropy_across_split',
+                        graph='binary_undirected_within_window_no_operation_inputs', segments=[])
+        save_json(out / 'metadata.json', metadata)
+        best, first_epoch, previous_seconds, records = math.inf, 1, 0.0, []
+    else:
+        # Continue an interrupted run from its last COMPLETED epoch. Training draws no random
+        # numbers after initialization (no dropout or shuffling), so the continuation is the
+        # same computation as an uninterrupted run.
+        metadata = json.loads((out / 'metadata.json').read_text())
+        if (json.loads((out / 'config.json').read_text()) != config or metadata['architecture'] != args.model
+                or metadata['dataset_manifest_sha256'] != dataset.manifest_hash
+                or metadata['source_sha256'] != source_hashes()):
+            raise ValueError('resume requires identical config, model, export and source')
+        if (out / 'evaluation.started').exists():
+            raise ValueError('run already evaluated; refusing to resume training')
+        last = torch.load(out / 'last.pt', map_location='cpu', weights_only=True)
+        model.load_state_dict(last['model'])
+        optimizer.load_state_dict(last['optimizer'])
+        best, first_epoch, previous_seconds = last['best_val_loss'], last['epoch'] + 1, last['elapsed_seconds']
+        # Drop any history line written after the last saved epoch.
+        records = (out / 'history.jsonl').read_text().splitlines()[:last['epoch']]
+        if len(records) != last['epoch']:
+            raise ValueError('history shorter than last checkpoint')
+    started = time.monotonic() - previous_seconds
+    segment = dict(slurm_job_id=os.environ.get('SLURM_JOB_ID'), first_epoch=first_epoch)
     with (out / 'history.jsonl').open('w', buffering=1) as history:
-        for epoch in range(1, config['epochs'] + 1):
-            train_stats, _ = pass_split(model, dataset, 'train', config, optimizer=optimizer)
+        for line in records:
+            history.write(line + '\n')
+        for epoch in range(first_epoch, config['epochs'] + 1):
+            train_stats, _ = pass_split(model, dataset, 'train', config, optimizer=optimizer,
+                                        progress=f'{args.model} epoch={epoch}')
             val_stats, _ = pass_split(model, dataset, 'val', config)
             record = dict(epoch=epoch, train=train_stats, val=val_stats,
                           elapsed_seconds=time.monotonic() - started)
             history.write(json.dumps(record, allow_nan=False) + '\n')
             print(f"{args.model} epoch={epoch} updates={train_stats['updates']} "
-                  f"train={train_stats['loss']:.6f} val={val_stats['loss']:.6f}", flush=True)
+                  f"train={train_stats['loss']:.6f} val={val_stats['loss']:.6f} "
+                  f"elapsed={record['elapsed_seconds']:.0f}s", flush=True)
             if val_stats['loss'] < best:
                 best = val_stats['loss']
-                torch.save(dict(model=model.state_dict(), optimizer=optimizer.state_dict(), epoch=epoch,
-                                val_loss=best, config=config, architecture=args.model,
-                                manifest_hash=dataset.manifest_hash), out / 'best.pt')
+                _save_atomic(torch, dict(model=model.state_dict(), optimizer=optimizer.state_dict(), epoch=epoch,
+                                         val_loss=best, config=config, architecture=args.model,
+                                         manifest_hash=dataset.manifest_hash), out / 'best.pt')
+            _save_atomic(torch, dict(model=model.state_dict(), optimizer=optimizer.state_dict(), epoch=epoch,
+                                     best_val_loss=best, elapsed_seconds=record['elapsed_seconds']), out / 'last.pt')
+    segment.update(last_epoch=config['epochs'], peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+    metadata.setdefault('segments', []).append(segment)
     metadata.update(training_wall_seconds=time.monotonic() - started,
-                    peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss, best_val_loss=best,
+                    peak_rss_kib=max(s['peak_rss_kib'] for s in metadata['segments']), best_val_loss=best,
                     checkpoint_sha256=sha256(out / 'best.pt'))
     save_json(out / 'metadata.json', metadata)
 
@@ -226,6 +264,7 @@ def main():
     training.add_argument('--config', required=True)
     training.add_argument('--model', choices=['mlp', 'graphsage'], required=True)
     training.add_argument('--out', required=True)
+    training.add_argument('--resume', action='store_true', help='continue OUT from its last.pt')
     evaluation = sub.add_parser('evaluate')
     evaluation.add_argument('--data', required=True)
     evaluation.add_argument('--run', required=True)
