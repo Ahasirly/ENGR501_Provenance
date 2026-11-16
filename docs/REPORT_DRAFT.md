@@ -104,7 +104,19 @@ events are kept as header-only files and skipped. Ground truth: PIDSMaker Orthru
 Compute: UBC ARC Sockeye `skylake` CPU nodes, PyTorch 2.5.1+cpu, NumPy 1.26.4, Python 3.9,
 deterministic algorithms enabled; one Slurm job per model.
 
-**[PENDING]** full-period dataset statistics (windows, events, groups, nodes, positives per split).
+Full-period export (job 14049209; 1,066,774 node records):
+
+| Split | Non-empty windows | Events | Groups | Evaluated nodes | Positives |
+|---|---|---|---|---|---|
+| Train | 203 | 18,602,775 | 3,093,894 | 414,143 | not used |
+| Val | 39 | 712,059 | 216,461 | 34,510 | 0 (benign) |
+| Test | 211 | 17,554,093 | 3,805,943 | 701,313 | 118 (base rate 0.000168) |
+
+Per-day event totals match the earlier independent inspection exactly. Largest window:
+2,504,860 events (04-10 14:15 ET). Operation classes are highly imbalanced and shift between
+days, e.g. `READ_SOCKET_PARAMS` is 19.8 % of train events but 0.9 % of val/test, `UNLINK` 0.96 % of
+train but 0.0015 % of val, and `MODIFY_FILE_ATTRIBUTES` is essentially absent from train
+(full table: `results/core_seed42/diagnostics/*/diagnostics.json`).
 
 ## 3. Differences from PIDSMaker (state these explicitly)
 
@@ -125,17 +137,81 @@ than 1,024 raw events, so we perform fewer updates per epoch than PIDSMaker on t
 
 ## 4. Implementation validation
 
-- 17 unit tests (+1 export test added later) cover feature rules, checksums and calendar
+- 19 unit tests cover feature rules, checksums and calendar
   splits, label isolation, multiplicity-weighted loss and node max scores, GraphSAGE-only
   connectivity, time ordering of groups, one optimizer update per batch, `max_val_loss`
-  configuration, tie-aware metrics and the SQL export path on a SQLite fixture.
+  configuration, exact resume after interruption, tie-aware metrics, and the SQL export path
+  plus byte-exact range splitting on a SQLite fixture. All pass in every Slurm job.
+- The range-query exporter reproduced the original per-window export bit for bit (15/15
+  files, job 14049208). A diagnostics re-scoring reproduced every saved node score exactly.
 - Real-data smoke runs 14044276 (old method) and 14044448 (current method) completed end to
   end on a 12-window subset; see `results/smoke_*/README.md`. They validate the pipeline
   only.
 
-## 5. Results **[PENDING]**
+## 5. Results
 
-## 6. Discussion **[PENDING]**
+### 5.1 Training (seed 42, 10 epochs, 31,120 updates per model)
+
+| Model | Params | Final train loss | Best val loss (epoch) | Train time | Peak RSS |
+|---|---|---|---|---|---|
+| MLP | 32,079 | 1.182 | 1.258 (10) | 26.6 min | 1.18 GiB |
+| GraphSAGE | 58,895 | 0.725 | 0.937 (8) | 32.8 min | 1.28 GiB |
+
+Uniform guessing gives 2.708. GraphSAGE predicts benign incident operations much better
+(validation loss −26 %), so neighborhood context carries real information about behavior.
+Figure: `results/core_seed42/analysis/loss_curves.svg`.
+
+### 5.2 Detection under the pre-specified protocol
+
+| Model | Threshold | Alerts | TP | FP | Precision | Recall | F1 | PR-AUC |
+|---|---|---|---|---|---|---|---|---|
+| MLP | 17.394 | 7 | 0 | 7 | 0 | 0 | 0 | 0.0013 |
+| GraphSAGE | 21.339 | 1 | 0 | 1 | 0 | 0 | 0 | 0.0241 |
+
+Threshold-free ranking (same runs): median positive rank 73,821 (MLP) vs 1,996 (GraphSAGE)
+of 701,313 nodes; precision@1000 0.004 vs 0.045; PR-AUC is 8× vs 143× the base rate.
+Figures: `analysis/pr_curves.svg`, `analysis/score_hist_{mlp,graphsage}.svg`.
+
+### 5.3 Secondary: benign-quantile threshold sensitivity
+
+At the 99.9th benign-validation percentile, GraphSAGE raises 574 alerts with 32 TP (precision
+0.056, recall 0.27, F1 0.093) and MLP raises 4,819 alerts with 9 TP (F1 0.004). At the 99th percentile:
+GraphSAGE 81 TP / 7,530 FP, MLP 34 TP / 44,125 FP. The grid was fixed in advance and is not used
+for selection.
+
+### 5.4 Seed replicates **[PENDING]** (seeds 43–46, same configuration)
+
+## 6. Discussion
+
+**Does neighborhood information help?** On every threshold-free measure, yes, and by a wide
+margin in this single-seed run: lower benign validation loss, PR-AUC about 18 times higher than MLP's,
+median positive rank about 37 times better, and more TP with far fewer FP at every fixed benign
+quantile. Both models share features, objective, data, optimizer, batching and scoring, so the
+difference comes from the encoder's access to in-window neighbors (plus the extra neighbor
+weights it brings; parameter counts differ about 1.8×). Seed replicates (5.4) test whether this
+holds beyond one initialization.
+
+**Why the PIDSMaker threshold yields zero detections.** `max_val_loss` sets the threshold at the
+single most surprising benign validation event. Here that is one `MODIFY_FILE_ATTRIBUTES` event on
+`/dev/pts/0`, an operation absent from training, so its cross-entropy (17–21) exceeds every attack
+node's score (max 15.9 / 14.8). The max rule is very sensitive to one-off rare benign
+operations, and with day-level shifts in the operation mix (e.g. `READ_SOCKET_PARAMS` 19.8 % → 0.9 %), validation
+contains such events. The top false positives on test have the same character (man-db cache
+`UNLINK` bursts), a known source of false positives for provenance IDS. This is a calibration
+failure, not an absence of signal: the highest-ranked true positives are genuine attack artifacts
+(`/var/log/mail` executed, Firefox native-messaging `gtcache` / `passwordfile.dat` writes,
+connections to `141.43.176.203`).
+
+**Why MLP ranks worse.** Without neighbors, the MLP embedding is a function of static attributes
+only, so every node with the same path/command tokens gets the same predicted operation
+distribution in every window. GraphSAGE's 65 top-scoring positives score through a subject's
+`SENDTO` toward a netflow: the context makes network sends from these processes look unusual.
+The MLP's positives score mostly via `CLONE`, which is also a common benign source of high scores.
+
+**What not to claim.** The task is offline, full-window detection; results do not transfer to
+causal streaming detection. Results come from one dataset; seeds are limited; Orthrus labels
+are not exhaustive (false positives are apparent false positives); and the alternative
+thresholds are a sensitivity analysis, not a tuned detector.
 
 ## 7. Limitations
 

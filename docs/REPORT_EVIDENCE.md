@@ -1,5 +1,23 @@
 # Formal report evidence index
 
+## Current evidence (2026-11-16, overnight run). This section supersedes the older lists below.
+
+| Report content | Source | Status |
+|---|---|---|
+| Methods, setup, PIDSMaker differences, limitations (draft text) | [REPORT_DRAFT.md](REPORT_DRAFT.md) | Draft written from code, configs and results |
+| Full-period dataset export | job 14049209, `engr501/exports/theia_e3/core_14049209/`; stats in [PROGRESS](PROGRESS.md) and [core results](../results/core_seed42/README.md) | Validated; per-day totals match the inspection |
+| Export equivalence (new range-query exporter vs original) | [export_equivalence_14049208.txt](../results/export_equivalence_14049208.txt) | 15/15 files bit-identical |
+| Pilot (runtime/memory, no test access) | [results/pilot_14049245_14049246/](../results/pilot_14049245_14049246/README.md) | Completed |
+| **Primary results**, seed 42, 10 epochs, full period | [results/core_seed42/README.md](../results/core_seed42/README.md), `analysis/` (tables, SVG loss/PR/score plots), `comparison.csv` | Completed: F1 0 for both at `max_val_loss`; PR-AUC 0.0013 (MLP) vs 0.0241 (GraphSAGE) |
+| Why the threshold yields no alerts | `results/core_seed42/diagnostics/` (job 14049488) | Single unseen-operation validation event sets the threshold; scores re-verified exactly |
+| Threshold sensitivity (secondary, pre-specified quantiles) | `results/core_seed42/analysis/threshold_sensitivity.md` | Completed; secondary only |
+| Seed replicates 43–46 | `results/core_seeds/` | See [PROGRESS](PROGRESS.md) for status |
+| Implementation validation | `tests/` (19 tests), in-job test logs under each run dir | All pass in the coursework env |
+| Smoke runs (pipeline validation only) | `results/smoke_14044276/`, `results/smoke_14044448/` | Not results |
+
+Not yet available: the final formal report text and figures in report format, a confirmed
+rubric/template, bibliography. Everything below this section is the historical 2026-11-12 index.
+
 Archive reviewed on **2026-11-12**. Course repository:
 `/arc/home/USERNAME/coursework/ENGR501_Provenance/`.
 The implemented workflow and its existing evidence are archived here. This index is not
