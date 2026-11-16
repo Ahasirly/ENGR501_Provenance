@@ -1,0 +1,258 @@
+{
+  "graphsage": {
+    "alerts": 0,
+    "best_epoch_by_val_loss": 2,
+    "best_val_loss": 2.375280083262622,
+    "checkpoint_sha256": "85c376d0575774441245bf6aecfdf8d4d89c921a4ab09adab3c07286f9575c04",
+    "config": {
+      "device": "cpu",
+      "edge_batch_size": 1024,
+      "epochs": 2,
+      "hidden_dim": 64,
+      "learning_rate": 0.001,
+      "seed": 42,
+      "threads": 4,
+      "threshold_method": "max_val_loss",
+      "weight_decay": 1e-05
+    },
+    "distinct_test_scores": 5494,
+    "epoch_seconds": [
+      0.403927612118423,
+      0.2967646745964885
+    ],
+    "epochs_completed": 2,
+    "metrics": {
+      "apparent_false_positive_rate": 0.0,
+      "f1": 0.0,
+      "fn": 118,
+      "fp": 0,
+      "n_negative": 46569,
+      "n_nodes": 46687,
+      "n_positive": 118,
+      "pr_auc": 0.022851567910137018,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tn": 46569,
+      "tp": 0
+    },
+    "nodes_at_max_test_score": 1,
+    "parameter_count": 58895,
+    "peak_rss_mib": 258.73046875,
+    "positive_base_rate": 0.0025274701737100264,
+    "positive_rank_quantiles": {
+      "q00": 130,
+      "q01": 172,
+      "q100": 19915,
+      "q25": 1326,
+      "q50": 2654,
+      "q75": 3016,
+      "q99": 14430
+    },
+    "precision_at_k": {
+      "10": 0.0,
+      "50": 0.0,
+      "100": 0.0,
+      "500": 0.012,
+      "1000": 0.017
+    },
+    "run_dir": "/scratch/ALLOCATION/USERNAME/engr501/runs/smoke_14044448/graphsage",
+    "seed": 42,
+    "test_score_quantiles": {
+      "negative": {
+        "q00": 2.343796491622925,
+        "q01": 2.647902011871338,
+        "q100": 2.8862085342407227,
+        "q25": 2.6540379524230957,
+        "q50": 2.6540379524230957,
+        "q75": 2.7258386611938477,
+        "q99": 2.856900453567505
+      },
+      "positive": {
+        "q00": 2.6549320220947266,
+        "q01": 2.720550060272217,
+        "q100": 2.863919496536255,
+        "q25": 2.840196371078491,
+        "q50": 2.8455538749694824,
+        "q75": 2.8526785373687744,
+        "q99": 2.8594260215759277
+      }
+    },
+    "test_split": {
+      "events": 502438,
+      "groups": 122399,
+      "windows": 6
+    },
+    "threshold": {
+      "alpha": 1.0,
+      "calibration": "max_node_score_over_benign_val_windows",
+      "comparison": "strict_greater_than",
+      "method": "max_val_loss",
+      "reference": "PIDSMaker evaluation.node_evaluation.threshold_method=max_val_loss",
+      "val_alert_rate": 0.0,
+      "val_nodes": 117,
+      "value": 2.887561082839966
+    },
+    "total_updates": 16,
+    "train_loss": [
+      2.6125654819775797,
+      2.531806303612418
+    ],
+    "train_split": {
+      "events": 74442,
+      "groups": 6748,
+      "windows": 4
+    },
+    "training_wall_seconds": 1.0245188921689987,
+    "updates_per_epoch": [
+      8,
+      8
+    ],
+    "val_loss": [
+      2.5172162126776625,
+      2.375280083262622
+    ],
+    "val_nodes": 117,
+    "val_score_quantiles": {
+      "q00": 2.3474197387695312,
+      "q01": 2.3567700386047363,
+      "q100": 2.887561082839966,
+      "q25": 2.652522563934326,
+      "q50": 2.727855682373047,
+      "q75": 2.7769999504089355,
+      "q99": 2.878366470336914
+    },
+    "val_split": {
+      "events": 9428,
+      "groups": 406,
+      "windows": 2
+    }
+  },
+  "mlp": {
+    "alerts": 1576,
+    "best_epoch_by_val_loss": 2,
+    "best_val_loss": 2.511254292400297,
+    "checkpoint_sha256": "8904733f66779a91567bf44c3a301bc142d525e71b6c044ba17b6ef3f4ceb02d",
+    "config": {
+      "device": "cpu",
+      "edge_batch_size": 1024,
+      "epochs": 2,
+      "hidden_dim": 64,
+      "learning_rate": 0.001,
+      "seed": 42,
+      "threads": 4,
+      "threshold_method": "max_val_loss",
+      "weight_decay": 1e-05
+    },
+    "distinct_test_scores": 2808,
+    "epoch_seconds": [
+      1.4287818931043148,
+      0.27024255599826574
+    ],
+    "epochs_completed": 2,
+    "metrics": {
+      "apparent_false_positive_rate": 0.033326891279606606,
+      "f1": 0.02833530106257379,
+      "fn": 94,
+      "fp": 1552,
+      "n_negative": 46569,
+      "n_nodes": 46687,
+      "n_positive": 118,
+      "pr_auc": 0.017044106200755055,
+      "precision": 0.015228426395939087,
+      "recall": 0.2033898305084746,
+      "tn": 45017,
+      "tp": 24
+    },
+    "nodes_at_max_test_score": 7,
+    "parameter_count": 32079,
+    "peak_rss_mib": 250.0625,
+    "positive_base_rate": 0.0025274701737100264,
+    "positive_rank_quantiles": {
+      "q00": 78,
+      "q01": 122,
+      "q100": 46117,
+      "q25": 4873,
+      "q50": 5583,
+      "q75": 6182,
+      "q99": 14404
+    },
+    "precision_at_k": {
+      "10": 0.0,
+      "50": 0.0,
+      "100": 0.01,
+      "500": 0.022,
+      "1000": 0.021
+    },
+    "run_dir": "/scratch/ALLOCATION/USERNAME/engr501/runs/smoke_14044448/mlp",
+    "seed": 42,
+    "test_score_quantiles": {
+      "negative": {
+        "q00": 2.485875368118286,
+        "q01": 2.571974754333496,
+        "q100": 2.9035251140594482,
+        "q25": 2.591141700744629,
+        "q50": 2.591141700744629,
+        "q75": 2.7314367294311523,
+        "q99": 2.897610664367676
+      },
+      "positive": {
+        "q00": 2.572505235671997,
+        "q01": 2.7171614170074463,
+        "q100": 2.8997628688812256,
+        "q25": 2.786298990249634,
+        "q50": 2.7877750396728516,
+        "q75": 2.788449764251709,
+        "q99": 2.898545503616333
+      }
+    },
+    "test_split": {
+      "events": 502438,
+      "groups": 122399,
+      "windows": 6
+    },
+    "threshold": {
+      "alpha": 1.0,
+      "calibration": "max_node_score_over_benign_val_windows",
+      "comparison": "strict_greater_than",
+      "method": "max_val_loss",
+      "reference": "PIDSMaker evaluation.node_evaluation.threshold_method=max_val_loss",
+      "val_alert_rate": 0.0,
+      "val_nodes": 117,
+      "value": 2.7912395000457764
+    },
+    "total_updates": 16,
+    "train_loss": [
+      2.682045112249721,
+      2.622523331398102
+    ],
+    "train_split": {
+      "events": 74442,
+      "groups": 6748,
+      "windows": 4
+    },
+    "training_wall_seconds": 4.412551790941507,
+    "updates_per_epoch": [
+      8,
+      8
+    ],
+    "val_loss": [
+      2.598339367276994,
+      2.511254292400297
+    ],
+    "val_nodes": 117,
+    "val_score_quantiles": {
+      "q00": 2.4921305179595947,
+      "q01": 2.5012316703796387,
+      "q100": 2.7912395000457764,
+      "q25": 2.5999808311462402,
+      "q50": 2.7842092514038086,
+      "q75": 2.785806179046631,
+      "q99": 2.789975881576538
+    },
+    "val_split": {
+      "events": 9428,
+      "groups": 406,
+      "windows": 2
+    }
+  }
+}

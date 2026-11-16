@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" font-family="sans-serif" font-size="12">
+<rect width="640" height="400" fill="white"/>
+<text x="240.0" y="22" text-anchor="middle" font-size="14">Smoke 14044448 mlp: train loss per window (last epoch)</text>
+<line x1="70" y1="350" x2="480" y2="350" stroke="black"/>
+<line x1="70" y1="40" x2="70" y2="350" stroke="black"/>
+<text x="275.0" y="388" text-anchor="middle">train window (time order)</text>
+<text x="16" y="195.0" transform="rotate(-90 16 195.0)" text-anchor="middle">window loss</text>
+<text x="70.0" y="366" text-anchor="middle">1</text>
+<line x1="70" y1="350.0" x2="480" y2="350.0" stroke="#ddd"/>
+<text x="64" y="354.0" text-anchor="end">2.6</text>
+<text x="152.0" y="366" text-anchor="middle">1.6</text>
+<line x1="70" y1="288.0" x2="480" y2="288.0" stroke="#ddd"/>
+<text x="64" y="292.0" text-anchor="end">2.609</text>
+<text x="234.00000000000003" y="366" text-anchor="middle">2.2</text>
+<line x1="70" y1="226.0" x2="480" y2="226.0" stroke="#ddd"/>
+<text x="64" y="230.0" text-anchor="end">2.618</text>
+<text x="316.0" y="366" text-anchor="middle">2.8</text>
+<line x1="70" y1="164.0" x2="480" y2="164.0" stroke="#ddd"/>
+<text x="64" y="168.0" text-anchor="end">2.627</text>
+<text x="398.0" y="366" text-anchor="middle">3.4</text>
+<line x1="70" y1="101.99999999999999" x2="480" y2="101.99999999999999" stroke="#ddd"/>
+<text x="64" y="105.99999999999999" text-anchor="end">2.636</text>
+<text x="480.0" y="366" text-anchor="middle">4</text>
+<line x1="70" y1="40.0" x2="480" y2="40.0" stroke="#ddd"/>
+<text x="64" y="44.0" text-anchor="end">2.645</text>
+<polyline points="70.0,40.0 206.7,141.3 343.3,239.1 480.0,350.0" fill="none" stroke="#1f77b4" stroke-width="2"/>
+<circle cx="70.0" cy="40.0" r="3" fill="#1f77b4"/>
+<circle cx="206.7" cy="141.3" r="3" fill="#1f77b4"/>
+<circle cx="343.3" cy="239.1" r="3" fill="#1f77b4"/>
+<circle cx="480.0" cy="350.0" r="3" fill="#1f77b4"/>
+<line x1="490" y1="50" x2="514" y2="50" stroke="#1f77b4" stroke-width="2"/>
+<text x="520" y="54">mlp last epoch</text>
+</svg>

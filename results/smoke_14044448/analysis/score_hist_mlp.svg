@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" font-family="sans-serif" font-size="12">
+<rect width="640" height="400" fill="white"/>
+<text x="240.0" y="22" text-anchor="middle" font-size="14">Smoke 14044448 mlp: node score distribution</text>
+<line x1="70" y1="350" x2="480" y2="350" stroke="black"/>
+<line x1="70" y1="40" x2="70" y2="350" stroke="black"/>
+<text x="275.0" y="388" text-anchor="middle">node score (max incident CE)</text>
+<text x="16" y="195.0" transform="rotate(-90 16 195.0)" text-anchor="middle">fraction of nodes (log)</text>
+<text x="70.0" y="366" text-anchor="middle">2.489</text>
+<line x1="70" y1="350.0" x2="480" y2="350.0" stroke="#ddd"/>
+<text x="64" y="354.0" text-anchor="end">1e-05</text>
+<text x="151.99999999999983" y="366" text-anchor="middle">2.571</text>
+<line x1="70" y1="288.0" x2="480" y2="288.0" stroke="#ddd"/>
+<text x="64" y="292.0" text-anchor="end">0.0001</text>
+<text x="234.00000000000009" y="366" text-anchor="middle">2.654</text>
+<line x1="70" y1="226.0" x2="480" y2="226.0" stroke="#ddd"/>
+<text x="64" y="230.0" text-anchor="end">0.001</text>
+<text x="315.9999999999999" y="366" text-anchor="middle">2.736</text>
+<line x1="70" y1="164.0" x2="480" y2="164.0" stroke="#ddd"/>
+<text x="64" y="168.0" text-anchor="end">0.01</text>
+<text x="398.00000000000017" y="366" text-anchor="middle">2.818</text>
+<line x1="70" y1="101.99999999999999" x2="480" y2="101.99999999999999" stroke="#ddd"/>
+<text x="64" y="105.99999999999999" text-anchor="end">0.1</text>
+<text x="480.0" y="366" text-anchor="middle">2.9</text>
+<line x1="70" y1="40.0" x2="480" y2="40.0" stroke="#ddd"/>
+<text x="64" y="44.0" text-anchor="end">1</text>
+<polyline points="70.0,168.2 83.9,168.2 90.8,168.2 139.5,138.6 146.4,124.9 153.4,149.6 160.3,168.2 167.3,168.2 174.2,124.9 181.2,82.7 188.1,149.6 195.1,149.6 202.0,168.2 306.3,138.6 320.2,168.2 361.9,77.6 368.8,72.5" fill="none" stroke="#2ca02c" stroke-width="2"/>
+<circle cx="70.0" cy="168.2" r="3" fill="#2ca02c"/>
+<circle cx="83.9" cy="168.2" r="3" fill="#2ca02c"/>
+<circle cx="90.8" cy="168.2" r="3" fill="#2ca02c"/>
+<circle cx="139.5" cy="138.6" r="3" fill="#2ca02c"/>
+<circle cx="146.4" cy="124.9" r="3" fill="#2ca02c"/>
+<circle cx="153.4" cy="149.6" r="3" fill="#2ca02c"/>
+<circle cx="160.3" cy="168.2" r="3" fill="#2ca02c"/>
+<circle cx="167.3" cy="168.2" r="3" fill="#2ca02c"/>
+<circle cx="174.2" cy="124.9" r="3" fill="#2ca02c"/>
+<circle cx="181.2" cy="82.7" r="3" fill="#2ca02c"/>
+<circle cx="188.1" cy="149.6" r="3" fill="#2ca02c"/>
+<circle cx="195.1" cy="149.6" r="3" fill="#2ca02c"/>
+<circle cx="202.0" cy="168.2" r="3" fill="#2ca02c"/>
+<circle cx="306.3" cy="138.6" r="3" fill="#2ca02c"/>
+<circle cx="320.2" cy="168.2" r="3" fill="#2ca02c"/>
+<circle cx="361.9" cy="77.6" r="3" fill="#2ca02c"/>
+<circle cx="368.8" cy="72.5" r="3" fill="#2ca02c"/>
+<line x1="490" y1="50" x2="514" y2="50" stroke="#2ca02c" stroke-width="2"/>
+<text x="520" y="54">val (benign)</text>
+<polyline points="70.0,329.4 76.9,299.8 83.9,329.4 90.8,292.1 104.7,310.8 139.5,292.1 146.4,188.0 153.4,111.6 160.3,136.8 167.3,299.8 174.2,56.2 181.2,281.2 188.1,174.8 195.1,137.9 202.0,164.7 209.0,299.8 229.8,292.1 236.8,253.1 243.7,292.1 250.7,277.0 257.6,299.8 299.3,176.8 306.3,131.4 313.2,127.7 354.9,310.8 361.9,105.0 368.8,100.5 438.3,310.8 445.3,212.5 452.2,258.4 459.2,329.4 473.1,154.1 480.0,149.9" fill="none" stroke="#1f77b4" stroke-width="2"/>
+<line x1="490" y1="68" x2="514" y2="68" stroke="#1f77b4" stroke-width="2"/>
+<text x="520" y="72">test negative</text>
+<polyline points="153.4,168.5 299.3,120.2 306.3,168.5 368.8,48.5 438.3,168.5 473.1,116.1 480.0,93.8" fill="none" stroke="#d62728" stroke-width="2"/>
+<circle cx="153.4" cy="168.5" r="3" fill="#d62728"/>
+<circle cx="299.3" cy="120.2" r="3" fill="#d62728"/>
+<circle cx="306.3" cy="168.5" r="3" fill="#d62728"/>
+<circle cx="368.8" cy="48.5" r="3" fill="#d62728"/>
+<circle cx="438.3" cy="168.5" r="3" fill="#d62728"/>
+<circle cx="473.1" cy="116.1" r="3" fill="#d62728"/>
+<circle cx="480.0" cy="93.8" r="3" fill="#d62728"/>
+<line x1="490" y1="86" x2="514" y2="86" stroke="#d62728" stroke-width="2"/>
+<text x="520" y="90">test positive</text>
+<polyline points="371.4,350.0 371.4,40.0" fill="none" stroke="#000" stroke-width="2" stroke-dasharray="6,4"/>
+<circle cx="371.4" cy="350.0" r="3" fill="#000"/>
+<circle cx="371.4" cy="40.0" r="3" fill="#000"/>
+<line x1="490" y1="104" x2="514" y2="104" stroke="#000" stroke-width="2" stroke-dasharray="6,4"/>
+<text x="520" y="108">threshold 2.791</text>
+</svg>
