@@ -47,6 +47,19 @@ def selected_windows(config):
     return sorted(windows, key=lambda w: w['t_start'])
 
 
+def contiguous_ranges(windows):
+    """Merge adjacent same-split windows into the fewest [t_start, t_end) scans."""
+    ranges = []
+    for w in windows:
+        if ranges and ranges[-1]['t_end'] == w['t_start'] and ranges[-1]['split'] == w['split']:
+            ranges[-1]['t_end'] = w['t_end']
+        else:
+            ranges.append(dict(t_start=w['t_start'], t_end=w['t_end'], split=w['split']))
+    for i, r in enumerate(ranges):
+        r['name'] = f"range_{i:02d}_{r['split']}"
+    return ranges
+
+
 def prepare(args):
     config = json.loads(Path(args.config).read_text())
     windows = selected_windows(config)
@@ -54,12 +67,14 @@ def prepare(args):
     out.mkdir(parents=True, exist_ok=False)
     (out / 'events').mkdir()
     (out / 'sql').mkdir()
+    (out / 'raw').mkdir()
     (out / 'export_config.json').write_text(json.dumps(config, indent=2) + '\n')
     with (out / 'windows.csv').open('w', newline='') as handle:
         writer = csv.DictWriter(handle, ['window_id', 't_start', 't_end', 'split'])
         writer.writeheader()
         writer.writerows(windows)
-    chosen = 'chosen(t0,t1) AS (VALUES ' + ','.join(f"({w['t_start']}::bigint,{w['t_end']}::bigint)" for w in windows) + ')'
+    ranges = contiguous_ranges(windows)
+    chosen = 'chosen(t0,t1) AS (VALUES ' + ','.join(f"({r['t_start']}::bigint,{r['t_end']}::bigint)" for r in ranges) + ')'
     sql = f"""{HEADER}COPY (WITH {chosen}, {NODE_CTE}, touched AS (
  SELECT src_node AS h FROM event_table JOIN chosen ON timestamp_rec >= t0 AND timestamp_rec < t1
  UNION SELECT dst_node AS h FROM event_table JOIN chosen ON timestamp_rec >= t0 AND timestamp_rec < t1
@@ -68,19 +83,73 @@ SELECT node_uuid, node_type, path, cmd, src_addr, src_port, dst_addr, dst_port
 FROM n JOIN touched ON touched.h = n.hash_id ORDER BY node_uuid
 ) TO STDOUT WITH (FORMAT CSV, HEADER TRUE);\n"""
     (out / 'sql/nodes.sql').write_text(sql)
-    for w in windows:
-        # Multiplicity-preserving compression only. Min timestamp is a window-membership witness.
+    for r in ranges:
+        # One scan per contiguous range (not per window). Rows are bucketed into aligned
+        # 15-minute windows (timestamp_rec is BIGINT ns, so / is integer division) and keep
+        # the per-window multiplicity-preserving compression and ORDER BY of schema v1.
+        # `split` then writes the per-window CSVs byte-for-byte as before.
+        # Min timestamp is a window-membership witness.
         sql = f"""{HEADER}COPY (WITH {NODE_CTE}, e AS (
- SELECT src_node, dst_node, operation, min(timestamp_rec) AS timestamp, count(*) AS count
- FROM event_table WHERE timestamp_rec >= {w['t_start']} AND timestamp_rec < {w['t_end']}
- GROUP BY src_node, dst_node, operation
+ SELECT timestamp_rec / {WINDOW_NS}::bigint AS window_id, src_node, dst_node, operation,
+        min(timestamp_rec) AS timestamp, count(*) AS count
+ FROM event_table WHERE timestamp_rec >= {r['t_start']} AND timestamp_rec < {r['t_end']}
+ GROUP BY 1, src_node, dst_node, operation
 )
-SELECT s.node_uuid AS src_uuid, d.node_uuid AS dst_uuid, operation AS event_type, timestamp, count
+SELECT e.window_id, s.node_uuid AS src_uuid, d.node_uuid AS dst_uuid, operation AS event_type, timestamp, count
 FROM e JOIN n s ON s.hash_id=e.src_node JOIN n d ON d.hash_id=e.dst_node
-ORDER BY s.node_uuid, d.node_uuid, operation
+ORDER BY e.window_id, s.node_uuid, d.node_uuid, operation
 ) TO STDOUT WITH (FORMAT CSV, HEADER TRUE);\n"""
-        (out / f"sql/{w['window_id']}.sql").write_text(sql)
-    print(f'Prepared {len(windows)} windows; no database queries executed.')
+        (out / f"sql/{r['name']}.sql").write_text(sql)
+    print(f'Prepared {len(windows)} windows in {len(ranges)} range queries; no database queries executed.')
+
+
+EVENT_HEADER = 'src_uuid,dst_uuid,event_type,timestamp,count\n'
+
+
+def split(args):
+    """Split range-query output (raw/<range>.csv) into events/<window_id>.csv.
+
+    Text-level split keeps PostgreSQL's CSV bytes; fields are UUIDs, operation names
+    and integers, so no quoted commas/newlines can occur (checked). Every selected
+    window gets a file, header-only when it has no events, exactly like per-window COPY.
+    """
+    out = Path(args.out)
+    windows = {w['window_id']: w for w in read_csv(out / 'windows.csv')}
+    expected_header = 'window_id,' + EVENT_HEADER
+    handles = {}
+    rows = 0
+    try:
+        for raw in sorted((out / 'raw').glob('range_*.csv')):
+            with raw.open(newline='') as source:
+                if source.readline() != expected_header:
+                    raise ValueError(f'unexpected header in {raw.name}')
+                previous = None
+                for line in source:
+                    wid, rest = line.split(',', 1)
+                    if '"' in line or rest.count(',') != 4 or not line.endswith('\n'):
+                        raise ValueError(f'unexpected CSV quoting/shape in {raw.name}')
+                    if wid not in windows:
+                        raise ValueError(f'row for unselected window {wid} in {raw.name}')
+                    ts = int(rest.rsplit(',', 2)[1])
+                    if not int(windows[wid]['t_start']) <= ts < int(windows[wid]['t_end']):
+                        raise ValueError('row timestamp outside its window')
+                    if previous is not None and int(wid) < int(previous):
+                        raise ValueError('range output not ordered by window')
+                    if wid != previous:
+                        if wid in handles:
+                            raise ValueError(f'window {wid} appears in two ranges')
+                        handles[wid] = (out / f'events/{wid}.csv').open('x', newline='')
+                        handles[wid].write(EVENT_HEADER)
+                        previous = wid
+                    handles[wid].write(rest)
+                    rows += 1
+    finally:
+        for handle in handles.values():
+            handle.close()
+    for wid in windows:
+        if wid not in handles:
+            (out / f'events/{wid}.csv').write_text(EVENT_HEADER)
+    print(json.dumps(dict(windows=len(windows), nonempty_windows=len(handles), rows=rows)))
 
 
 def finalize(args):
@@ -104,6 +173,7 @@ def finalize(args):
         purpose=config['purpose'], timestamp_unit='nanoseconds', timezone='America/New_York',
         edge_direction='PIDSMaker_stored_information_flow',
         compression='(window,src,dst,operation) multiplicity; min timestamp; no sequence retained',
+        query_layout='one scan per contiguous range, split into per-window CSVs',
         dump_md5=args.dump_md5, repo_commit_base=args.commit,
         export_script_sha256=sha256(Path(__file__)),
         query_sha256={p.name: sha256(p) for p in sorted((out / 'sql').glob('*.sql'))},
@@ -133,13 +203,15 @@ def main():
     p = sub.add_parser('prepare')
     p.add_argument('--config', required=True)
     p.add_argument('--out', required=True)
+    p = sub.add_parser('split')
+    p.add_argument('--out', required=True)
     p = sub.add_parser('finalize')
     p.add_argument('--out', required=True)
     p.add_argument('--gt', required=True, help='read-only Orthrus/E3-THEIA directory')
     p.add_argument('--dump-md5', required=True)
     p.add_argument('--commit', required=True)
     args = parser.parse_args()
-    {'prepare': prepare, 'finalize': finalize}[args.command](args)
+    {'prepare': prepare, 'split': split, 'finalize': finalize}[args.command](args)
 
 
 if __name__ == '__main__':

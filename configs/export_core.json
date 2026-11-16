@@ -1,0 +1,12 @@
+{
+  "dataset": "THEIA_E3",
+  "purpose": "full_period_core_export",
+  "window_minutes": 15,
+  "note": "PIDSMaker THEIA_E3 split. Train dates 04-02..04-08 contain events only on 04-03..04-05 (dataset_verification.md); 04-11 unused. Full calendar days; empty windows are kept as header-only files and skipped by the loader.",
+  "ranges": [
+    {"split": "train", "start": "2018-04-03T00:00:00-04:00", "end": "2018-04-06T00:00:00-04:00"},
+    {"split": "val", "start": "2018-04-09T00:00:00-04:00", "end": "2018-04-10T00:00:00-04:00"},
+    {"split": "test", "start": "2018-04-10T00:00:00-04:00", "end": "2018-04-11T00:00:00-04:00"},
+    {"split": "test", "start": "2018-04-12T00:00:00-04:00", "end": "2018-04-14T00:00:00-04:00"}
+  ]
+}

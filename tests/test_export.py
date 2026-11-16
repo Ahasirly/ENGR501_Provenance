@@ -1,4 +1,5 @@
 import argparse
+import csv
 import importlib.util
 import json
 import sqlite3
@@ -63,8 +64,19 @@ class ExportTests(unittest.TestCase):
                 query = query.replace('::text', '').replace('::bigint', '')
                 cursor = db.execute(query)
                 columns = [d[0] for d in cursor.description]
-                destination = out / 'nodes.csv' if sql.stem == 'nodes' else out / f'events/{sql.stem}.csv'
-                write_csv(destination, columns, [dict(zip(columns, row)) for row in cursor])
+                destination = out / 'nodes.csv' if sql.stem == 'nodes' else out / f'raw/{sql.stem}.csv'
+                with destination.open('w', newline='') as handle:  # PostgreSQL COPY CSV style: LF
+                    writer = csv.writer(handle, lineterminator='\n')
+                    writer.writerow(columns)
+                    writer.writerows(cursor)
+            self.assertEqual(len(list((out / 'sql').glob('range_*.sql'))), 3)
+            export.split(argparse.Namespace(out=str(out)))
+            # Same per-window rows and order as the fixture's per-window files.
+            for window in read_csv(out / 'windows.csv'):
+                got = read_csv(out / f"events/{window['window_id']}.csv")
+                self.assertEqual(len(got), len(read_csv(raw / f"events/{window['window_id']}.csv")))
+                keys = [(r['src_uuid'], r['dst_uuid'], r['event_type']) for r in got]
+                self.assertEqual(keys, sorted(keys))
             gt = root / 'gt'
             gt.mkdir()
             for attack in export.ATTACKS:
@@ -73,6 +85,37 @@ class ExportTests(unittest.TestCase):
             dataset = Dataset(out)
             self.assertEqual(sum(w.event_count for w in dataset.iter_split('train')), 10)
             self.assertEqual(sum(w.event_count for w in dataset.iter_split('test')), 4)
+
+    def test_contiguous_ranges_and_split_rejects_bad_rows(self):
+        windows = export.selected_windows(dict(self.config(), ranges=[
+            dict(split='train', start='2018-04-04T00:00:00-04:00', end='2018-04-04T01:00:00-04:00'),
+            dict(split='val', start='2018-04-09T09:00:00-04:00', end='2018-04-09T09:30:00-04:00'),
+            dict(split='test', start='2018-04-12T23:45:00-04:00', end='2018-04-13T00:15:00-04:00')]))
+        ranges = export.contiguous_ranges(windows)
+        self.assertEqual([(r['split'], (r['t_end'] - r['t_start']) // export.WINDOW_NS) for r in ranges],
+                         [('train', 4), ('val', 2), ('test', 2)])
+        with tempfile.TemporaryDirectory() as name:
+            config = Path(name) / 'c.json'
+            config.write_text(json.dumps(self.config()))
+            out = Path(name) / 'x'
+            export.prepare(argparse.Namespace(config=str(config), out=str(out)))
+            w = read_csv(out / 'windows.csv')[0]
+            header = 'window_id,' + export.EVENT_HEADER
+            raw = out / 'raw/range_00_train.csv'
+            # Timestamp outside the window it is labelled with.
+            raw.write_text(header + f"{w['window_id']},a,b,EVENT_READ,{w['t_end']},1\n")
+            with self.assertRaises(ValueError):
+                export.split(argparse.Namespace(out=str(out)))
+            for path in (out / 'events').glob('*.csv'):
+                path.unlink()
+            raw.write_text(header + f'{w["window_id"]},"a,b",c,EVENT_READ,{w["t_start"]},1\n')
+            with self.assertRaises(ValueError):
+                export.split(argparse.Namespace(out=str(out)))
+            for path in (out / 'events').glob('*.csv'):
+                path.unlink()
+            raw.write_text(header)
+            export.split(argparse.Namespace(out=str(out)))
+            self.assertEqual((out / f"events/{w['window_id']}.csv").read_text(), export.EVENT_HEADER)
 
     def test_config_rejects_wrong_split_and_overlaps(self):
         config = self.config()
