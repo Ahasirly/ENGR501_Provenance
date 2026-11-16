@@ -1,0 +1,3 @@
+precision,recall,f1,pr_auc,apparent_false_positive_rate,n_nodes,n_positive,model,export_kind,parameter_count,training_wall_seconds,peak_rss_kib,best_val_loss
+0.019411764705882354,0.559322033898305,0.03752131893121091,0.029795807866310097,0.07159269041637141,46687,118,mlp,real_data_smoke_subset_not_full_benchmark,32079,50.98243645206094,272548,2.5809002480974224
+0.0,0.0,0.0,0.03224965714525608,4.294702484485387e-05,46687,118,graphsage,real_data_smoke_subset_not_full_benchmark,58895,26.482684867922217,274344,2.4791747114645206

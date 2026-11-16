@@ -1,0 +1,8 @@
+{
+  "calibration": "max_node_score_over_benign_val_windows",
+  "comparison": "strict_greater_than",
+  "quantile": 0.99,
+  "val_alert_rate": 0.008547008547008548,
+  "val_nodes": 117,
+  "value": 2.8002829551696777
+}

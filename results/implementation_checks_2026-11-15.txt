@@ -1,0 +1,34 @@
+Coursework-environment checks, 2026-11-15; synthetic fixtures only, not THEIA detection results.
+Host: login02 (unit tests only; training refuses execution outside Slurm).
+Environment: /scratch/ALLOCATION/USERNAME/engr501/envs/theia_cpu
+  created by `bash scripts/setup_env.sh` (exit 0) at repo commit 051df41;
+  setup log: /scratch/ALLOCATION/USERNAME/engr501/logs/setup_env_2026-11-15.log
+  torch 2.5.1+cpu, numpy 1.26.4; full lock in the env's requirements.lock.txt:
+  filelock==3.19.1 fsspec==2025.10.0 Jinja2==3.1.6 MarkupSafe==3.0.4 mpmath==1.3.0
+  networkx==3.2.1 numpy==1.26.4 sympy==1.13.1 torch==2.5.1+cpu typing_extensions==4.16.0
+Command: PYTHONPATH=src $ENV/bin/python -B -m unittest discover -s tests -v
+
+test_config_rejects_wrong_split_and_overlaps (test_export.ExportTests) ... ok
+test_export_prepare_and_finalize_without_db (test_export.ExportTests) ... ok
+test_checksum_failure (test_pipeline.DataTests) ... ok
+test_counts_split_local_indices_and_no_label_read (test_pipeline.DataTests) ... ok
+test_event_outside_window_rejected (test_pipeline.DataTests) ... ok
+test_temporal_split_rejected_even_with_valid_checksum (test_pipeline.DataTests) ... ok
+test_no_identity_time_or_ephemeral_port_features (test_pipeline.FeaturesTests) ... ok
+test_normalization_missing_and_field_separation (test_pipeline.FeaturesTests) ... ok
+test_calibration_ties_and_no_positive_population (test_pipeline.MetricTests) ... ok
+test_known_metrics (test_pipeline.MetricTests) ... ok
+test_ties_use_groups (test_pipeline.MetricTests) ... ok
+test_finite_gradients_and_checkpoint_round_trip (test_pipeline.ModelTests) ... ok
+test_multiplicity_weighted_loss_and_node_max_scores (test_pipeline.ModelTests) ... ok
+test_only_graphsage_uses_connectivity_and_labels_are_not_graph_inputs (test_pipeline.ModelTests) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 126.093s
+
+OK
+Prepared 4 windows; no database queries executed.
+{"train": 10, "val": 3, "test": 4}
+
+Note: wall time is dominated by slow small-file metadata operations on /scratch at the
+time (about 1-7 s per file create on 2026-11-15), not by computation.

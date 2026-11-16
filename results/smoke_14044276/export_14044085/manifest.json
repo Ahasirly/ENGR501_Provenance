@@ -1,0 +1,104 @@
+{
+  "compression": "(window,src,dst,operation) multiplicity; min timestamp; no sequence retained",
+  "created_at": "2026-11-16T00:38:43.561748+00:00",
+  "dataset": "THEIA_E3",
+  "dump_md5": "ec1448a25269b0b903c1cfdf182c42c1",
+  "edge_direction": "PIDSMaker_stored_information_flow",
+  "event_counts": {
+    "events/1692016.csv": 18815,
+    "events/1692017.csv": 18474,
+    "events/1692018.csv": 18827,
+    "events/1692019.csv": 18326,
+    "events/1692532.csv": 5430,
+    "events/1692533.csv": 3998,
+    "events/1692650.csv": 62788,
+    "events/1692651.csv": 160241,
+    "events/1692834.csv": 57815,
+    "events/1692835.csv": 32202,
+    "events/1692836.csv": 111547,
+    "events/1692837.csv": 77845
+  },
+  "export_config": {
+    "dataset": "THEIA_E3",
+    "purpose": "real_data_smoke_subset_not_full_benchmark",
+    "ranges": [
+      {
+        "end": "2018-04-04T01:00:00-04:00",
+        "split": "train",
+        "start": "2018-04-04T00:00:00-04:00"
+      },
+      {
+        "end": "2018-04-09T09:30:00-04:00",
+        "split": "val",
+        "start": "2018-04-09T09:00:00-04:00"
+      },
+      {
+        "end": "2018-04-10T15:00:00-04:00",
+        "split": "test",
+        "start": "2018-04-10T14:30:00-04:00"
+      },
+      {
+        "end": "2018-04-12T13:30:00-04:00",
+        "split": "test",
+        "start": "2018-04-12T12:30:00-04:00"
+      }
+    ],
+    "window_minutes": 15
+  },
+  "export_script_sha256": "7d6af3cee4d59633800f33100685fa555407e06dc65b3d001c47353e10d16415",
+  "purpose": "real_data_smoke_subset_not_full_benchmark",
+  "query_sha256": {
+    "1692016.sql": "c75947991e192fc7e817b1d6a055d1eb2a0bb6984250883676dfc725d73c8e03",
+    "1692017.sql": "690664e28b333fe55b0fcc30071aec93032a1b4c03fa56e9253e80d40f8e6088",
+    "1692018.sql": "855653b34736a9971be49322fe8a072e1f6e17e4c6d1aab05a40937c95715f4d",
+    "1692019.sql": "036e80ee4a327272c986647e41ee7e4c07b5cc125472ac6dacd93a129da9e7a8",
+    "1692532.sql": "4ee55e9742593b48f84dffa690af3dff48b5d61d46bf4857e720e53ed138e90d",
+    "1692533.sql": "29f08ec84ef382e1c31d43fbe0d4cca0282976d36cd2898ebdc3810de53b1ef9",
+    "1692650.sql": "94e99eb9a2a062f5812f193229cdfb939ae8f2afa700c2e9bf9c5bd9c7d01fd1",
+    "1692651.sql": "65d4c1fa8e4190e074d78616163218ca08814235324d4975f8741811ff7ea7fc",
+    "1692834.sql": "335721127dfaf3fb1e91232ac8a846b8565519384597c9ff4273772d8fd13978",
+    "1692835.sql": "5f18b1c16e6e0d91a36db79edf3118fbe8bb1a2645543307e00930762a83f230",
+    "1692836.sql": "b21f26236898cf71228f28db1800d4a728b64c2f753331f3575a8d96348d07ae",
+    "1692837.sql": "b95d9b3be018000ff8e700407aa7892327df8d2907010360f17ccb6b0075f262",
+    "nodes.sql": "ed63659ca32d1fdb2280339e516d821b8d138f1474357375e40765e5654d53cf"
+  },
+  "repo_commit_base": "051df417b53d8d47b5e30f7affd991b288074d75",
+  "row_counts": {
+    "events/1692016.csv": 1740,
+    "events/1692017.csv": 1635,
+    "events/1692018.csv": 1819,
+    "events/1692019.csv": 1554,
+    "events/1692532.csv": 151,
+    "events/1692533.csv": 255,
+    "events/1692650.csv": 7381,
+    "events/1692651.csv": 40832,
+    "events/1692834.csv": 12391,
+    "events/1692835.csv": 8463,
+    "events/1692836.csv": 25078,
+    "events/1692837.csv": 28254,
+    "labels.csv": 119,
+    "nodes.csv": 48107,
+    "windows.csv": 12
+  },
+  "schema_version": 1,
+  "sha256": {
+    "events/1692016.csv": "e7df34d1eeae8014aef5e8dace10d2d5a105b56d5342f788d767e73ffadbed90",
+    "events/1692017.csv": "2af18e1a4b1f6cb3c31b5c1414d5f16bfa44ce2bb09202af7c2891b828389187",
+    "events/1692018.csv": "236c0a3ba64ab8e7649c16c2b51cc8b4efd55919888fe6fd433f6f220b04cea5",
+    "events/1692019.csv": "b971c3265de9fbb8a9ac384684cb1fcc7fd92d10b63bbfe0131aa9b72cfcdbfe",
+    "events/1692532.csv": "8dc70dfda2373e0d0604a93f904b4dd1cd6fb52b8c603da719614f5262646bb0",
+    "events/1692533.csv": "0b2fe78feaa907e77bfbb99fc2dc385ec8052b77265368592040b31ed9ba757d",
+    "events/1692650.csv": "a96ebc337ce7730e5339cc2d9186364df2b024e1e710e9837be45f0c3402f835",
+    "events/1692651.csv": "d8a99c94c7c7c86097516aac346068b34693e89ecbfb2b73893172cbdcb3ebe6",
+    "events/1692834.csv": "a460cd0459f3ab4f5fd64724afcb63cf719d20af13ceb65a5fcf19d54195b934",
+    "events/1692835.csv": "a07202bcfc484cf2ed928cb0d7676ba7bc7a36dbb72cbab48af20520cafbeddc",
+    "events/1692836.csv": "82cffe9ddab746a83339fd76f809ea71bc1093e660b01fda93bf958f47af5238",
+    "events/1692837.csv": "a0dc273a916a287ff70552adbb6434acc295e01e6ad46a830d5483c064bcbd20",
+    "labels.csv": "25dfa66ac0579f80bb248ca4e4c362e475a602dc48894ababf2919f07825dd4c",
+    "nodes.csv": "70422230540c8aea0824f5e7fd736900e55be55bc6592c8ac4203597309ea575",
+    "windows.csv": "6a8811e3a7fb06924f7f5719cd00b0ba84c1913ad11814117d8488b9c0c2cd6d"
+  },
+  "timestamp_unit": "nanoseconds",
+  "timezone": "America/New_York",
+  "window_minutes": 15
+}

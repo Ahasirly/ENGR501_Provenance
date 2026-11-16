@@ -3,12 +3,12 @@
 ENGR 501 Deep Learning, UBC Okanagan. Dr. Ling Bai confirmed that workflow completeness
 and quality are the priority; high detection performance is not required.
 
-**Status (2026-11-12): implementation archived; real-data execution pending.** The approved
-setup attempt was blocked by read-only coursework scratch and package-index DNS failures.
-The current focus is the archive review; no jobs or training have started. See the
-[development checkpoint](docs/PROGRESS.md) and [formal report evidence index](docs/REPORT_EVIDENCE.md).
-The saved checks remain 11 passed / 3 PyTorch tests skipped. No model performance has been
-measured. Additional diversity queries are deferred, not a gate.
+**Status (2026-11-15): real-data smoke test passed end to end.** The environment is installed and
+the full suite passes 14/14 with no skips ([record](results/implementation_checks_2026-11-15.txt)).
+Export 14044085 and smoke run 14044276 completed ([smoke summary](results/smoke_14044276/README.md)).
+Smoke metrics are partial-subset engineering checks, not benchmark performance. Next: the
+full-period export and 10-epoch core run. See the [development checkpoint](docs/PROGRESS.md) and
+[formal report evidence index](docs/REPORT_EVIDENCE.md). Additional diversity queries are deferred, not a gate.
 THEIA_E3 only, two models only, 15-minute windows, no hyperparameter search or ablations.
 
 ## Implemented comparison

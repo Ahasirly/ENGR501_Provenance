@@ -29,6 +29,14 @@ and the historical three-way label scheme are superseded; write the final Method
 from README, current code/configs and the implemented data interface, not the old proposal
 in isolation.
 
+> **Update, 2026-11-15:** A validated real-data *smoke* export (job 14044085), 14/14 PyTorch
+> tests, both models' checkpoints, measured parameter counts (32,079 / 58,895), training time,
+> peak memory, per-epoch losses, thresholds and a smoke comparison table now exist:
+> [smoke summary](../results/smoke_14044276/README.md) and
+> [environment check record](../results/implementation_checks_2026-11-15.txt). These cover the
+> 12-window subset only and can support a Methods/validation section. They cannot be used as Results:
+> the list below still applies to the full-period experiment.
+
 ## Material not yet available
 
 - A validated real-data coursework export and its final manifest/file hashes.

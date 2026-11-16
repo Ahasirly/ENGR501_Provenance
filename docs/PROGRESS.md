@@ -1,5 +1,20 @@
 # ENGR 501 development checkpoint
 
+> **Update, 2026-11-15:** Execution resumed. Scratch is writable again and package indexes
+> resolve. `bash scripts/setup_env.sh` succeeded at commit `051df41`: the coursework env
+> `engr501/envs/theia_cpu` has torch 2.5.1+cpu and numpy 1.26.4 (lock in the env). With it,
+> the full suite passed **14/14 with no skips**
+> ([record](../results/implementation_checks_2026-11-15.txt)). Scratch small-file metadata was
+> very slow that day (about 1-7 s per file create); large-file throughput was normal.
+> Real-data export job **14044085** completed in 16.5 min: 74,442 / 9,428 / 502,438
+> train/val/test events as expected, dump MD5 matched, 15/15 checksums verified.
+> Smoke job **14044276** completed in 15.7 min: tests 14/14 in-job, both models trained
+> 2 epochs, evaluated once, `comparison.csv` written. Summary and caveats:
+> [results/smoke_14044276/README.md](../results/smoke_14044276/README.md). The smoke models
+> received only 8 updates each and the threshold rests on 117 val nodes, so these metrics
+> are engineering checks only. **Steps 1-7 of the resume sequence below are done.** Next is
+> step 8: propose the bounded full-period export and fixed 10-epoch core run for review.
+
 > **Update, 2026-11-12:** The user approved resuming the prepared setup/export/smoke
 > sequence. Setup stopped on read-only coursework scratch; a temporary-venv attempt
 > also failed because package indexes could not be resolved. No PyTorch/NumPy was
