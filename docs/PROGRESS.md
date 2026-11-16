@@ -21,7 +21,9 @@
 > groups, 1,024-group update batches (`edge_batch_size`), `threshold_method: max_val_loss`
 > replacing `threshold_quantile: 0.99` in both configs. 17/17 tests pass (3 new). Smoke run
 > 14044276 used the OLD method (per-window updates, 99th percentile); rerun the smoke test with the
-> new code before the full-period run. Kept from our design rather than PIDSMaker: 10 epochs without
+> new code before the full-period run. **Done:** smoke rerun 14044448 passed with the new method
+> ([summary](../results/smoke_14044448/README.md)); 17/17 tests in-job. Next: full-period export
+> and 10-epoch core run, pending a decision on export query structure. Kept from our design rather than PIDSMaker: 10 epochs without
 > early stopping, no dropout, no test scoring during training, and no word2vec or clustering.
 
 > **Update, 2026-11-12:** The user approved resuming the prepared setup/export/smoke

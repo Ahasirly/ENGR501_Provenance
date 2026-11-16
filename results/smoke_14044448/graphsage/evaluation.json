@@ -1,0 +1,96 @@
+{
+  "apparent_false_positive_rate": 0.0,
+  "best_epoch": 2,
+  "dataset_manifest_sha256": "1c9edd13108613e7552b7c2bdb1f57a39a0381165d3a92d0286027026be746f4",
+  "export_kind": "real_data_smoke_subset_not_full_benchmark",
+  "f1": 0.0,
+  "fn": 118,
+  "fp": 0,
+  "gt_in_evaluated_test": 118,
+  "gt_in_export_nodes": 118,
+  "gt_total": 118,
+  "n_negative": 46569,
+  "n_nodes": 46687,
+  "n_positive": 118,
+  "pr_auc": 0.022851567910137018,
+  "pr_auc_definition": "average_precision_tie_grouped",
+  "precision": 0.0,
+  "recall": 0.0,
+  "test": {
+    "events": 502438,
+    "groups": 122399,
+    "loss": 2.5791183130387285,
+    "updates": 0,
+    "window_log": [
+      {
+        "events": 62788,
+        "groups": 7381,
+        "loss": 2.521022983513843,
+        "nodes": 2577,
+        "window_id": "1692650"
+      },
+      {
+        "events": 160241,
+        "groups": 40832,
+        "loss": 2.6129897563840365,
+        "nodes": 11538,
+        "window_id": "1692651"
+      },
+      {
+        "events": 57815,
+        "groups": 12391,
+        "loss": 2.55440802253737,
+        "nodes": 3880,
+        "window_id": "1692834"
+      },
+      {
+        "events": 32202,
+        "groups": 8463,
+        "loss": 2.5417604654311066,
+        "nodes": 2559,
+        "window_id": "1692835"
+      },
+      {
+        "events": 111547,
+        "groups": 25078,
+        "loss": 2.5511282301056393,
+        "nodes": 6386,
+        "window_id": "1692836"
+      },
+      {
+        "events": 77845,
+        "groups": 28254,
+        "loss": 2.630167554891732,
+        "nodes": 26262,
+        "window_id": "1692837"
+      }
+    ],
+    "windows": 6
+  },
+  "threshold": 2.887561082839966,
+  "tn": 46569,
+  "tp": 0,
+  "val": {
+    "events": 9428,
+    "groups": 406,
+    "loss": 2.375280083262622,
+    "updates": 0,
+    "window_log": [
+      {
+        "events": 5430,
+        "groups": 151,
+        "loss": 2.368520336959024,
+        "nodes": 53,
+        "window_id": "1692532"
+      },
+      {
+        "events": 3998,
+        "groups": 255,
+        "loss": 2.3844610293427966,
+        "nodes": 77,
+        "window_id": "1692533"
+      }
+    ],
+    "windows": 2
+  }
+}
