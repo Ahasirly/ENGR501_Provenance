@@ -1,0 +1,4 @@
+1274fb3c84e37c0505f1b0cef3cfe9956f778caf4619f5f3abec9bbe3d553a36  mlp/best.pt
+b29859ad96019f85d3f35c900c9b4cdbd12a3af714b7a30b5eefb303c01497c3  mlp/last.pt
+9da9d8ebf401c0eaceedd4f370eb44dad9abb921f4b30572e73a5c24bbbc2741  mlp/test_scores.csv
+e35f498ee1dc36ae684b368f3e95b903a0784065bd9c3840d3378ce5375c13e0  mlp/val_scores.csv

@@ -1,0 +1,85 @@
+{
+  "architecture": "graphsage",
+  "best_val_loss": 0.9862810944661535,
+  "checkpoint_sha256": "c9eb7276103677fc09cab7cc8b2f896aee8ae6560ecf3a82bc21db36112c197b",
+  "command": [
+    "/scratch/ALLOCATION/USERNAME/engr501/runs/core_s44_graphsage_14049485/code/src/engr501/experiment.py",
+    "train",
+    "--data",
+    "/scratch/ALLOCATION/USERNAME/engr501/exports/theia_e3/core_14049209",
+    "--model",
+    "graphsage",
+    "--config",
+    "/scratch/ALLOCATION/USERNAME/engr501/runs/core_s44_graphsage_14049485/code/configs/core_seed44.json",
+    "--out",
+    "/scratch/ALLOCATION/USERNAME/engr501/runs/core_s44_graphsage_14049485/graphsage"
+  ],
+  "dataset": "/scratch/ALLOCATION/USERNAME/engr501/exports/theia_e3/core_14049209",
+  "dataset_manifest_sha256": "7b7ed55d5f6d7a5c66d787453a943171a503a6182b6737ab8bff4678a03db03e",
+  "feature_blocks": [
+    [
+      "path",
+      128
+    ],
+    [
+      "cmd",
+      128
+    ],
+    [
+      "network",
+      64
+    ],
+    [
+      "port",
+      32
+    ]
+  ],
+  "graph": "binary_undirected_within_window_no_operation_inputs",
+  "input_dim": 355,
+  "objective": "node_incident_operation_cross_entropy",
+  "operations": [
+    "EVENT_BOOT",
+    "EVENT_CLONE",
+    "EVENT_CONNECT",
+    "EVENT_EXECUTE",
+    "EVENT_MODIFY_FILE_ATTRIBUTES",
+    "EVENT_OPEN",
+    "EVENT_READ",
+    "EVENT_READ_SOCKET_PARAMS",
+    "EVENT_RECVFROM",
+    "EVENT_RECVMSG",
+    "EVENT_SENDMSG",
+    "EVENT_SENDTO",
+    "EVENT_UNLINK",
+    "EVENT_WRITE",
+    "EVENT_WRITE_SOCKET_PARAMS"
+  ],
+  "parameter_count": 58895,
+  "peak_rss_kib": 1335524,
+  "python": "3.9.25 (main, Aug  6 2026, 00:00:00) \n[GCC 11.5.0 20240719 (Red Hat 11.5.0-14)]",
+  "score": "max_incident_node_operation_cross_entropy_across_split",
+  "segments": [
+    {
+      "first_epoch": 1,
+      "last_epoch": 10,
+      "peak_rss_kib": 1335524,
+      "slurm_job_id": "14049485"
+    }
+  ],
+  "slurm_job_id": "14049485",
+  "source_sha256": {
+    "scripts/aggregate_seeds.py": "2c3f3b44308c088adde1b18c28b1ba04991590fead327f7c5b444b07d4e49941",
+    "scripts/analyze_runs.py": "f114e18f052881a96bf35107653c5c68591892964958620f9b529bf65d56034a",
+    "scripts/compare_runs.py": "bf8b96e1955fc1b94dc08468be7d45e36b3a34372f310814c0993086910097d7",
+    "scripts/diagnose_scores.py": "1996e9dacb42a4987249833bbba6b206f38649297d97e9d88738adfa81802452",
+    "scripts/threshold_sensitivity.py": "1a7ae7049655d4d8ad9710822fd1e80eae9894cdec64dcab6405d499c6dbeb9c",
+    "src/engr501/__init__.py": "75f1aaa1e6881dba2ee3e79701296ca0253b863e8ac0927f27f3e47584a7338e",
+    "src/engr501/data.py": "319ecdb7ffe35ae471d4ec60035545039fd423d08df434f31521bf01dcc1032b",
+    "src/engr501/experiment.py": "3532454bbd29de3149458c17d126639599014585e57cd209490200cc9942ec4e",
+    "src/engr501/features.py": "96a4000d36aaf327cdb6c1e4153016b31ad8a6b351e5184e7a8c7e3f78051c65",
+    "src/engr501/metrics.py": "544c45b69efc7a586a81bd180e3ab0607d17dc8af6aa7cd5dc8b62fdbed37678",
+    "src/engr501/models.py": "b39b8ea9ef59ec74230967ae2a4a04d5360dcebaecdc7ca246e9062ae5bdd2bc"
+  },
+  "torch_version": "2.5.1+cpu",
+  "training_wall_seconds": 2179.775201556273
+}

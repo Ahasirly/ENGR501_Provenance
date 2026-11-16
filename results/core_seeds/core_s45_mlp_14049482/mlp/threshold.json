@@ -1,0 +1,10 @@
+{
+  "alpha": 1.0,
+  "calibration": "max_node_score_over_benign_val_windows",
+  "comparison": "strict_greater_than",
+  "method": "max_val_loss",
+  "reference": "PIDSMaker evaluation.node_evaluation.threshold_method=max_val_loss",
+  "val_alert_rate": 0.0,
+  "val_nodes": 34510,
+  "value": 17.248493194580078
+}

@@ -14,7 +14,27 @@
 >    test 17,554,093 / 3,805,943 / 211; 1,066,774 nodes; 118 Orthrus nodes. Per-day totals match
 >    `dataset_verification.md` exactly. Path: `engr501/exports/theia_e3/core_14049209/`.
 > 4. *Pilot* (`configs/pilot.json` = core with 1 epoch, training + validation only, no test
->    access): jobs **14049240** (MLP) and **14049241** (GraphSAGE).
+>    access): jobs **14049240** (MLP) and **14049241** (GraphSAGE) failed at once with
+>    `git: command not found` (compute nodes have no git); fixed in `b01811c` (the submitter passes
+>    REPO_COMMIT/REPO_DIRTY); empty run dirs kept. Reruns **14049245/14049246** OK: 3,112 updates/epoch,
+>    146 s (MLP) / 159 s (GraphSAGE) per epoch, about 1.2 GB RSS
+>    ([record](../results/pilot_14049245_14049246/README.md)). Exact `--resume` added in `a8522df`.
+> 5. *Core run, seed 42*, 10 epochs, commit `a8522df`: **14049272** (MLP, 37 min), **14049273** (GraphSAGE,
+>    42 min). F1 0 for both at `max_val_loss`; PR-AUC 0.0013 vs 0.0241
+>    ([record](../results/core_seed42/README.md)).
+> 6. *Diagnostics* **14049488** (13 min, analysis only): the threshold is set by one benign val node
+>    (`/dev/pts/0`, `MODIFY_FILE_ATTRIBUTES`); recomputed scores equal the saved ones exactly.
+> 7. *Seed replicates 43–46* (configs committed in `aae62ca` before test results; code `1b69cc2`, `src/`
+>    identical to `a8522df`): MLP **14049480–14049483**, GraphSAGE **14049484–14049487**, two afterany
+>    chains (≤ 2 concurrent), all COMPLETED with 19/19 in-job tests. Result: GraphSAGE has the lower val
+>    loss in 5/5 seeds; detection ranking is seed-unstable (PR-AUC higher in 4/5, ROC-AUC in 3/5); seed
+>    42 was GraphSAGE's best seed. At `max_val_loss`, 4 TP in total over 10 runs (all MLP seed 45)
+>    ([record](../results/core_seeds/README.md)). Added `scripts/rank_metrics.py` (threshold-free,
+>    reads saved scores).
+> 8. *Docs*: REPORT_DRAFT §5.4/Discussion/Limitations filled from the seed results; README,
+>    REPORT_EVIDENCE updated. **All planned experiments are complete.** No jobs are running.
+>    Next: write the formal report from `REPORT_DRAFT.md`. Optional, not started: more seeds;
+>    diagnostics for seeds 43–46.
 
 > **Update, 2026-11-15:** Execution resumed. Scratch is writable again and package indexes
 > resolve. `bash scripts/setup_env.sh` succeeded at commit `051df41`: the coursework env

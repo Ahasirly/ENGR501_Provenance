@@ -1,7 +1,6 @@
 # ENGR 501 report draft material: MLP vs GraphSAGE on THEIA_E3
 
-Working draft for the formal report, not the report itself. Sections marked
-**[PENDING]** wait for experiments; every number elsewhere comes from a saved artifact
+Working draft for the formal report, not the report itself. All planned experiments are complete; every number comes from a saved artifact
 named next to it. Write the final Methods from this file, the README and the code, not
 from the original proposal.
 
@@ -179,17 +178,37 @@ At the 99.9th benign-validation percentile, GraphSAGE raises 574 alerts with 32 
 GraphSAGE 81 TP / 7,530 FP, MLP 34 TP / 44,125 FP. The grid was fixed in advance and is not used
 for selection.
 
-### 5.4 Seed replicates **[PENDING]** (seeds 43–46, same configuration)
+### 5.4 Seed replicates (seeds 42–46, same configuration; `results/core_seeds/README.md`)
+
+Configs for seeds 43–46 were committed before any test result was seen; only the seed changes.
+Values are mean ± sample std [min, max] over 5 seeds.
+
+| Model | Best val loss | PR-AUC | ROC-AUC | Recall@1k | TP at `max_val_loss` (all seeds) |
+|---|---|---|---|---|---|
+| MLP | 1.235 ± 0.055 [1.172, 1.291] | 0.0058 ± 0.0070 [0.0004, 0.0157] | 0.858 ± 0.046 | 0.080 [0.000, 0.305] | 4 (seed 45 only) |
+| GraphSAGE | 1.004 ± 0.051 [0.937, 1.067] | 0.0104 ± 0.0102 [0.0017, 0.0241] | 0.880 ± 0.057 | 0.202 [0.085, 0.381] | 0 |
+
+Paired by seed (GraphSAGE vs MLP): lower validation loss in 5/5 (Δ −0.23 ± 0.08); higher PR-AUC in
+4/5 (Δ +0.005 ± 0.012); higher ROC-AUC in 3/5; higher recall@1k in 4/5, tied in 1. Seed 42 was GraphSAGE's
+best seed on every ranking measure. At `max_val_loss`, F1 is 0 in 9/10 runs; MLP seed 45 raises 24 alerts
+with 4 TP (the `/var/log/mail` implant file and three processes executing it). In every run the
+threshold is a single benign validation node (`/dev/pts/0` in 6/10, a port-80 netflow in 4/10);
+thresholds range 16.6–28.2 and alert counts 1–211. Tables: `results/core_seeds/aggregate/`.
 
 ## 6. Discussion
 
-**Does neighborhood information help?** On every threshold-free measure, yes, and by a wide
-margin in this single-seed run: lower benign validation loss, PR-AUC about 18 times higher than MLP's,
-median positive rank about 37 times better (lower), and more TP with far fewer FP at every fixed benign
-quantile. Both models share features, objective, data, optimizer, batching and scoring, so the
-difference comes from the encoder's access to in-window neighbors (plus the extra neighbor
-weights it brings; parameter counts differ about 1.8×). Seed replicates (5.4) test whether this
-holds beyond one initialization.
+**Does neighborhood information help?** For modelling benign behavior, yes, robustly: GraphSAGE's
+validation loss is lower in all five seeds (about −19 % on average). For ranking attack nodes the evidence
+is directional but not robust. The seed-42 run suggested a large advantage (PR-AUC about 18× MLP's, median
+positive rank about 37× better), but seed 42 turned out to be GraphSAGE's best seed. Over five seeds GraphSAGE
+has higher PR-AUC in 4/5 and higher ROC-AUC in only 3/5, and the mean differences are smaller than the
+seed-to-seed spread. The most consistent detection-side signal is at the very top of the ranking: GraphSAGE
+places more positives in its top 1,000 nodes in 4/5 seeds (one tie), and 7 positives are in its top 1,000 in
+every seed (MLP: none). Both models share features, objective, data, optimizer, batching and scoring, so the
+differences come from the encoder's access to in-window neighbors (plus its extra neighbor weights; parameter
+counts differ about 1.8×). The honest conclusion is that a better benign model did not reliably become a
+better detector in this setup, and that five seeds are enough to show this instability but not to
+settle a detection difference. This matches PIDSMaker's report of substantial seed sensitivity.
 
 **Why the PIDSMaker threshold yields zero detections.** `max_val_loss` sets the threshold at the
 single most surprising benign validation event. Here that is one `MODIFY_FILE_ATTRIBUTES` event on
@@ -197,7 +216,9 @@ single most surprising benign validation event. Here that is one `MODIFY_FILE_AT
 node's score (max 15.9 / 14.8). The max rule is very sensitive to one-off rare benign
 operations, and with day-level shifts in the operation mix (e.g. `READ_SOCKET_PARAMS` 19.8 % → 0.9 %), validation
 contains such events. The top false positives on test have the same character (man-db cache
-`UNLINK` bursts), a known source of false positives for provenance IDS. This is a calibration
+`UNLINK` bursts), a known source of false positives for provenance IDS. The seed replicates confirm this pattern: in all 10
+runs the threshold is one benign validation node (`/dev/pts/0` in 6, a port-80 netflow in 4), and the
+threshold moves between 16.6 and 28.2 with the seed alone. This is a calibration
 failure, not an absence of signal: the highest-ranked true positives are genuine attack artifacts
 (`/var/log/mail` executed, Firefox native-messaging `gtcache` / `passwordfile.dat` writes,
 connections to `141.43.176.203`).
@@ -209,15 +230,19 @@ subject's `SENDTO` toward a netflow: the context makes network sends from these 
 The MLP's positives score mostly via `CLONE`, which is also a common benign source of high scores.
 
 **What not to claim.** The task is offline, full-window detection; results do not transfer to
-causal streaming detection. Results come from one dataset; seeds are limited; Orthrus labels
+causal streaming detection. Results come from one dataset; five seeds show a robust benign-loss difference but not a robust detection difference; Orthrus labels
 are not exhaustive (false positives are apparent false positives); and the alternative
 thresholds are a sensitivity analysis, not a tuned detector.
 
 ## 7. Limitations
 
 - Offline full-window context (Section 1.1); not a causal streaming detector.
-- One seed per model (unless seed replicates are reported); PIDSMaker reports substantial
-  seed instability for PIDS models.
+- Five seeds per model. Detection metrics vary across seeds as much as between models, which is
+  consistent with PIDSMaker's reported seed instability; more seeds would be needed to test a detection
+  difference.
+- Evaluation uses `best.pt` (lowest validation loss). Validation loss is a benign-modelling criterion
+  and only loosely tracks detection quality (observed rank agreement across seeds: GraphSAGE 0.9, MLP 0.3;
+  n = 5, not used for selection).
 - Static final-state node attributes; historical attribute versions are not available.
 - Orthrus labels are not exhaustive; false positives are apparent false positives.
 - Long-lived entities later labelled malicious also occur in benign training data and are
