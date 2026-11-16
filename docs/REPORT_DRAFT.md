@@ -185,7 +185,7 @@ for selection.
 
 **Does neighborhood information help?** On every threshold-free measure, yes, and by a wide
 margin in this single-seed run: lower benign validation loss, PR-AUC about 18 times higher than MLP's,
-median positive rank about 37 times better, and more TP with far fewer FP at every fixed benign
+median positive rank about 37 times better (lower), and more TP with far fewer FP at every fixed benign
 quantile. Both models share features, objective, data, optimizer, batching and scoring, so the
 difference comes from the encoder's access to in-window neighbors (plus the extra neighbor
 weights it brings; parameter counts differ about 1.8×). Seed replicates (5.4) test whether this
@@ -204,8 +204,8 @@ connections to `141.43.176.203`).
 
 **Why MLP ranks worse.** Without neighbors, the MLP embedding is a function of static attributes
 only, so every node with the same path/command tokens gets the same predicted operation
-distribution in every window. GraphSAGE's 65 top-scoring positives score through a subject's
-`SENDTO` toward a netflow: the context makes network sends from these processes look unusual.
+distribution in every window. For GraphSAGE, 65 of the 118 positives get their maximum score from a
+subject's `SENDTO` toward a netflow: the context makes network sends from these processes look unusual.
 The MLP's positives score mostly via `CLONE`, which is also a common benign source of high scores.
 
 **What not to claim.** The task is offline, full-window detection; results do not transfer to
