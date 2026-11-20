@@ -341,6 +341,7 @@ Verification already performed (records in `results/verification/`):
 | Seed 42 retrained from scratch with the current code through the driver (jobs 14119884, 14119885, commit `208787b`) | **both models bit-identical**: all 10 epochs and every per-window loss, checkpoint SHA-256, val/test score files, threshold and metrics (`rerun_{mlp,graphsage}_s42_*.json`, `scripts/compare_rerun.py`) |
 | Workflow A from a fresh `git clone` and a new virtual environment (commit `294a091`) | completed in 16.7 min; both models retrained bit-identically |
 | Seeds 43–46 | **not retrained**; their checkpoints were re-scored (row above) |
+| `scripts/validate_export.py` on the archived export 14049209 (job 14120733) | valid: 675 files, 672 windows, all events/multiplicities/endpoints, 146,446 feature encodings, adjacency of 20 windows; split totals equal Table I (`validate_export_14120733.json`; first attempt 14120638 exposed a float32 tolerance bug in the validator, fixed) |
 | Workflow C on the committed archive | all 10 runs pass integrity and exact-consistency checks; `--compare` reports 0 differing numbers |
 | Workflow C vs the independent CSV-based analyses of November 16 (`results/core_seeds/aggregate/`) | identical per-run PR-AUC, F1, TP, FP, thresholds, ROC-AUC, ranks, recall@k and quantile-grid counts (`tests/test_reproducibility.py`) |
 

@@ -1,0 +1,86 @@
+{
+  "export": "$ENGR501_BASE/exports/theia_e3/core_14049209",
+  "checks": {
+    "schema_and_hashes": "675 files",
+    "windows": "672 windows, aligned, inside the calendar split",
+    "events": "timestamps in window, known operations, multiplicities preserved, no dangling endpoints",
+    "features": "146446 node encodings: 355-dim, finite, deterministic",
+    "graphs": "20 windows: loop-free, row-normalised",
+    "labels": "119 malicious node labels (evaluation only)"
+  },
+  "manifest_sha256": "7b7ed55d5f6d7a5c66d787453a943171a503a6182b6737ab8bff4678a03db03e",
+  "purpose": "full_period_core_export",
+  "synthetic": false,
+  "splits": {
+    "train": {
+      "windows": 203,
+      "events": 18602775,
+      "groups": 3093894,
+      "nodes": 414143,
+      "operations": {
+        "EVENT_RECVFROM": 4033280,
+        "EVENT_READ_SOCKET_PARAMS": 3681434,
+        "EVENT_READ": 3417715,
+        "EVENT_OPEN": 2091949,
+        "EVENT_RECVMSG": 1797295,
+        "EVENT_SENDMSG": 1417565,
+        "EVENT_WRITE": 1348883,
+        "EVENT_SENDTO": 286468,
+        "EVENT_CONNECT": 223750,
+        "EVENT_UNLINK": 178710,
+        "EVENT_CLONE": 67751,
+        "EVENT_EXECUTE": 36337,
+        "EVENT_WRITE_SOCKET_PARAMS": 21636,
+        "EVENT_BOOT": 2
+      }
+    },
+    "val": {
+      "windows": 39,
+      "events": 712059,
+      "groups": 216461,
+      "nodes": 34510,
+      "operations": {
+        "EVENT_RECVFROM": 229791,
+        "EVENT_OPEN": 193674,
+        "EVENT_READ": 143036,
+        "EVENT_WRITE": 64408,
+        "EVENT_RECVMSG": 20527,
+        "EVENT_SENDMSG": 19757,
+        "EVENT_CLONE": 13170,
+        "EVENT_EXECUTE": 9660,
+        "EVENT_READ_SOCKET_PARAMS": 6750,
+        "EVENT_WRITE_SOCKET_PARAMS": 6475,
+        "EVENT_SENDTO": 2874,
+        "EVENT_CONNECT": 1908,
+        "EVENT_MODIFY_FILE_ATTRIBUTES": 18,
+        "EVENT_UNLINK": 11
+      }
+    },
+    "test": {
+      "windows": 211,
+      "events": 17554093,
+      "groups": 3805943,
+      "nodes": 701313,
+      "operations": {
+        "EVENT_RECVFROM": 7545561,
+        "EVENT_OPEN": 3024914,
+        "EVENT_READ": 2940771,
+        "EVENT_WRITE": 1462193,
+        "EVENT_RECVMSG": 829025,
+        "EVENT_SENDMSG": 668663,
+        "EVENT_CONNECT": 274605,
+        "EVENT_SENDTO": 240498,
+        "EVENT_READ_SOCKET_PARAMS": 161164,
+        "EVENT_UNLINK": 148700,
+        "EVENT_WRITE_SOCKET_PARAMS": 105128,
+        "EVENT_CLONE": 103572,
+        "EVENT_EXECUTE": 49203,
+        "EVENT_MODIFY_FILE_ATTRIBUTES": 95,
+        "EVENT_BOOT": 1
+      }
+    }
+  },
+  "nodes_in_export": 1066774,
+  "positives": 118,
+  "ok": true
+}
