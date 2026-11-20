@@ -111,7 +111,9 @@ submit() {  # prints the job id; in dry-run prints the command and a placeholder
         echo "DRY-RUN: $*" >&2
         echo "DRYJOB$RANDOM"
     else
-        "$@" | cut -d';' -f1
+        # Some sites (e.g. Sockeye) refuse submissions from home directories: submit from the
+        # campaign state directory on the work filesystem.
+        (cd "$STATE_DIR" && "$@") | cut -d';' -f1
     fi
 }
 config_for() { if [ "$EPOCH_CONFIG" = pilot ]; then echo configs/pilot.json; elif [ "$1" = 42 ]; then echo configs/core.json; else echo "configs/core_seed$1.json"; fi; }
