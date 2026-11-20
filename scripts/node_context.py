@@ -42,6 +42,7 @@ def main():
         for row in csv.DictReader(handle):
             attrs[row['node_uuid']] = {k: row[k] for k in ('node_type', 'path', 'cmd', 'dst_addr', 'dst_port')}
     result = dict(export_manifest_sha256=manifest_sha, runs={})
+    ranks = {}
     for info_path in sorted(Path(args.archive).glob('runs/*/run.json')):
         info = json.loads(info_path.read_text())
         if info['dataset_manifest_sha256'] != manifest_sha:
@@ -56,12 +57,21 @@ def main():
         threshold = json.loads((info_path.parent / 'threshold.json').read_text())['value']
         with (model_dir / 'val_scores.csv').open(newline='') as handle:
             val = sorted(((float(r['score']), r['node_uuid']) for r in csv.DictReader(handle)), reverse=True)[:3]
-        alerts = []
+        alerts, all_scores, positives = [], [], {}
         with (model_dir / 'test_scores.csv').open(newline='') as handle:
             for r in csv.DictReader(handle):
-                if float(r['score']) > threshold:
-                    alerts.append(dict(node_uuid=r['node_uuid'], score=float(r['score']), label=int(r['label']),
+                score = float(r['score'])
+                all_scores.append(score)
+                if r['label'] == '1':
+                    positives[r['node_uuid']] = score
+                if score > threshold:
+                    alerts.append(dict(node_uuid=r['node_uuid'], score=score, label=int(r['label']),
                                        **attrs[r['node_uuid']]))
+        # Rank 1 = highest score; ties take the best rank (1 + number of strictly higher scores).
+        desc = sorted(all_scores, reverse=True)
+        import bisect
+        neg = [-x for x in desc]
+        ranks[info['run_id']] = {u: bisect.bisect_left(neg, -sc) + 1 for u, sc in positives.items()}
         alerts.sort(key=lambda a: -a['score'])
         top = [dict(node_uuid=u, score=s, kind=kind(attrs[u]), **attrs[u]) for s, u in val]
         if top[0]['score'] != threshold:
@@ -72,6 +82,11 @@ def main():
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     (out / 'threshold_nodes.json').write_text(json.dumps(result, indent=1, sort_keys=True) + '\n')
+    positive_nodes = sorted({u for r in ranks.values() for u in r})
+    (out / 'positive_ranks.json').write_text(json.dumps(dict(
+        definition='rank of each Orthrus positive among all evaluated test nodes; 1 = highest score; ties take the best rank',
+        export_manifest_sha256=manifest_sha, ranks=ranks,
+        nodes={u: attrs[u] for u in positive_nodes}), indent=1, sort_keys=True) + '\n')
     diag = json.loads(Path(args.diagnostics_json).read_text())
     share = {}
     for split, info in diag['splits'].items():

@@ -1,6 +1,6 @@
 {
   "generator": "scripts/reproduce_results.py",
-  "generator_sha256": "a2f745d009aafe9466606232b8dabb46d90a28697b4c53292a8ba89d0fc5c992",
+  "generator_sha256": "e1245cd5710856f51aa8d55a10793cec14a5db3e6b2548ceed9a4499ef33165e",
   "metrics_module_sha256": "544c45b69efc7a586a81bd180e3ab0607d17dc8af6aa7cd5dc8b62fdbed37678",
   "label": null,
   "python": "3.9.25",
@@ -15,6 +15,7 @@
   },
   "diagnostics_inputs": {
     "operation_mix.json": "2beec5269b10b76ceb2f13c41f59b53a69d22382902259669d0db98758ad58fb",
+    "positive_ranks.json": "3da72e10060818ccab804876285171fcdcaedba34996b8566c7784689111fccb",
     "threshold_nodes.json": "18363984e07cd1ad4355b1d6c8fac455050b822f862d019656a0fd4ce970350c"
   },
   "dataset_manifest_sha256": "7b7ed55d5f6d7a5c66d787453a943171a503a6182b6737ab8bff4678a03db03e",
@@ -122,8 +123,8 @@
   ],
   "consistency": "threshold and primary metrics recomputed from archived scores; exact match with evaluation.json",
   "outputs": {
-    "numbers.json": "a486ab9eaee46db7ba3efc943c6488b372e15853c055c91e045a59e2ffab5ced",
-    "numbers.tex": "5a134e0716010aee26a1880c770d57a94b89a7243176a208325321ba30899356",
+    "numbers.json": "1f398736cc7f99c550830cc9c2313bbf02fadf34ed9c6f62b4c96a05ea213742",
+    "numbers.tex": "ac67ff62aebea91c42a20577239a17bd2c9c30312b53dff0f305ed926662b3af",
     "tables/calibration.csv": "1c6e57e1491b73ed47a8fb8ec42a2e41bd72a70e9985808ef15f3e39aeabce84",
     "tables/calibration.md": "736e149ca6ce7d0b6fdafdca62a11ef68922bfd3bc4b51608332ce843d8430d8",
     "tables/calibration.tex": "e8ef077cc7c63b8ffb920f0f5f95d7ab0824d2a20f31d955aad102eb0bb58530",

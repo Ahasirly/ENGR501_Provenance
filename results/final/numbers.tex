@@ -32,6 +32,7 @@
 \expandafter\def\csname res@graphsage.max.distinct_positive_scores\endcsname{82}
 \expandafter\def\csname res@graphsage.max.f1\endcsname{0.000}
 \expandafter\def\csname res@graphsage.max.final_train_loss\endcsname{0.725}
+\expandafter\def\csname res@graphsage.max.largest_positive_tie\endcsname{9}
 \expandafter\def\csname res@graphsage.max.peak_rss_gib\endcsname{1.28}
 \expandafter\def\csname res@graphsage.max.pr_auc\endcsname{0.0241}
 \expandafter\def\csname res@graphsage.max.precision\endcsname{0.000}
@@ -49,6 +50,7 @@
 \expandafter\def\csname res@graphsage.mean.distinct_positive_scores\endcsname{81}
 \expandafter\def\csname res@graphsage.mean.f1\endcsname{0.000}
 \expandafter\def\csname res@graphsage.mean.final_train_loss\endcsname{0.724}
+\expandafter\def\csname res@graphsage.mean.largest_positive_tie\endcsname{9}
 \expandafter\def\csname res@graphsage.mean.peak_rss_gib\endcsname{1.26}
 \expandafter\def\csname res@graphsage.mean.pr_auc\endcsname{0.0104}
 \expandafter\def\csname res@graphsage.mean.precision\endcsname{0.000}
@@ -66,6 +68,7 @@
 \expandafter\def\csname res@graphsage.min.distinct_positive_scores\endcsname{80}
 \expandafter\def\csname res@graphsage.min.f1\endcsname{0.000}
 \expandafter\def\csname res@graphsage.min.final_train_loss\endcsname{0.723}
+\expandafter\def\csname res@graphsage.min.largest_positive_tie\endcsname{9}
 \expandafter\def\csname res@graphsage.min.peak_rss_gib\endcsname{1.23}
 \expandafter\def\csname res@graphsage.min.pr_auc\endcsname{0.0017}
 \expandafter\def\csname res@graphsage.min.precision\endcsname{0.000}
@@ -441,6 +444,7 @@
 \expandafter\def\csname res@graphsage.std.distinct_positive_scores\endcsname{1}
 \expandafter\def\csname res@graphsage.std.f1\endcsname{0.000}
 \expandafter\def\csname res@graphsage.std.final_train_loss\endcsname{0.001}
+\expandafter\def\csname res@graphsage.std.largest_positive_tie\endcsname{0}
 \expandafter\def\csname res@graphsage.std.peak_rss_gib\endcsname{0.03}
 \expandafter\def\csname res@graphsage.std.pr_auc\endcsname{0.0102}
 \expandafter\def\csname res@graphsage.std.precision\endcsname{0.000}
@@ -474,6 +478,7 @@
 \expandafter\def\csname res@mlp.max.distinct_positive_scores\endcsname{32}
 \expandafter\def\csname res@mlp.max.f1\endcsname{0.056}
 \expandafter\def\csname res@mlp.max.final_train_loss\endcsname{1.182}
+\expandafter\def\csname res@mlp.max.largest_positive_tie\endcsname{33}
 \expandafter\def\csname res@mlp.max.peak_rss_gib\endcsname{1.23}
 \expandafter\def\csname res@mlp.max.pr_auc\endcsname{0.0157}
 \expandafter\def\csname res@mlp.max.precision\endcsname{0.167}
@@ -491,6 +496,7 @@
 \expandafter\def\csname res@mlp.mean.distinct_positive_scores\endcsname{31}
 \expandafter\def\csname res@mlp.mean.f1\endcsname{0.011}
 \expandafter\def\csname res@mlp.mean.final_train_loss\endcsname{1.182}
+\expandafter\def\csname res@mlp.mean.largest_positive_tie\endcsname{29.8}
 \expandafter\def\csname res@mlp.mean.peak_rss_gib\endcsname{1.21}
 \expandafter\def\csname res@mlp.mean.pr_auc\endcsname{0.0058}
 \expandafter\def\csname res@mlp.mean.precision\endcsname{0.033}
@@ -508,6 +514,7 @@
 \expandafter\def\csname res@mlp.min.distinct_positive_scores\endcsname{30}
 \expandafter\def\csname res@mlp.min.f1\endcsname{0.000}
 \expandafter\def\csname res@mlp.min.final_train_loss\endcsname{1.179}
+\expandafter\def\csname res@mlp.min.largest_positive_tie\endcsname{27}
 \expandafter\def\csname res@mlp.min.peak_rss_gib\endcsname{1.18}
 \expandafter\def\csname res@mlp.min.pr_auc\endcsname{0.0004}
 \expandafter\def\csname res@mlp.min.precision\endcsname{0.000}
@@ -882,6 +889,7 @@
 \expandafter\def\csname res@mlp.std.distinct_positive_scores\endcsname{1}
 \expandafter\def\csname res@mlp.std.f1\endcsname{0.025}
 \expandafter\def\csname res@mlp.std.final_train_loss\endcsname{0.001}
+\expandafter\def\csname res@mlp.std.largest_positive_tie\endcsname{3.0}
 \expandafter\def\csname res@mlp.std.peak_rss_gib\endcsname{0.03}
 \expandafter\def\csname res@mlp.std.pr_auc\endcsname{0.0070}
 \expandafter\def\csname res@mlp.std.precision\endcsname{0.075}
@@ -953,13 +961,23 @@
 \expandafter\def\csname res@paired.seeds\endcsname{5}
 \expandafter\def\csname res@runs.alerts_max\endcsname{211}
 \expandafter\def\csname res@runs.alerts_min\endcsname{1}
+\expandafter\def\csname res@runs.max_positive_below_threshold\endcsname{9}
 \expandafter\def\csname res@runs.positives_above_threshold_max\endcsname{4}
 \expandafter\def\csname res@runs.threshold_max\endcsname{28.22}
 \expandafter\def\csname res@runs.threshold_min\endcsname{16.64}
 \expandafter\def\csname res@runs.total\endcsname{10}
+\expandafter\def\csname res@runs.with_tp\endcsname{1}
 \expandafter\def\csname res@runs.zero_f1\endcsname{9}
 \expandafter\def\csname res@s42.ratio_pr_auc\endcsname{18}
 \expandafter\def\csname res@s42.ratio_rank_median\endcsname{41}
+\expandafter\def\csname res@stability.graphsage.top1000_all_seeds\endcsname{7}
+\expandafter\def\csname res@stability.graphsage.top1000_any_seed\endcsname{65}
+\expandafter\def\csname res@stability.graphsage.top100_all_seeds\endcsname{0}
+\expandafter\def\csname res@stability.graphsage.top100_any_seed\endcsname{2}
+\expandafter\def\csname res@stability.mlp.top1000_all_seeds\endcsname{0}
+\expandafter\def\csname res@stability.mlp.top1000_any_seed\endcsname{40}
+\expandafter\def\csname res@stability.mlp.top100_all_seeds\endcsname{0}
+\expandafter\def\csname res@stability.mlp.top100_any_seed\endcsname{4}
 \expandafter\def\csname res@test.base_rate\endcsname{0.000168}
 \expandafter\def\csname res@threshold_node.dev_pts0.runs\endcsname{6}
 \expandafter\def\csname res@threshold_node.netflow_port80.runs\endcsname{4}

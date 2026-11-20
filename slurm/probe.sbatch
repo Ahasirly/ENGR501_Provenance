@@ -14,7 +14,8 @@ set -euo pipefail
 ENV=${ENGR501_ENV:-$ENGR501_BASE/envs/theia_cpu}
 OUT=${OUT:-$ENGR501_BASE/verification/probe_$SLURM_JOB_ID}
 mkdir -p "$OUT"
-cp -R "$REPO/src" "$REPO/scripts" "$OUT/"
+cp -R "$REPO/src" "$REPO/scripts" "$REPO/configs" "$OUT/"
+rm -f "$OUT/configs/site/site.env"
 export PYTHONPATH=$OUT/src PYTHONHASHSEED=42
 echo "node=$(hostname) cpu=$(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2-)" > "$OUT/node.txt"
 run() {  # name, threads, extra env

@@ -257,10 +257,10 @@ def figures(out, runs, by, label):
         written.extend([f'figures/{name}.pdf', f'figures/{name}.png'])
 
     # 1. Paired five-seed comparison.
-    panels = [('best_val_loss', 'Best benign val. loss', False, 'lower is better'),
-              ('pr_auc', 'PR-AUC (test)', True, 'higher is better'),
-              ('roc_auc', 'ROC-AUC (test)', False, 'higher is better'),
-              ('recall_at_1000', 'Recall in top 1,000', False, 'higher is better')]
+    panels = [('best_val_loss', 'Best benign val. loss (lower better)', False, None),
+              ('pr_auc', 'Test PR-AUC (log scale)', True, None),
+              ('roc_auc', 'Test ROC-AUC', False, None),
+              ('recall_at_1000', 'Test recall in top 1,000', False, None)]
     fig, axes = plt.subplots(1, 4, figsize=(7.1, 1.9))
     for ax, (key, title, log, note) in zip(axes, panels):
         for s in seeds:
@@ -275,7 +275,6 @@ def figures(out, runs, by, label):
         if log:
             ax.set_yscale('log')
         ax.set_title(title)
-        ax.text(0.5, -0.28, note, transform=ax.transAxes, ha='center', fontsize=6.5, color='#4a5568')
     fig.suptitle(f'Paired seeds {", ".join(map(str, seeds))} (lines join the same seed; bar = mean){tag}', fontsize=8, y=1.04)
     fig.tight_layout(w_pad=1.2)
     save(fig, 'fig_paired_seeds')
@@ -319,7 +318,7 @@ def figures(out, runs, by, label):
     save(fig, 'fig_pr_curves')
 
     # 4. Calibration: where the max_val_loss threshold sits relative to positives.
-    fig, ax = plt.subplots(figsize=(3.45, 2.3))
+    fig, ax = plt.subplots(figsize=(3.45, 2.7))
     ylabels, y = [], 0
     for m in MODELS:
         for s in sorted(by[m]):
@@ -335,9 +334,10 @@ def figures(out, runs, by, label):
     ticks = [i + (0.6 if i >= len(by['mlp']) else 0) for i in range(len(ylabels))]
     ax.set_yticks(ticks, ylabels)
     ax.invert_yaxis()
-    ax.set_xlabel('node score (max incident-operation cross-entropy)')
-    ax.set_title(f'Threshold calibration per run{tag}')
-    ax.legend(frameon=False, fontsize=6, loc='lower right', handletextpad=0.3)
+    ax.set_xlabel('node score (max incident-operation CE)')
+    ax.set_title(f'Threshold calibration per run{tag}', pad=26)
+    ax.legend(frameon=False, fontsize=6, loc='lower center', bbox_to_anchor=(0.45, 1.0), ncol=2,
+              handletextpad=0.3, columnspacing=1.0)
     fig.tight_layout()
     save(fig, 'fig_calibration')
 
@@ -395,6 +395,7 @@ def main():
         row['sensitivity'] = sensitivity(r)
         row['calibration'] = calibration(r)
         by[r['info']['model']][r['info']['seed']] = row
+    runs_by = {(r['info']['model'], r['info']['seed']): r for r in runs}
     missing = [m for m in MODELS if not by[m]]
     if missing:
         raise SystemExit(f'archive has no runs for {missing}')
@@ -410,7 +411,7 @@ def main():
                     'roc_auc', 'rank_median', 'rank_q25', 'rank_q75', 'best_rank', 'rank_median_fraction',
                     'precision_at_1000_uuid_ties', 'distinct_positive_scores', 'largest_positive_tie'] + [f'recall_at_{k}' for k in TOP_K]
     agg_keys = ['best_val_loss', 'final_train_loss', 'pr_auc', 'roc_auc', 'f1', 'precision', 'recall', 'alerts', 'tp',
-                'threshold', 'rank_median', 'distinct_positive_scores', 'train_minutes', 'peak_rss_gib'] + [f'recall_at_{k}' for k in TOP_K]
+                'threshold', 'rank_median', 'distinct_positive_scores', 'largest_positive_tie', 'train_minutes', 'peak_rss_gib'] + [f'recall_at_{k}' for k in TOP_K]
     for m in MODELS:
         for s, row in by[m].items():
             for k in per_run_keys:
@@ -486,6 +487,9 @@ def main():
     put('runs.threshold_max', max(by[m][s]['threshold'] for m in MODELS for s in by[m]))
     put('runs.alerts_min', min(by[m][s]['alerts'] for m in MODELS for s in by[m]))
     put('runs.alerts_max', max(by[m][s]['alerts'] for m in MODELS for s in by[m]))
+    put('runs.with_tp', sum(by[m][s]['tp'] > 0 for m in MODELS for s in by[m]))
+    put('runs.max_positive_below_threshold', sum(by[m][s]['calibration']['max_positive'] <= by[m][s]['threshold']
+                                                 for m in MODELS for s in by[m]))
     put('runs.positives_above_threshold_max', max(by[m][s]['calibration']['positives_above_threshold'] for m in MODELS for s in by[m]))
     # Dataset statistics (from the evaluation/history of one run; identical for all runs by construction).
     r0 = runs[0]
@@ -518,6 +522,22 @@ def main():
         for split in ('train', 'val', 'test'):
             for op in ('EVENT_READ_SOCKET_PARAMS', 'EVENT_UNLINK', 'EVENT_MODIFY_FILE_ATTRIBUTES'):
                 put(f'mix.{split}.{op[6:].lower()}.share', 100 * mix['share'][split][op])
+    if ddir and (ddir / 'positive_ranks.json').exists():
+        pr = json.loads((ddir / 'positive_ranks.json').read_text())
+        diag_inputs['positive_ranks.json'] = sha256(ddir / 'positive_ranks.json')
+        for m in MODELS:
+            for sd in by[m]:
+                mine = sorted(pr['ranks'][f'{m}_s{sd}'].values())
+                first = np.searchsorted(-np.sort(runs_by[(m, sd)]['test'])[::-1], -runs_by[(m, sd)]['test'][runs_by[(m, sd)]['label'] == 1], 'left') + 1
+                if mine != sorted(first.tolist()):
+                    raise ValueError(f'positive_ranks.json disagrees with the archived scores for {m}_s{sd}')
+            for k in (100, 1000):
+                hits = {}
+                for sd in by[m]:
+                    for u, rk in pr['ranks'][f'{m}_s{sd}'].items():
+                        hits[u] = hits.get(u, 0) + (rk <= k)
+                put(f'stability.{m}.top{k}_all_seeds', sum(h == len(by[m]) for h in hits.values()))
+                put(f'stability.{m}.top{k}_any_seed', sum(h > 0 for h in hits.values()))
     if ddir and (ddir / 'threshold_nodes.json').exists():
         tn = json.loads((ddir / 'threshold_nodes.json').read_text())
         diag_inputs['threshold_nodes.json'] = sha256(ddir / 'threshold_nodes.json')
