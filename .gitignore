@@ -100,3 +100,5 @@ presentation/build/
 *.mp4
 *.m4a
 *.wav
+# NFS silly-rename files
+.nfs*

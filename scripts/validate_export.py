@@ -90,7 +90,7 @@ def validate(root, max_windows=None):
                     a = adjacency.coalesce()
                     i = a.indices()
                     graph['self_loops'] += int((i[0] == i[1]).sum())
-                    rows = torch.zeros(len(x)).index_add_(0, i[0], a.values())
+                    rows = torch.zeros(len(x), dtype=torch.float64).index_add_(0, i[0], a.values().double())  # float64 sum
                     nonzero = rows[rows > 0]
                     if len(nonzero):
                         graph['max_row_sum_error'] = max(graph['max_row_sum_error'], float((nonzero - 1).abs().max()))
