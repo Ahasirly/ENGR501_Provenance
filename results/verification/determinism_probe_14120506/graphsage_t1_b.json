@@ -1,0 +1,25 @@
+{
+ "model": "graphsage",
+ "threads": 1,
+ "mkl_cbwr": null,
+ "torch": "2.5.1+cpu",
+ "windows": [
+  "1691960",
+  "1691961",
+  "1691962",
+  "1691963",
+  "1691964",
+  "1691965"
+ ],
+ "window_losses": [
+  2.677026886753659,
+  2.6103739958768535,
+  2.2104401524763277,
+  2.124430274207291,
+  1.9680968190756507,
+  1.9075873071676392
+ ],
+ "updates": 159,
+ "weights_sha256": "127007518e2cd666d846560ce890510e9efe800e1f5208324c4180659f88b5fe",
+ "parallel_info": "ATen/Parallel:\n\tat::get_num_threads() : 1\n\tat::get_num_interop_threads() : 32\nOpenMP 201511 (a.k.a. OpenMP 4.5)\n\tomp_get_max_threads() : 1\nIntel(R) oneAPI Math Kernel Library Version 2024.2-Product Build 20240605 for Intel(R) 64 architecture applications\n\tmkl_get_max_threads() : 1\nIntel(R) MKL-DNN v3.5.3 (Git Hash 66f0cb9eb66affd2da3bf5f8d897376f04aae6af)\nstd::thread::hardware_concurrency() : 32\nEnvironment variables:\n\tOMP_NUM_THREADS : 1\n\tMKL_NUM_THREADS : 1\nATen parallel backend: OpenMP\n"
+}

@@ -144,5 +144,7 @@ it is **not online or causal streaming detection**; results must not be read as 
 - Hash collisions, unfamiliar strings and rare benign operations raise scores without any attack.
 - Endpoint types constrain the operation, so a low loss alone does not imply attack sensitivity.
 - Validation loss selects `best.pt`; it measures benign modelling, not detection.
-- GraphSAGE training is reproducible run to run only up to rare floating-point differences that
-  can grow during training (see [REPRODUCIBILITY.md](REPRODUCIBILITY.md#determinism)).
+- With 8 threads and Intel MKL in its default mode, retraining in a new process is usually, but not
+  always, bit-identical (both seed-42 reruns were; a 1-epoch GraphSAGE pilot was not). Tiny
+  floating-point differences can grow during training. See
+  [REPRODUCIBILITY.md §7](REPRODUCIBILITY.md#7-determinism).

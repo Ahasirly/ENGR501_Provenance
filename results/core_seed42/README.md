@@ -1,5 +1,12 @@
 # Full-period core run, seed 42 (2026-11-16): primary pre-specified experiment
 
+> **Archive note (2026-11-19).** This is the historical single-seed write-up from 2026-11-16. The
+> per-model records formerly in `mlp/` and `graphsage/` here are now in
+> [`results/runs/mlp_s42/`](../runs/mlp_s42/run.json) and [`results/runs/graphsage_s42/`](../runs/graphsage_s42/run.json)
+> (byte-identical copies, plus checkpoints in `models/` and lossless score archives). The five-seed
+> results in [docs/RESULTS.md](../../docs/RESULTS.md) supersede the single-seed interpretation below;
+> seed 42 turned out to be GraphSAGE's best seed. `analysis/`, `diagnostics/` and `comparison.csv` are unchanged.
+
 | Item | MLP | GraphSAGE |
 |---|---|---|
 | Slurm job | 14049272 (37 min) | 14049273 (42 min) |

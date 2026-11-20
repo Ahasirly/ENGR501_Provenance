@@ -199,6 +199,8 @@ def fmt(key, value):
         return str(value)
     if base.startswith('ratio') or base.startswith('spearman'):
         return f'{value:.0f}' if base.startswith('ratio') else f'{value:.1f}'
+    if base.startswith('d_') and len(parts) >= 2 and parts[-2] in FMT and parts[-2] not in INTS:
+        return FMT[parts[-2]].format(value)  # paired differences use the metric's own format
     if base in INTS or base.endswith('_runs') or (isinstance(value, int)):
         if isinstance(value, float) and not value.is_integer() and ({'mean', 'std'} & set(parts) or base.startswith('d_')):
             return f'{value:,.1f}'
@@ -275,7 +277,8 @@ def figures(out, runs, by, label):
         if log:
             ax.set_yscale('log')
         ax.set_title(title)
-    fig.suptitle(f'Paired seeds {", ".join(map(str, seeds))} (lines join the same seed; bar = mean){tag}', fontsize=8, y=1.04)
+    if tag:
+        fig.suptitle(tag.strip(), fontsize=8, y=1.04)
     fig.tight_layout(w_pad=1.2)
     save(fig, 'fig_paired_seeds')
 
@@ -610,7 +613,10 @@ def main():
            '\\newcommand{\\res}[1]{\\ifcsname res@#1\\endcsname\\csname res@#1\\endcsname\\else'
            '\\PackageError{results}{unknown result key #1}{}\\fi}']
     for k, v in sorted(numbers.items()):
-        tex.append(f'\\expandafter\\def\\csname res@{k}\\endcsname{{{fmt(k, v).replace(",", "{,}").replace("%", "")}}}')
+        text = fmt(k, v).replace(',', '{,}').replace('%', '')
+        if text.startswith('-'):
+            text = '\\textminus{}' + text[1:]  # typographic minus, never split from the digits
+        tex.append(f'\\expandafter\\def\\csname res@{k}\\endcsname{{{text}}}')
     tex.append('\\makeatother')
     (out / 'numbers.tex').write_text('\n'.join(tex) + '\n')
     outputs = sorted(str(p.relative_to(out)) for p in out.rglob('*') if p.is_file()

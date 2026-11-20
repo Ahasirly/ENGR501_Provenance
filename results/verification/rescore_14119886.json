@@ -1,0 +1,398 @@
+{
+  "export": "$ENGR501_BASE/exports/theia_e3/core_14049209",
+  "export_manifest_sha256": "7b7ed55d5f6d7a5c66d787453a943171a503a6182b6737ab8bff4678a03db03e",
+  "host": "se019",
+  "runs": [
+    {
+      "run_id": "graphsage_s42",
+      "checkpoint": "$ENGR501_BASE/repro/verify_rerun_s42/source_208787b7f8ce/models/graphsage_s42/best.pt",
+      "ok": true,
+      "checks": {
+        "val_scores_identical": true,
+        "test_scores_identical": true,
+        "test_labels_identical": true,
+        "threshold_identical": true,
+        "metrics_identical": {
+          "tp": true,
+          "fp": true,
+          "fn": true,
+          "tn": true,
+          "precision": true,
+          "recall": true,
+          "f1": true,
+          "pr_auc": true,
+          "n_nodes": true,
+          "n_positive": true
+        },
+        "best_epoch_identical": true
+      },
+      "max_abs_test_score_diff": 0.0,
+      "threshold": 21.338825225830078,
+      "metrics": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 118,
+        "tn": 701194,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "pr_auc": 0.02405644144240824,
+        "n_nodes": 701313,
+        "n_positive": 118
+      },
+      "seconds": 235.53849427698879
+    },
+    {
+      "run_id": "graphsage_s43",
+      "checkpoint": "$ENGR501_BASE/repro/verify_rerun_s42/source_208787b7f8ce/models/graphsage_s43/best.pt",
+      "ok": true,
+      "checks": {
+        "val_scores_identical": true,
+        "test_scores_identical": true,
+        "test_labels_identical": true,
+        "threshold_identical": true,
+        "metrics_identical": {
+          "tp": true,
+          "fp": true,
+          "fn": true,
+          "tn": true,
+          "precision": true,
+          "recall": true,
+          "f1": true,
+          "pr_auc": true,
+          "n_nodes": true,
+          "n_positive": true
+        },
+        "best_epoch_identical": true
+      },
+      "max_abs_test_score_diff": 0.0,
+      "threshold": 16.64476203918457,
+      "metrics": {
+        "tp": 0,
+        "fp": 171,
+        "fn": 118,
+        "tn": 701024,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "pr_auc": 0.0024264077934987496,
+        "n_nodes": 701313,
+        "n_positive": 118
+      },
+      "seconds": 196.72407556002145
+    },
+    {
+      "run_id": "graphsage_s44",
+      "checkpoint": "$ENGR501_BASE/repro/verify_rerun_s42/source_208787b7f8ce/models/graphsage_s44/best.pt",
+      "ok": true,
+      "checks": {
+        "val_scores_identical": true,
+        "test_scores_identical": true,
+        "test_labels_identical": true,
+        "threshold_identical": true,
+        "metrics_identical": {
+          "tp": true,
+          "fp": true,
+          "fn": true,
+          "tn": true,
+          "precision": true,
+          "recall": true,
+          "f1": true,
+          "pr_auc": true,
+          "n_nodes": true,
+          "n_positive": true
+        },
+        "best_epoch_identical": true
+      },
+      "max_abs_test_score_diff": 0.0,
+      "threshold": 23.684917449951172,
+      "metrics": {
+        "tp": 0,
+        "fp": 59,
+        "fn": 118,
+        "tn": 701136,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "pr_auc": 0.018583459282551302,
+        "n_nodes": 701313,
+        "n_positive": 118
+      },
+      "seconds": 183.8453919349995
+    },
+    {
+      "run_id": "graphsage_s45",
+      "checkpoint": "$ENGR501_BASE/repro/verify_rerun_s42/source_208787b7f8ce/models/graphsage_s45/best.pt",
+      "ok": true,
+      "checks": {
+        "val_scores_identical": true,
+        "test_scores_identical": true,
+        "test_labels_identical": true,
+        "threshold_identical": true,
+        "metrics_identical": {
+          "tp": true,
+          "fp": true,
+          "fn": true,
+          "tn": true,
+          "precision": true,
+          "recall": true,
+          "f1": true,
+          "pr_auc": true,
+          "n_nodes": true,
+          "n_positive": true
+        },
+        "best_epoch_identical": true
+      },
+      "max_abs_test_score_diff": 0.0,
+      "threshold": 17.59984588623047,
+      "metrics": {
+        "tp": 0,
+        "fp": 45,
+        "fn": 118,
+        "tn": 701150,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "pr_auc": 0.005430799321683334,
+        "n_nodes": 701313,
+        "n_positive": 118
+      },
+      "seconds": 180.55951903699315
+    },
+    {
+      "run_id": "graphsage_s46",
+      "checkpoint": "$ENGR501_BASE/repro/verify_rerun_s42/source_208787b7f8ce/models/graphsage_s46/best.pt",
+      "ok": true,
+      "checks": {
+        "val_scores_identical": true,
+        "test_scores_identical": true,
+        "test_labels_identical": true,
+        "threshold_identical": true,
+        "metrics_identical": {
+          "tp": true,
+          "fp": true,
+          "fn": true,
+          "tn": true,
+          "precision": true,
+          "recall": true,
+          "f1": true,
+          "pr_auc": true,
+          "n_nodes": true,
+          "n_positive": true
+        },
+        "best_epoch_identical": true
+      },
+      "max_abs_test_score_diff": 0.0,
+      "threshold": 21.97460174560547,
+      "metrics": {
+        "tp": 0,
+        "fp": 211,
+        "fn": 118,
+        "tn": 700984,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "pr_auc": 0.0016908332108892447,
+        "n_nodes": 701313,
+        "n_positive": 118
+      },
+      "seconds": 183.8143462089938
+    },
+    {
+      "run_id": "mlp_s42",
+      "checkpoint": "$ENGR501_BASE/repro/verify_rerun_s42/source_208787b7f8ce/models/mlp_s42/best.pt",
+      "ok": true,
+      "checks": {
+        "val_scores_identical": true,
+        "test_scores_identical": true,
+        "test_labels_identical": true,
+        "threshold_identical": true,
+        "metrics_identical": {
+          "tp": true,
+          "fp": true,
+          "fn": true,
+          "tn": true,
+          "precision": true,
+          "recall": true,
+          "f1": true,
+          "pr_auc": true,
+          "n_nodes": true,
+          "n_positive": true
+        },
+        "best_epoch_identical": true
+      },
+      "max_abs_test_score_diff": 0.0,
+      "threshold": 17.393787384033203,
+      "metrics": {
+        "tp": 0,
+        "fp": 7,
+        "fn": 118,
+        "tn": 701188,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "pr_auc": 0.0013274824162661449,
+        "n_nodes": 701313,
+        "n_positive": 118
+      },
+      "seconds": 173.211096953979
+    },
+    {
+      "run_id": "mlp_s43",
+      "checkpoint": "$ENGR501_BASE/repro/verify_rerun_s42/source_208787b7f8ce/models/mlp_s43/best.pt",
+      "ok": true,
+      "checks": {
+        "val_scores_identical": true,
+        "test_scores_identical": true,
+        "test_labels_identical": true,
+        "threshold_identical": true,
+        "metrics_identical": {
+          "tp": true,
+          "fp": true,
+          "fn": true,
+          "tn": true,
+          "precision": true,
+          "recall": true,
+          "f1": true,
+          "pr_auc": true,
+          "n_nodes": true,
+          "n_positive": true
+        },
+        "best_epoch_identical": true
+      },
+      "max_abs_test_score_diff": 0.0,
+      "threshold": 28.224102020263672,
+      "metrics": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 118,
+        "tn": 701194,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "pr_auc": 0.00041168095858735635,
+        "n_nodes": 701313,
+        "n_positive": 118
+      },
+      "seconds": 172.8997224130144
+    },
+    {
+      "run_id": "mlp_s44",
+      "checkpoint": "$ENGR501_BASE/repro/verify_rerun_s42/source_208787b7f8ce/models/mlp_s44/best.pt",
+      "ok": true,
+      "checks": {
+        "val_scores_identical": true,
+        "test_scores_identical": true,
+        "test_labels_identical": true,
+        "threshold_identical": true,
+        "metrics_identical": {
+          "tp": true,
+          "fp": true,
+          "fn": true,
+          "tn": true,
+          "precision": true,
+          "recall": true,
+          "f1": true,
+          "pr_auc": true,
+          "n_nodes": true,
+          "n_positive": true
+        },
+        "best_epoch_identical": true
+      },
+      "max_abs_test_score_diff": 0.0,
+      "threshold": 22.853321075439453,
+      "metrics": {
+        "tp": 0,
+        "fp": 64,
+        "fn": 118,
+        "tn": 701131,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "pr_auc": 0.010763306033664323,
+        "n_nodes": 701313,
+        "n_positive": 118
+      },
+      "seconds": 169.20773370898678
+    },
+    {
+      "run_id": "mlp_s45",
+      "checkpoint": "$ENGR501_BASE/repro/verify_rerun_s42/source_208787b7f8ce/models/mlp_s45/best.pt",
+      "ok": true,
+      "checks": {
+        "val_scores_identical": true,
+        "test_scores_identical": true,
+        "test_labels_identical": true,
+        "threshold_identical": true,
+        "metrics_identical": {
+          "tp": true,
+          "fp": true,
+          "fn": true,
+          "tn": true,
+          "precision": true,
+          "recall": true,
+          "f1": true,
+          "pr_auc": true,
+          "n_nodes": true,
+          "n_positive": true
+        },
+        "best_epoch_identical": true
+      },
+      "max_abs_test_score_diff": 0.0,
+      "threshold": 17.248493194580078,
+      "metrics": {
+        "tp": 4,
+        "fp": 20,
+        "fn": 114,
+        "tn": 701175,
+        "precision": 0.16666666666666666,
+        "recall": 0.03389830508474576,
+        "f1": 0.056338028169014086,
+        "pr_auc": 0.01565670301375281,
+        "n_nodes": 701313,
+        "n_positive": 118
+      },
+      "seconds": 176.3390672620153
+    },
+    {
+      "run_id": "mlp_s46",
+      "checkpoint": "$ENGR501_BASE/repro/verify_rerun_s42/source_208787b7f8ce/models/mlp_s46/best.pt",
+      "ok": true,
+      "checks": {
+        "val_scores_identical": true,
+        "test_scores_identical": true,
+        "test_labels_identical": true,
+        "threshold_identical": true,
+        "metrics_identical": {
+          "tp": true,
+          "fp": true,
+          "fn": true,
+          "tn": true,
+          "precision": true,
+          "recall": true,
+          "f1": true,
+          "pr_auc": true,
+          "n_nodes": true,
+          "n_positive": true
+        },
+        "best_epoch_identical": true
+      },
+      "max_abs_test_score_diff": 0.0,
+      "threshold": 18.96881675720215,
+      "metrics": {
+        "tp": 0,
+        "fp": 10,
+        "fn": 118,
+        "tn": 701185,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "pr_auc": 0.0006012829273056249,
+        "n_nodes": 701313,
+        "n_positive": 118
+      },
+      "seconds": 172.16505990698352
+    }
+  ],
+  "all_ok": true
+}

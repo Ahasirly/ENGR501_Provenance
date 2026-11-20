@@ -85,8 +85,11 @@ median positive rank 41× better [`s42.ratio_*`]; the replicates do not support 
 ### 2.2 Threshold calibration (`tables/calibration.md`, `figures/fig_calibration.png`)
 
 - In every run the threshold is the score of **one** benign validation node, far above the 99.9th
-  validation percentile. It is `/dev/pts/0` as the target of `MODIFY_FILE_ATTRIBUTES` in 6 runs and a
-  rare port-80 netflow in 4 [`threshold_node.*.runs`; `results/diagnostics/threshold_nodes.json`].
+  validation percentile. It is the terminal `/dev/pts/0` in 6 runs and a rare port-80 netflow in 4
+  [`threshold_node.*.runs`; `results/diagnostics/threshold_nodes.json`]. On the validation day `/dev/pts/0`
+  receives `MODIFY_FILE_ATTRIBUTES` events; for seed 42 (scores traced to single events by diagnostics
+  job 14049488) exactly that event sets the threshold of both models. For the other runs only the node,
+  not the event, was traced.
 - `MODIFY_FILE_ATTRIBUTES` never occurs in the training days (0 % of events; 0.0025 % of validation).
 - The highest-scoring attack node is below the threshold in 9 of 10 runs
   [`runs.max_positive_below_threshold`].

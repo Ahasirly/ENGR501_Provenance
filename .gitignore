@@ -95,3 +95,8 @@ configs/site/site.env
 .venv*/
 /outputs/
 report/build/
+presentation/build/
+# Recorded/assembled videos are submitted on Canvas, not committed
+*.mp4
+*.m4a
+*.wav

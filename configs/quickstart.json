@@ -7,5 +7,5 @@
   "edge_batch_size": 256,
   "threshold_method": "max_val_loss",
   "device": "cpu",
-  "threads": 2
+  "threads": 1
 }

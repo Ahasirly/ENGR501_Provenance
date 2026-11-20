@@ -1,0 +1,1 @@
+node=se009 cpu= Intel(R) Xeon(R) Gold 6130 CPU @ 2.10GHz

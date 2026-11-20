@@ -1,5 +1,11 @@
 # Seed replicates 42–46 (2026-11-16): same configuration, only the seed changes
 
+> **Archive note (2026-11-19).** Written on 2026-11-16 from the original score CSVs. The per-run
+> folders `core_s<seed>_<model>_<job>/` listed below now live, byte-identical, in
+> [`results/runs/<model>_s<seed>/`](../runs/) together with checkpoints (`models/`) and lossless score
+> archives. `aggregate/` is unchanged; workflow C (`scripts/reproduce_results.py`) reproduces its
+> per-run values exactly (tested). Current summary: [docs/RESULTS.md](../../docs/RESULTS.md).
+
 | Item | Value |
 |---|---|
 | Configs | `configs/core.json` (seed 42) and `configs/core_seed43..46.json` (committed in `aae62ca` before any test result was seen) |

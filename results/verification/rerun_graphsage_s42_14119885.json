@@ -1,0 +1,36 @@
+{
+  "run": "$ENGR501_BASE/runs/core_s42_graphsage_14119885/graphsage",
+  "reference": "$REPO/results/runs/graphsage_s42",
+  "seed": 42,
+  "model": "graphsage",
+  "reference_slurm_job": "14049273",
+  "rerun_slurm_job": "14119885",
+  "rerun_commit": "208787b7f8ce07d2796fa4150d0258bfa94e8eb6",
+  "reference_commit": "a8522df47f4974a26b142877480143cb9c1e2bce",
+  "same_export": true,
+  "history_identical": true,
+  "epochs": 10,
+  "first_differing_epoch": null,
+  "checkpoint_identical": true,
+  "val_scores_identical": true,
+  "test_scores_identical": true,
+  "metrics_identical": {
+    "threshold": true,
+    "tp": true,
+    "fp": true,
+    "fn": true,
+    "tn": true,
+    "precision": true,
+    "recall": true,
+    "f1": true,
+    "pr_auc": true,
+    "best_epoch": true,
+    "n_nodes": true,
+    "n_positive": true
+  },
+  "training_wall_seconds": {
+    "reference": 1966.7301873108372,
+    "rerun": 2091.134514795005
+  },
+  "bit_identical": true
+}

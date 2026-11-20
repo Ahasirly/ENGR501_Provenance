@@ -6,7 +6,7 @@ Results: [RESULTS.md](RESULTS.md). Status of every check: [SUBMISSION_CHECKLIST.
 
 | Workflow | Reproduces | Needs | Time (measured) |
 |---|---|---|---|
-| **A. Quick start** (`scripts/quickstart.sh`) | the complete pipeline on a small deterministic **synthetic** export: env, data, validation, features, graphs, training of both models, calibration, evaluation, metrics, plots, tests | Linux x86-64 (or macOS, untested), Python 3.9–3.12, internet for `pip` | @@QUICKSTART_TIME@@ |
+| **A. Quick start** (`scripts/quickstart.sh`) | the complete pipeline on a small deterministic **synthetic** export: env, data, validation, features, graphs, training of both models, calibration, evaluation, metrics, plots, tests | Linux x86-64 (or macOS, untested), Python 3.9–3.12, internet for `pip` | ≈ 3 min for the pipeline plus the `pip` install (16.7 min in total from a fresh clone on Sockeye scratch, of which 13.5 min was `pip install`) |
 | **B. Full THEIA_E3** (`scripts/reproduce_full.sh`) | the archived experiment from the database dump: export, 10 training/evaluation jobs, archive, tables, figures | Slurm cluster, the PIDSMaker THEIA_E3 dump and Orthrus labels, Apptainer/PostgreSQL helper | ≈ 15 min export + ≈ 2 × 3.4 h of chained jobs |
 | **C. Results only** (`scripts/reproduce_results.py`) | every reported table, figure and number from the committed archive | Python with numpy + matplotlib | ≈ 2 min |
 
@@ -29,7 +29,7 @@ demonstrations, not benchmark results, and say nothing about THEIA_E3.
 | `requirements.txt` | `torch==2.5.1+cpu`, `numpy==1.26.4`, `matplotlib==3.9.4` (+ the PyTorch CPU index) | workflows A, C, tests |
 | `requirements-cpu.txt` | `torch==2.5.1+cpu`, `numpy==1.26.4` | the experiment environment of every archived Slurm job |
 | `requirements-results.txt` | `numpy==1.26.4`, `matplotlib==3.9.4` | workflow C without PyTorch |
-| `requirements-lock.txt` | `pip freeze` of a verified clean install of `requirements.txt` (Python 3.9, Linux) | exact transitive versions |
+| `requirements-lock.txt` | `pip freeze` of a verified clean install of `requirements.txt` (Python 3.9.25, Linux, 2026-11-19) | exact transitive versions |
 | `results/runs/*/environment.lock.txt` | `pip freeze` inside each archived job | provenance of the archived runs |
 
 ```bash
@@ -240,7 +240,7 @@ code, export and checkpoint hashes and refuses a second test evaluation.
 | Export (restore 110 s, 5 queries 264 s, split 106 s, finalize 144 s) | 10.7 min (job 14119891), 13.8 min (job 14049209) | 8 CPU, 48 GB, 4 h |
 | MLP, 10 epochs + evaluation | 34–37 min per job (≈ 2.6 min/epoch), peak RSS 1.2 GiB | 8 CPU, 48 GB, 6 h |
 | GraphSAGE, 10 epochs + evaluation | 44–46 min per job (≈ 3.3 min/epoch), peak RSS 1.3 GiB | 8 CPU, 48 GB, 6 h |
-| Re-score 10 checkpoints (`rescore`) | @@RESCORE_TIME@@ (job 14119886) | 8 CPU, 48 GB, 3 h |
+| Re-score 10 checkpoints (`rescore`) | 31.7 min (job 14119886), ≈ 3 min per run | 8 CPU, 48 GB, 3 h |
 | Two chains of five jobs | ≈ 3.1 h (MLP) and 3.8 h (GraphSAGE) wall time when not queued | — |
 
 Disk: the export is 734 MB (events) and each run directory about 45 MB (score CSVs dominate).
@@ -313,8 +313,10 @@ therefore propagates any change (section 9).
 ## 6. Verifying manifests, hashes and the archive
 
 ```bash
-# Archived export metadata (the CSVs themselves are not redistributed):
-sha256sum -c results/export/core_14049209/manifest.json.sha256 --ignore-missing   # inside the export dir
+# Is a local export the archived one? (its manifest hash; the CSVs themselves are not redistributed)
+(cd $EXPORT && sha256sum -c $REPO/results/export/core_14049209/manifest.json.sha256)
+# Every CSV of a local export against its own manifest (the loader also does this on every use):
+python scripts/validate_export.py --data $EXPORT --max-windows 5
 # A local export against the archived one (all 675 files):
 python scripts/compare_exports.py --reference results/export/core_14049209/manifest.json --candidate $EXPORT
 # Committed checkpoints against the archive:
@@ -335,14 +337,36 @@ Verification already performed (records in `results/verification/`):
 | Check | Result |
 |---|---|
 | Export reproduced from the dump with the current driver (job 14119891, commit `208787b`) | **675/675 files bit-identical** to export 14049209, same row/event counts and split totals |
-| Committed checkpoints re-scored with the current code (job 14119886) | @@RESCORE_RESULT@@ |
-| Seed 42 retrained with the current code (jobs 14119884, 14119885) | @@RERUN_RESULT@@ |
+| Committed checkpoints re-scored with the current code (job 14119886, commit `208787b`) | **all 10 runs: every validation and test node score, threshold, best epoch, TP/FP/precision/recall/F1/PR-AUC identical** (`rescore_14119886.json`) |
+| Seed 42 retrained from scratch with the current code through the driver (jobs 14119884, 14119885, commit `208787b`) | **both models bit-identical**: all 10 epochs and every per-window loss, checkpoint SHA-256, val/test score files, threshold and metrics (`rerun_{mlp,graphsage}_s42_*.json`, `scripts/compare_rerun.py`) |
+| Workflow A from a fresh `git clone` and a new virtual environment (commit `294a091`) | completed in 16.7 min; both models retrained bit-identically |
+| Seeds 43–46 | **not retrained**; their checkpoints were re-scored (row above) |
 | Workflow C on the committed archive | all 10 runs pass integrity and exact-consistency checks; `--compare` reports 0 differing numbers |
 | Workflow C vs the independent CSV-based analyses of November 16 (`results/core_seeds/aggregate/`) | identical per-run PR-AUC, F1, TP, FP, thresholds, ROC-AUC, ranks, recall@k and quantile-grid counts (`tests/test_reproducibility.py`) |
 
 ## 7. Determinism
 
-@@DETERMINISM@@
+Settings: `torch.use_deterministic_algorithms(True)`, fixed seeds, no dropout or shuffling, fixed
+window and batch order, `PYTHONHASHSEED=42`, 8 CPU threads (`configs/core.json`), Intel MKL default mode.
+
+| Observation | Evidence |
+|---|---|
+| Within one process, repeated training is bit-identical (both models). | `tests/test_reproducibility.py`, quick start |
+| Inference is reproducible: the ten checkpoints re-scored in a new job give identical scores. | job 14119886 |
+| Retraining seed 42 for 10 epochs in new jobs reproduced both archived models bit for bit. | jobs 14119884/5 |
+| **But bit-identity across processes is not guaranteed at 8 threads.** In a probe (job 14120506, first 6 training windows, same node), separate processes with 8 threads differed from the second window on (relative differences ≈ 1e-8, then growing), for both models. With 1 thread, or 8 threads plus `MKL_CBWR=COMPATIBLE`, repeated processes were identical. | `results/verification/determinism_probe_14120506/summary.txt` |
+| An earlier 1-epoch pilot of GraphSAGE (job 14049246) differed from the archived seed-42 run's first epoch by up to 13 % per-window loss, while the MLP pilot matched exactly. | `results/pilot_14049245_14049246/` vs `results/runs/*_s42/history.jsonl` |
+
+Interpretation: the archived protocol used multithreaded Intel MKL without its conditional numerical
+reproducibility (CNR) mode. Floating-point reductions can then depend on thread scheduling or memory
+alignment, and training amplifies tiny differences. A rerun usually reproduces the archive exactly
+(both seed-42 reruns did), but it is not guaranteed. The difference between two outcomes is of the same
+kind as a seed change. This is one more reason to rely on the five-seed aggregate rather than any single
+run.
+
+To make future reruns bit-stable, add `MKL_CBWR=COMPATIBLE` (or use one thread). This was **not**
+changed for the archived protocol, because it changes the arithmetic and therefore would not reproduce
+the archived checkpoints. The quick start uses one thread and `MKL_CBWR=COMPATIBLE`.
 
 ## 8. Troubleshooting
 
@@ -358,7 +382,7 @@ Verification already performed (records in `results/verification/`):
 | A training job hit the walltime | resubmit with the same variables plus `RESUME_DIR=<run dir>`; `--resume` continues from `last.pt` and reproduces an uninterrupted run (tested). |
 | `resume requires identical config, model, export and source` | resuming with different code or data is refused by design. |
 | `python env does not match requirements-cpu.txt` | recreate the env with `scripts/setup_env.sh --kind experiment`. |
-| `pg_up: missing image` / PostgreSQL fails to start | check the helper's container image and `$TMPDIR` space (the restored database needs ≈ 10 GB node-local disk). |
+| `pg_up: missing image` / PostgreSQL fails to start | check the helper's container image path and that node-local `$TMPDIR` has room for the restored database. |
 | `dump MD5 ... != expected` | wrong or truncated dump; download again. |
 | `SHA-256 differs from run.json (modified artifact)` in workflow C | an archived file was edited; restore it with `git checkout`. |
 | `compare with ...: N differing keys` | regenerated numbers differ from `results/final/numbers.json`; see `comparison.json` in the output directory. |

@@ -1,0 +1,12 @@
+graphsage_t1: 2 processes, IDENTICAL weights
+graphsage_t8: 3 processes, DIFFERENT weights
+  graphsage_t8_b: first differing window index 1: 2.610373974914999 vs 2.6103739916844826
+  graphsage_t8_c: first differing window index 1: 2.610373974914999 vs 2.6103739916844826
+graphsage_t8_cbwr: 2 processes, IDENTICAL weights
+mlp_t1: 2 processes, IDENTICAL weights
+mlp_t8: 3 processes, DIFFERENT weights
+  mlp_t8_b: first differing window index 1: 2.6588193322565985 vs 2.6588191981007285
+  mlp_t8_c: first differing window index 1: 2.6588193322565985 vs 2.6588192085816558
+mlp_t8_cbwr: 2 processes, IDENTICAL weights
+graphsage: distinct weight hashes across settings = 3 (graphsage_t1, graphsage_t8, graphsage_t8_cbwr)
+mlp: distinct weight hashes across settings = 3 (mlp_t1, mlp_t8, mlp_t8_cbwr)

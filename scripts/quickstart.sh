@@ -38,7 +38,9 @@ fi
 PY=$VENV/bin/python
 "$PY" "$REPO/scripts/check_env.py" --strict --requirements "$REPO/requirements.txt" > "$OUT/check_env.json"
 "$PY" -c "import json; r=json.load(open('$OUT/check_env.json')); print('python', r['python'], {k: v['installed'] for k, v in r['packages'].items()})"
-export PYTHONPATH=$REPO/src PYTHONHASHSEED=42 ENGR501_ALLOW_LOCAL=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+# One thread + MKL conditional numerical reproducibility: bit-identical reruns on any machine
+# (multithreaded MKL reductions can differ between processes; see docs/REPRODUCIBILITY.md §7).
+export PYTHONPATH=$REPO/src PYTHONHASHSEED=42 ENGR501_ALLOW_LOCAL=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 MKL_CBWR=COMPATIBLE
 
 step "4. Deterministic synthetic export (seed 0)"
 "$PY" "$REPO/scripts/make_synthetic_export.py" --out "$OUT/data" --seed 0
