@@ -133,8 +133,11 @@ def _save_atomic(torch, value, path):
 
 
 def train(args):
-    if not os.environ.get('SLURM_JOB_ID'):
-        raise RuntimeError('Training must run on a Slurm compute node; use slurm/smoke.sbatch')
+    # Full-size training belongs on a Slurm compute node. The CPU quick-start demo opts in
+    # explicitly with ENGR501_ALLOW_LOCAL=1; the training computation is the same either way.
+    if not os.environ.get('SLURM_JOB_ID') and os.environ.get('ENGR501_ALLOW_LOCAL') != '1':
+        raise RuntimeError('Training must run on a Slurm compute node (slurm/train.sbatch), '
+                           'or set ENGR501_ALLOW_LOCAL=1 for the small local demo')
     config = load_config(args.config)
     torch = setup(config)
     out = Path(args.out).resolve()

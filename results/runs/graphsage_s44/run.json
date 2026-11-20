@@ -1,0 +1,39 @@
+{
+  "checkpoint_path": "models/graphsage_s44/best.pt",
+  "checkpoint_sha256": "c9eb7276103677fc09cab7cc8b2f896aee8ae6560ecf3a82bc21db36112c197b",
+  "config_sha256": "0e5449c0886aaeb4de7205c8f3fa8b2592e4e93114e171b948c8c9d5a655a01c",
+  "dataset_manifest_sha256": "7b7ed55d5f6d7a5c66d787453a943171a503a6182b6737ab8bff4678a03db03e",
+  "files_sha256": {
+    "batch_script.sh": "0c8c603f56683366fecfb7bc8ed53c6be6775974a91479f818224bbce32a63b5",
+    "config.json": "0e5449c0886aaeb4de7205c8f3fa8b2592e4e93114e171b948c8c9d5a655a01c",
+    "environment.lock.txt": "461d18e05c86eee5b597f8710f1c54cbcb84e0fdedbf281b76f6534290106900",
+    "evaluation.json": "da99dc906d5b5ca3901c1068c7bf8a497a831a4224b2644272bc5ee5ddb3829b",
+    "external_artifacts.sha256": "1633558433db01bccc0d75b9e0e674d766695c0fb59e7a30f29a9219a18736e3",
+    "history.jsonl": "96b5dc2a8120b77431607e23763dee6a7840cebb52da72ccff3dfc7fa0c07f08",
+    "metadata.json": "1e8c393a1c9aea28ed5279091d82747fb28cfb1da47d2cd52259735942b1a648",
+    "repo_commit.txt": "87d8151ac1df53fa7f2e0afd764a20386b9da831e8db009241324ddf13f442d6",
+    "repo_status.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "scores/test_label.npy.gz": "218e91e95d1ce3b94fcda20434300a927ab55c099c7e8323f8140675f2056adf",
+    "scores/test_score.npy.gz": "d1f1077eefe72fc3ef0e044c3e0e5888680b09843641e31a578e5555e3839c19",
+    "scores/val_score.npy.gz": "90087ea82e170418c28a6ff3355a513bdfbad3bcf3239a1e41793d4b0b448506",
+    "tests.log": "5e81ffb9a6bd8e82980f026e0b4750abc83575fad05e321f9a7ba3bee42681b9",
+    "threshold.json": "a8ce851780c2483ffc40af00364dcdc2dac36639c2fe15d3dbe492649ba8a3c8"
+  },
+  "model": "graphsage",
+  "original_job_root": "/scratch/ALLOCATION/USERNAME/engr501/runs/core_s44_graphsage_14049485",
+  "repo_commit": "1b69cc241ddfd4c3d694f6277e7e7e68de8fb3c5",
+  "repo_dirty_lines": "1",
+  "run_id": "graphsage_s44",
+  "scores": {
+    "format": "gzip(.npy), float32 descending (stable, ties in node-UUID order); labels uint8 aligned",
+    "n_test": 701313,
+    "n_test_positive": 118,
+    "n_val": 34510,
+    "source_sha256": {
+      "test_scores.csv": "f665efc5fa50e1f8eca8d10ebd8e19e2098695dd39c2e759fe3c048d6c76c0fc",
+      "val_scores.csv": "af28519e78b06515cc10a4e8cf47cdff845227edfeb4731fe56fdd63d0a52132"
+    }
+  },
+  "seed": 44,
+  "slurm_job_id": "14049485"
+}

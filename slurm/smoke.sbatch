@@ -1,29 +1,25 @@
 #!/bin/bash -l
 #SBATCH --job-name=engr501_smoke
-#SBATCH --account=ALLOCATION
 #SBATCH --partition=skylake
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=16G
 #SBATCH --time=01:00:00
-#SBATCH --output=/scratch/ALLOCATION/USERNAME/engr501/logs/smoke.%j.log
-# Prepared for review. Run only AFTER the export and coursework environment are ready.
+# Historical engineering smoke test (jobs 14044276, 14044448): both models, 2 epochs, on a
+# small real export (configs/export_smoke.json). Not part of the reported experiment.
+# Required: ENGR501_BASE, REPO, EXPORT_ROOT.
+#   sbatch --account=$ENGR501_ACCOUNT --output=$ENGR501_BASE/logs/smoke.%j.log slurm/smoke.sbatch
 set -euo pipefail
-: "${EXPORT_ROOT:?Pass the validated smoke export directory}"
-REPO=${REPO:-/arc/home/USERNAME/coursework/ENGR501_Provenance}
-BASE=/scratch/ALLOCATION/USERNAME/engr501
-ENV=${ENGR501_ENV:-$BASE/envs/theia_cpu}
-JOB_ROOT=$BASE/runs/smoke_$SLURM_JOB_ID
+: "${ENGR501_BASE:?}" "${REPO:?}" "${EXPORT_ROOT:?Pass the validated smoke export directory}"
+ENV=${ENGR501_ENV:-$ENGR501_BASE/envs/theia_cpu}
+JOB_ROOT=$ENGR501_BASE/runs/smoke_$SLURM_JOB_ID
 mkdir -p "$JOB_ROOT/code"
 cp -R "$REPO/src" "$REPO/configs" "$REPO/tests" "$REPO/tools" "$REPO/scripts" "$JOB_ROOT/code/"
+rm -f "$JOB_ROOT/code/configs/site/site.env"
 cp "$0" "$JOB_ROOT/batch_script.sh"
-export PYTHONPATH=$JOB_ROOT/code/src
-export PYTHONHASHSEED=42
-export OMP_NUM_THREADS=4
-export MKL_NUM_THREADS=4
+export PYTHONPATH=$JOB_ROOT/code/src PYTHONHASHSEED=42 OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
 "$ENV/bin/python" -m pip freeze > "$JOB_ROOT/environment.lock.txt"
-# Require actual model tests, rather than silently passing dependency-based skips.
 "$ENV/bin/python" -c 'import torch, numpy; print(torch.__version__, numpy.__version__)'
 "$ENV/bin/python" -m unittest discover -s "$JOB_ROOT/code/tests" -v 2>&1 | tee "$JOB_ROOT/tests.log"
 for model in mlp graphsage; do

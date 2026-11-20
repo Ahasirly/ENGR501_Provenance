@@ -1,0 +1,16 @@
+..................Prepared 4 windows in 3 range queries; no database queries executed.
+{"windows": 4, "nonempty_windows": 0, "rows": 0}
+Prepared 4 windows in 3 range queries; no database queries executed.
+{"windows": 4, "nonempty_windows": 4, "rows": 8}
+{"train": 10, "val": 3, "test": 4}
+graphsage epoch=1 updates=4 train=2.797124 val=2.581033 elapsed=0s
+graphsage epoch=2 updates=4 train=2.692738 val=2.590351 elapsed=0s
+graphsage epoch=3 updates=4 train=2.611022 val=2.602282 elapsed=0s
+graphsage epoch=1 updates=4 train=2.797124 val=2.581033 elapsed=0s
+graphsage epoch=2 updates=4 train=2.692738 val=2.590351 elapsed=0s
+graphsage epoch=3 updates=4 train=2.611022 val=2.602282 elapsed=0s
+.
+----------------------------------------------------------------------
+Ran 19 tests in 121.095s
+
+OK
