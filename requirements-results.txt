@@ -1,0 +1,3 @@
+# Workflow C only (regenerate tables/figures from the archive; no PyTorch needed).
+numpy==1.26.4
+matplotlib==3.9.4

@@ -1,0 +1,8 @@
+# Quick-start (Workflow A) and results (Workflow C) environment. Python 3.9-3.12, CPU only.
+# Linux/Windows x86-64: CPU-only torch wheel from the PyTorch index (the +cpu build).
+# macOS: scripts/setup_env.sh installs torch==2.5.1 from PyPI instead (no +cpu tag there).
+# Exact transitive versions of a verified install: requirements-lock.txt.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.5.1+cpu
+numpy==1.26.4
+matplotlib==3.9.4

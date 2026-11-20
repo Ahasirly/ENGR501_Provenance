@@ -1,0 +1,8 @@
+  theia_e3: restored in 110s
+query nodes.sql: 66s, 1066775 lines
+query range_00_train.sql: 84s, 3093895 lines
+query range_01_val.sql: 25s, 216462 lines
+query range_02_test.sql: 28s, 876035 lines
+query range_03_test.sql: 61s, 2929910 lines
+split: 106s
+finalize: 144s

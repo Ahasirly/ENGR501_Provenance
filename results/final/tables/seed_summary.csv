@@ -1,0 +1,3 @@
+model,seeds,best_val_loss,pr_auc,roc_auc,recall_at_1000,f1,alerts,tp
+MLP,5,,,,,,,
+GraphSAGE,5,,,,,,,

@@ -1,4 +1,5 @@
-# Reviewed setup only; do not install into the research environment.
+# Experiment environment used for every archived Slurm job (envs/theia_cpu; lock in each
+# results/runs/*/environment.lock.txt). No plotting libraries: figures use requirements-results.txt.
 --extra-index-url https://download.pytorch.org/whl/cpu
 torch==2.5.1+cpu
 numpy==1.26.4

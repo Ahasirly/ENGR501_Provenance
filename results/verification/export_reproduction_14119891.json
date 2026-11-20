@@ -1,0 +1,22 @@
+{
+  "reference": "/arc/home/USERNAME/coursework/ENGR501_Provenance/results/export/core_14049209/manifest.json",
+  "candidate": "$ENGR501_BASE/exports/theia_e3/core_verify_export_14119891",
+  "files_reference": 675,
+  "files_candidate": 675,
+  "identical": 675,
+  "different": [],
+  "missing_in_candidate": [],
+  "extra_in_candidate": [],
+  "row_counts_equal": true,
+  "event_counts_equal": true,
+  "dump_md5": [
+    "ec1448a25269b0b903c1cfdf182c42c1",
+    "ec1448a25269b0b903c1cfdf182c42c1"
+  ],
+  "export_script_sha256_equal": true,
+  "query_sha256_equal": true,
+  "validated_totals_equal": true,
+  "all_data_files_identical": true,
+  "slurm_job_id": "14119891",
+  "source_commit": "208787b7f8ce07d2796fa4150d0258bfa94e8eb6"
+}

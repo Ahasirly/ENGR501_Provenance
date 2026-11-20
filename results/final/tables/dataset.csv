@@ -1,0 +1,4 @@
+split,windows,events,groups,nodes,labels
+train,203,18602775,3093894,,0
+val,39,712059,216461,34510,0
+test,211,17554093,3805943,701313,118

@@ -1,0 +1,152 @@
+{
+  "generator": "scripts/reproduce_results.py",
+  "generator_sha256": "a2f745d009aafe9466606232b8dabb46d90a28697b4c53292a8ba89d0fc5c992",
+  "metrics_module_sha256": "544c45b69efc7a586a81bd180e3ab0607d17dc8af6aa7cd5dc8b62fdbed37678",
+  "label": null,
+  "python": "3.9.25",
+  "numpy": "1.26.4",
+  "matplotlib": "3.9.4",
+  "archive": "/arc/home/USERNAME/coursework/ENGR501_Provenance/results",
+  "export": {
+    "path": "/arc/home/USERNAME/coursework/ENGR501_Provenance/results/export/core_14049209/manifest.json",
+    "sha256": "7b7ed55d5f6d7a5c66d787453a943171a503a6182b6737ab8bff4678a03db03e",
+    "dump_md5": "ec1448a25269b0b903c1cfdf182c42c1",
+    "repo_commit_base": "ee6b55a24ddc52aab0783bdf508e6e54baf59b27"
+  },
+  "diagnostics_inputs": {
+    "operation_mix.json": "2beec5269b10b76ceb2f13c41f59b53a69d22382902259669d0db98758ad58fb",
+    "threshold_nodes.json": "18363984e07cd1ad4355b1d6c8fac455050b822f862d019656a0fd4ce970350c"
+  },
+  "dataset_manifest_sha256": "7b7ed55d5f6d7a5c66d787453a943171a503a6182b6737ab8bff4678a03db03e",
+  "runs": [
+    {
+      "run_id": "graphsage_s42",
+      "model": "graphsage",
+      "seed": 42,
+      "slurm_job_id": "14049273",
+      "repo_commit": "a8522df47f4974a26b142877480143cb9c1e2bce",
+      "config_sha256": "84ba50a8a6b941efbd692acd63681f7dffb1632c72d06f268bd7ae32f03776bd",
+      "checkpoint_sha256": "19b728bb3b85b858520e49a6316689576470211a1d3258c3997c929369dece53",
+      "run_json_sha256": "4131a6f255082b7de4386ded600ccd2c7ee4136c696e131abe76d9b28449885d"
+    },
+    {
+      "run_id": "graphsage_s43",
+      "model": "graphsage",
+      "seed": 43,
+      "slurm_job_id": "14049484",
+      "repo_commit": "1b69cc241ddfd4c3d694f6277e7e7e68de8fb3c5",
+      "config_sha256": "1095d8f144cba9999803a85eb340e23e59d29eaaacf4a955e52c1d8a24f943da",
+      "checkpoint_sha256": "8fa284cf71d06b96e99ff64aa8412ceb317e3198293c502955f520ce4830553c",
+      "run_json_sha256": "8d3f0b34412ff5d845491264dd6c9a438616c2bbf72bd7de8496ce3bbf043044"
+    },
+    {
+      "run_id": "graphsage_s44",
+      "model": "graphsage",
+      "seed": 44,
+      "slurm_job_id": "14049485",
+      "repo_commit": "1b69cc241ddfd4c3d694f6277e7e7e68de8fb3c5",
+      "config_sha256": "0e5449c0886aaeb4de7205c8f3fa8b2592e4e93114e171b948c8c9d5a655a01c",
+      "checkpoint_sha256": "c9eb7276103677fc09cab7cc8b2f896aee8ae6560ecf3a82bc21db36112c197b",
+      "run_json_sha256": "d22fb9aff11e80f824cd73170b0a5c9caf8686f26ced0530a3a63c7cbf11e037"
+    },
+    {
+      "run_id": "graphsage_s45",
+      "model": "graphsage",
+      "seed": 45,
+      "slurm_job_id": "14049486",
+      "repo_commit": "1b69cc241ddfd4c3d694f6277e7e7e68de8fb3c5",
+      "config_sha256": "437ef4d8621bfd2e65a7a677117a0a175244fcb4a84080249fdf872c2ff01d43",
+      "checkpoint_sha256": "d900503f36ca53a8fdd6dfe0c94fef22674d905e8f9bd9188507cb11d47639f1",
+      "run_json_sha256": "c44216e5b6046b599a586fe19e7c47af03517300907401d0738649fe9b4164ca"
+    },
+    {
+      "run_id": "graphsage_s46",
+      "model": "graphsage",
+      "seed": 46,
+      "slurm_job_id": "14049487",
+      "repo_commit": "1b69cc241ddfd4c3d694f6277e7e7e68de8fb3c5",
+      "config_sha256": "09db87adb4599a0f2a41f5afcee40503ff59a56a5b35d207ee8a2ebd7da3e238",
+      "checkpoint_sha256": "3d46dd03b4a39124d3660d2b8bc20424dfa0f2b23728dea653fb37e3983888bb",
+      "run_json_sha256": "45a848203071f83f3823c0a294da40832b24cea202c80a0e93ba6273e79e7cdc"
+    },
+    {
+      "run_id": "mlp_s42",
+      "model": "mlp",
+      "seed": 42,
+      "slurm_job_id": "14049272",
+      "repo_commit": "a8522df47f4974a26b142877480143cb9c1e2bce",
+      "config_sha256": "84ba50a8a6b941efbd692acd63681f7dffb1632c72d06f268bd7ae32f03776bd",
+      "checkpoint_sha256": "4880549dd898f8c0eac042ef87d66cf34f75d9142791f29ad040c971607d5454",
+      "run_json_sha256": "90597c8eba91da3aa8873db84f2c7229c33fb9eafb97aaf44b7bbbc56d5706f6"
+    },
+    {
+      "run_id": "mlp_s43",
+      "model": "mlp",
+      "seed": 43,
+      "slurm_job_id": "14049480",
+      "repo_commit": "1b69cc241ddfd4c3d694f6277e7e7e68de8fb3c5",
+      "config_sha256": "1095d8f144cba9999803a85eb340e23e59d29eaaacf4a955e52c1d8a24f943da",
+      "checkpoint_sha256": "3688da5a1b57daaecd27e0f10087fb433a7cc45d45e3449cd13e5e1dd21cfca2",
+      "run_json_sha256": "6c57296015edbfeb31800d2a1af96e3b21322fb51d31058386fcfc8f26671a7b"
+    },
+    {
+      "run_id": "mlp_s44",
+      "model": "mlp",
+      "seed": 44,
+      "slurm_job_id": "14049481",
+      "repo_commit": "1b69cc241ddfd4c3d694f6277e7e7e68de8fb3c5",
+      "config_sha256": "0e5449c0886aaeb4de7205c8f3fa8b2592e4e93114e171b948c8c9d5a655a01c",
+      "checkpoint_sha256": "ada61aed083ca8990c4664e7109a053f57274853437f1cefcc073d084f79dd4f",
+      "run_json_sha256": "d640a826f38e40660ea896e4f494331308751e4f202ade2a8b8a0fa9a2aec5d8"
+    },
+    {
+      "run_id": "mlp_s45",
+      "model": "mlp",
+      "seed": 45,
+      "slurm_job_id": "14049482",
+      "repo_commit": "1b69cc241ddfd4c3d694f6277e7e7e68de8fb3c5",
+      "config_sha256": "437ef4d8621bfd2e65a7a677117a0a175244fcb4a84080249fdf872c2ff01d43",
+      "checkpoint_sha256": "1274fb3c84e37c0505f1b0cef3cfe9956f778caf4619f5f3abec9bbe3d553a36",
+      "run_json_sha256": "8aa63f88345e9783f930d93c0db8b0e837a7df3badc7d48d2926856eb2b37f35"
+    },
+    {
+      "run_id": "mlp_s46",
+      "model": "mlp",
+      "seed": 46,
+      "slurm_job_id": "14049483",
+      "repo_commit": "1b69cc241ddfd4c3d694f6277e7e7e68de8fb3c5",
+      "config_sha256": "09db87adb4599a0f2a41f5afcee40503ff59a56a5b35d207ee8a2ebd7da3e238",
+      "checkpoint_sha256": "526280a8dbe909f5ff5030e8904231346ec6c51498b979799809f076fe5a4262",
+      "run_json_sha256": "ff2b3af114381afd0c900dc2f15b755fb72f9ffac4564ef1c3ae240b4f4ee53e"
+    }
+  ],
+  "consistency": "threshold and primary metrics recomputed from archived scores; exact match with evaluation.json",
+  "outputs": {
+    "numbers.json": "a486ab9eaee46db7ba3efc943c6488b372e15853c055c91e045a59e2ffab5ced",
+    "numbers.tex": "5a134e0716010aee26a1880c770d57a94b89a7243176a208325321ba30899356",
+    "tables/calibration.csv": "1c6e57e1491b73ed47a8fb8ec42a2e41bd72a70e9985808ef15f3e39aeabce84",
+    "tables/calibration.md": "736e149ca6ce7d0b6fdafdca62a11ef68922bfd3bc4b51608332ce843d8430d8",
+    "tables/calibration.tex": "e8ef077cc7c63b8ffb920f0f5f95d7ab0824d2a20f31d955aad102eb0bb58530",
+    "tables/dataset.csv": "e0dcddc25c1fecb44f1a42f5b3fabf522215de36ce728522615dde5cadb6be82",
+    "tables/dataset.md": "56cc53fd66953264c0d77d9e1e650afc825170e660fc342a21982e003824d61e",
+    "tables/dataset.tex": "037068d9ce051926e2fd4b6ab8680e359619c13ce61510f58a419b0668e61252",
+    "tables/paired.csv": "cd98fe92c0db62cc09e31e1745df520a2206976c988bc28e833311c353fe78c0",
+    "tables/paired.md": "d3f9c62c81840652abdd2cb521de00168743eb7af738e239a3cbb419407837fa",
+    "tables/paired.tex": "e96f60c658dcf7b62b201d6c14b3345f34479fa5ed1e4ca13adbec15b471ca1d",
+    "tables/primary_per_run.csv": "d14bef4f9808a2b93cb4e482776d63795496eb1fb75b9e3c242b61a0fa2b6cdc",
+    "tables/primary_per_run.md": "6967362fd449a2c8374423f6dd6a9843af38661555520b7d48639e4d5d22afe8",
+    "tables/primary_per_run.tex": "9c39f6b12fb5f860ec535fbf79bfb146b12f1a200e197ddbef31f9271b87669f",
+    "tables/ranking_per_run.csv": "94ea73e445298dff385d5effa07c814bf9f94c69432741f9154f1606790e6201",
+    "tables/ranking_per_run.md": "923c243727ab94d4c619f99600766520a25c0fa43247a396bad8aa5f38a28c51",
+    "tables/ranking_per_run.tex": "c8b6b1a19db82834ebec841c6ed9bf521baea739984ff4c375ef2b29aad4a68d",
+    "tables/seed_summary.csv": "ae95c186018ae2dfcabbd57d38f60d155e156be3761cd6610dfc3e4759c86a38",
+    "tables/seed_summary.md": "3e91cc6ed74f1eea794f96f128ef40ed473024be7b9553ab1592fdc76c265d59",
+    "tables/seed_summary.tex": "ff39a3d8f097570198f7c15d950a34a8cfa404461fed7566138d87d0b6ea7bd1",
+    "tables/threshold_sensitivity.csv": "921f7a33c068e3e6d4dfff79b5f2bc602e046d65018a0cc9c447504815ae53f7",
+    "tables/threshold_sensitivity.md": "67319b7b731524298aa93f37560534647b7eeebc43d080ef603a78e492af83fa",
+    "tables/threshold_sensitivity.tex": "e02acbeece7c48495835518ba8a9c2922526d6e9afe8947d52d863d562d376fb",
+    "tables/training_per_run.csv": "662d411214fa838fb36db070446518bb0e62064f637fba14bd879351ce8c691c",
+    "tables/training_per_run.md": "6ed6bdefd95ba3b581e28a0d67cb16e1fb17d6bf89dabd3c57647d071e2a4af6",
+    "tables/training_per_run.tex": "dc1921d2c95f25a3523da99ec471b6037ac14d089bcc4c59f97c7d27b3f7df31"
+  }
+}

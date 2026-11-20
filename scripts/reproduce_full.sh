@@ -93,6 +93,8 @@ done
 ENGR501_PARTITION=${ENGR501_PARTITION:-skylake}
 ENGR501_ENV=${ENGR501_ENV:-$ENGR501_BASE/envs/theia_cpu}
 PY=$ENGR501_ENV/bin/python
+# Tables/figures need matplotlib, which the experiment environment does not have.
+PY_RESULTS=${ENGR501_RESULTS_ENV:-$ENGR501_ENV}/bin/python
 STATE_DIR=$ENGR501_BASE/repro/$NAME
 STATE=$STATE_DIR/state.env
 LOGS=$ENGR501_BASE/logs
@@ -132,7 +134,7 @@ stage_check() {
         [ "$md5" = "$THEIA_DUMP_MD5" ] || die "dump MD5 $md5 != $THEIA_DUMP_MD5"
         log "check: dump MD5 ok ($md5)"
     fi
-    (cd "$ORTHRUS_GT_DIR" && sha256sum -c --quiet "$REPO/configs/orthrus_gt_theia_e3.sha256") || die "Orthrus ground truth differs from the archived version"
+    (cd "$ORTHRUS_GT_DIR" && sha256sum -c --quiet "${ENGR501_GT_SHA256:-$REPO/configs/orthrus_gt_theia_e3.sha256}") || die "Orthrus ground truth differs from the archived version"
     [ -f "$ENGR501_PG_ENV" ] || die "ENGR501_PG_ENV $ENGR501_PG_ENV missing"
     grep -q 'pg_up()' "$ENGR501_PG_ENV" && grep -q 'pg_tool()' "$ENGR501_PG_ENV" && grep -q 'pg_down()' "$ENGR501_PG_ENV" \
         || die "ENGR501_PG_ENV must define pg_up, pg_tool and pg_down (tools/pgdb/README.md)"
@@ -258,7 +260,9 @@ stage_collect() {
 
 stage_results() {
     local archive=$STATE_DIR/archive
-    local cmd=("$PY" "$REPO/scripts/reproduce_results.py" --archive "$archive" --out "$archive/final"
+    "$PY_RESULTS" -c 'import matplotlib, numpy' 2>/dev/null || [ "$DRY" = 1 ] \
+        || die "ENGR501_RESULTS_ENV needs numpy+matplotlib (scripts/setup_env.sh --kind results DIR)"
+    local cmd=("$PY_RESULTS" "$REPO/scripts/reproduce_results.py" --archive "$archive" --out "$archive/final"
                --compare "$REPO/results/final/numbers.json")
     if [ "$DRY" = 1 ]; then echo "DRY-RUN: ${cmd[*]}"; return; fi
     "${cmd[@]}" | tee -a "$STATE_DIR/driver.log"

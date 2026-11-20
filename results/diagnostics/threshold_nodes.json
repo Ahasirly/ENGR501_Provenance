@@ -1,0 +1,6465 @@
+{
+ "export_manifest_sha256": "7b7ed55d5f6d7a5c66d787453a943171a503a6182b6737ab8bff4678a03db03e",
+ "runs": {
+  "graphsage_s42": {
+   "n_alerts": 1,
+   "n_true_alerts": 0,
+   "source_sha256": {
+    "test_scores.csv": "9dd96bb858218d3cbfb320643eb2e5cfdaf617d3d82053bbfea281a96dca2f5b",
+    "val_scores.csv": "daa4df128a50a2a54c1173b562a72128c0d92eadfaa7f17452c17d30f1bf9768"
+   },
+   "test_alerts": [
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0B000000-0500-0000-0000-000000000000",
+     "path": "/dev/pts/2",
+     "score": 24.243675231933594
+    }
+   ],
+   "threshold": 21.338825225830078,
+   "threshold_node": {
+    "cmd": "",
+    "dst_addr": "",
+    "dst_port": "",
+    "kind": "dev_pts0",
+    "node_type": "file",
+    "node_uuid": "0B000000-0300-0000-0000-000000000000",
+    "path": "/dev/pts/0",
+    "score": 21.338825225830078
+   },
+   "top_val_nodes": [
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "kind": "dev_pts0",
+     "node_type": "file",
+     "node_uuid": "0B000000-0300-0000-0000-000000000000",
+     "path": "/dev/pts/0",
+     "score": 21.338825225830078
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "kind": "other",
+     "node_type": "file",
+     "node_uuid": "03000000-C1F2-0400-0000-000000000000",
+     "path": "/proc/sys/vm/dirty_ratio",
+     "score": 12.985185623168945
+    },
+    {
+     "cmd": "",
+     "dst_addr": "193.40.5.73",
+     "dst_port": "80",
+     "kind": "netflow_port80",
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-41EB-C128-0549-500000000040",
+     "path": "",
+     "score": 12.281699180603027
+    }
+   ]
+  },
+  "graphsage_s43": {
+   "n_alerts": 171,
+   "n_true_alerts": 0,
+   "source_sha256": {
+    "test_scores.csv": "e63d6bcd81c6887655c760b0949ebd2230d86b9b99d16e0179c69b6874c14d49",
+    "val_scores.csv": "607be0dce9678feb3ef4c29ec7e7b34fa5711a263730ff816293dbd30ef7cfa1"
+   },
+   "test_alerts": [
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-6AB0-D857-A273-500000000040",
+     "path": "",
+     "score": 19.044754028320312
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-6BB0-D857-A273-500000000040",
+     "path": "",
+     "score": 19.044754028320312
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-6CB0-D857-A273-500000000040",
+     "path": "",
+     "score": 19.044754028320312
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-6DB0-D857-A273-500000000040",
+     "path": "",
+     "score": 19.044754028320312
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-6EB0-D857-A273-500000000040",
+     "path": "",
+     "score": 19.044754028320312
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-6FB0-D857-A273-500000000040",
+     "path": "",
+     "score": 19.044754028320312
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-70B0-D857-A273-500000000040",
+     "path": "",
+     "score": 19.044754028320312
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-71B0-D857-A273-500000000040",
+     "path": "",
+     "score": 19.044754028320312
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-72B0-D857-A273-500000000040",
+     "path": "",
+     "score": 19.044754028320312
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-73B0-D857-A273-500000000040",
+     "path": "",
+     "score": 19.044754028320312
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-74B0-D857-A273-500000000040",
+     "path": "",
+     "score": 19.044754028320312
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-75B0-D857-A273-500000000040",
+     "path": "",
+     "score": 19.044754028320312
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-76B0-D857-A273-500000000040",
+     "path": "",
+     "score": 19.044754028320312
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-77B0-D857-A273-500000000040",
+     "path": "",
+     "score": 19.044754028320312
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-78B0-D857-A273-500000000040",
+     "path": "",
+     "score": 19.044754028320312
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-79B0-D857-A273-500000000040",
+     "path": "",
+     "score": 19.044754028320312
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-7AB0-D857-A273-500000000040",
+     "path": "",
+     "score": 19.044754028320312
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-7BB0-D857-A273-500000000040",
+     "path": "",
+     "score": 19.044754028320312
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-7CB0-D857-A273-500000000040",
+     "path": "",
+     "score": 19.044754028320312
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-7DB0-D857-A273-500000000040",
+     "path": "",
+     "score": 19.044754028320312
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-7EB0-D857-A273-500000000040",
+     "path": "",
+     "score": 19.044754028320312
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-7FB0-D857-A273-500000000040",
+     "path": "",
+     "score": 19.044754028320312
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-80B0-D857-A273-500000000040",
+     "path": "",
+     "score": 19.044754028320312
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-81B0-D857-A273-500000000040",
+     "path": "",
+     "score": 19.044754028320312
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-82B0-D857-A273-500000000040",
+     "path": "",
+     "score": 19.044754028320312
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-83B0-D857-A273-500000000040",
+     "path": "",
+     "score": 19.044754028320312
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-84B0-D857-A273-500000000040",
+     "path": "",
+     "score": 19.044754028320312
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-85B0-D857-A273-500000000040",
+     "path": "",
+     "score": 19.044754028320312
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-86B0-D857-A273-500000000040",
+     "path": "",
+     "score": 19.044754028320312
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-87B0-D857-A273-500000000040",
+     "path": "",
+     "score": 19.044754028320312
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-88B0-D857-A273-500000000040",
+     "path": "",
+     "score": 19.044754028320312
+    },
+    {
+     "cmd": "",
+     "dst_addr": "128.55.12.118",
+     "dst_port": "40130",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-5000-8037-0C76-C29C00000040",
+     "path": "",
+     "score": 19.02121353149414
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-7686-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-7786-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-7886-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-7986-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-7A86-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-7B86-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-7C86-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-7D86-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-7E86-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-7F86-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-8086-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-8186-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-8286-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-8386-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-8486-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-8586-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-8686-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-8786-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-8886-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-8986-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-8A86-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-8B86-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-8C86-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-8D86-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-8E86-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-8F86-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-9086-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-9186-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-9286-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-9386-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-9486-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-A0D1-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-A1D1-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-A2D1-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-A3D1-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-A4D1-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-A5D1-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-A6D1-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-A7D1-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-A8D1-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-A9D1-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-AAD1-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-ABD1-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-ACD1-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-ADD1-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-AED1-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-AFD1-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-B0D1-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-B1D1-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-B2D1-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-B3D1-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-B4D1-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-B5D1-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-B6D1-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-B7D1-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-B8D1-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-B9D1-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-BAD1-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-BBD1-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-BCD1-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-BDD1-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-BED1-D857-A273-500000000040",
+     "path": "",
+     "score": 19.017663955688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-3DDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 18.905485153198242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-3EDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 18.905485153198242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-3FDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 18.905485153198242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-40DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 18.905485153198242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-41DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 18.905485153198242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-42DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 18.905485153198242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-43DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 18.905485153198242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-44DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 18.905485153198242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-45DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 18.905485153198242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-46DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 18.905485153198242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-47DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 18.905485153198242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-48DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 18.905485153198242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-49DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 18.905485153198242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-4ADE-4514-31EA-500000000040",
+     "path": "",
+     "score": 18.905485153198242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-4BDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 18.905485153198242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-4CDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 18.905485153198242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-4DDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 18.905485153198242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-4EDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 18.905485153198242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-4FDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 18.905485153198242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-50DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 18.905485153198242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-51DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 18.905485153198242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-52DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 18.905485153198242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-53DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 18.905485153198242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-54DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 18.905485153198242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-55DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 18.905485153198242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-56DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 18.905485153198242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-57DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 18.905485153198242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-58DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 18.905485153198242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-59DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 18.905485153198242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-5ADE-4514-31EA-500000000040",
+     "path": "",
+     "score": 18.905485153198242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-5BDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 18.905485153198242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-5CDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 18.905485153198242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-5DDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 18.905485153198242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-5EDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 18.905485153198242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-5FDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 18.905485153198242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-60DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 18.905485153198242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-61DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 18.905485153198242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-62DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 18.905485153198242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-63DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 18.905485153198242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-64DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 18.905485153198242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-65DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 18.905485153198242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-66DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 18.905485153198242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-67DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 18.905485153198242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-68DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 18.905485153198242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "162.99.3.50",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-7BC4-A263-0332-500000000040",
+     "path": "",
+     "score": 18.789405822753906
+    },
+    {
+     "cmd": "",
+     "dst_addr": "83.150.97.73",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-15CF-5396-6149-500000000040",
+     "path": "",
+     "score": 18.677406311035156
+    },
+    {
+     "cmd": "",
+     "dst_addr": "83.150.97.73",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-1A96-5396-6149-500000000040",
+     "path": "",
+     "score": 18.677406311035156
+    },
+    {
+     "cmd": "",
+     "dst_addr": "83.150.97.73",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-3AB7-5396-6149-500000000040",
+     "path": "",
+     "score": 18.677406311035156
+    },
+    {
+     "cmd": "",
+     "dst_addr": "83.150.97.73",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-EAC9-5396-6149-500000000040",
+     "path": "",
+     "score": 18.677406311035156
+    },
+    {
+     "cmd": "",
+     "dst_addr": "207.46.73.59",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-A3D4-CF2E-493B-500000000040",
+     "path": "",
+     "score": 18.319196701049805
+    },
+    {
+     "cmd": "",
+     "dst_addr": "207.46.73.59",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-8FD4-CF2E-493B-500000000040",
+     "path": "",
+     "score": 18.30400848388672
+    },
+    {
+     "cmd": "",
+     "dst_addr": "207.46.73.59",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-D0A0-CF2E-493B-500000000040",
+     "path": "",
+     "score": 18.30400848388672
+    },
+    {
+     "cmd": "",
+     "dst_addr": "194.90.181.242",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-62BD-C25A-B5F2-500000000040",
+     "path": "",
+     "score": 17.779949188232422
+    },
+    {
+     "cmd": "",
+     "dst_addr": "194.90.181.242",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-63BD-C25A-B5F2-500000000040",
+     "path": "",
+     "score": 17.779949188232422
+    },
+    {
+     "cmd": "",
+     "dst_addr": "194.90.181.242",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-DEE6-C25A-B5F2-500000000040",
+     "path": "",
+     "score": 17.779949188232422
+    },
+    {
+     "cmd": "",
+     "dst_addr": "194.90.181.242",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-DFE6-C25A-B5F2-500000000040",
+     "path": "",
+     "score": 17.779949188232422
+    },
+    {
+     "cmd": "",
+     "dst_addr": "194.90.181.242",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-C9E3-C25A-B5F2-500000000040",
+     "path": "",
+     "score": 17.769245147705078
+    },
+    {
+     "cmd": "",
+     "dst_addr": "194.90.181.242",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-CAE3-C25A-B5F2-500000000040",
+     "path": "",
+     "score": 17.769245147705078
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0B000000-0500-0000-0000-000000000000",
+     "path": "/dev/pts/2",
+     "score": 17.588869094848633
+    },
+    {
+     "cmd": "",
+     "dst_addr": "212.60.66.243",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-79C0-D43C-42F3-500000000040",
+     "path": "",
+     "score": 17.517431259155273
+    },
+    {
+     "cmd": "",
+     "dst_addr": "212.60.66.243",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-95BF-D43C-42F3-500000000040",
+     "path": "",
+     "score": 17.463205337524414
+    },
+    {
+     "cmd": "",
+     "dst_addr": "212.60.66.243",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-8FC3-D43C-42F3-500000000040",
+     "path": "",
+     "score": 17.462804794311523
+    },
+    {
+     "cmd": "/usr/sbin/apache2 -k start",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "subject",
+     "node_uuid": "E6081700-0000-0000-0000-000000000020",
+     "path": "/usr/lib/apache2/mpm-prefork/apache2",
+     "score": 17.315935134887695
+    },
+    {
+     "cmd": "",
+     "dst_addr": "66.252.21.131",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-BCD1-42FC-1583-500000000040",
+     "path": "",
+     "score": 17.215505599975586
+    },
+    {
+     "cmd": "",
+     "dst_addr": "66.252.21.131",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-C3E5-42FC-1583-500000000040",
+     "path": "",
+     "score": 17.215505599975586
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-8788-4514-31EA-500000000040",
+     "path": "",
+     "score": 16.85022735595703
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-BC88-4514-31EA-500000000040",
+     "path": "",
+     "score": 16.85022735595703
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-784B-1E00-0000-00001668B501",
+     "path": "/var/cache/salt/minion/proc/20180412042932026923",
+     "score": 16.849340438842773
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-EE11-1E00-0000-00005E0A6403",
+     "path": "/var/cache/salt/minion/proc/20180412122932051111",
+     "score": 16.849340438842773
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-A94B-1E00-0000-0000A43C5D03",
+     "path": "/var/cache/salt/minion/proc/20180412162932049702",
+     "score": 16.748830795288086
+    },
+    {
+     "cmd": "",
+     "dst_addr": "212.190.125.38",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-4DB4-D4BE-7D26-500000000040",
+     "path": "",
+     "score": 16.728660583496094
+    },
+    {
+     "cmd": "",
+     "dst_addr": "212.190.125.38",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-4EB4-D4BE-7D26-500000000040",
+     "path": "",
+     "score": 16.728660583496094
+    },
+    {
+     "cmd": "",
+     "dst_addr": "212.190.125.38",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-4FB4-D4BE-7D26-500000000040",
+     "path": "",
+     "score": 16.728660583496094
+    },
+    {
+     "cmd": "",
+     "dst_addr": "212.190.125.38",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-50B4-D4BE-7D26-500000000040",
+     "path": "",
+     "score": 16.728660583496094
+    },
+    {
+     "cmd": "",
+     "dst_addr": "207.46.73.60",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-7297-CF2E-493C-500000000040",
+     "path": "",
+     "score": 16.721351623535156
+    },
+    {
+     "cmd": "",
+     "dst_addr": "207.46.73.60",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-5E97-CF2E-493C-500000000040",
+     "path": "",
+     "score": 16.70795249938965
+    },
+    {
+     "cmd": "",
+     "dst_addr": "207.46.73.60",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-E8D1-CF2E-493C-500000000040",
+     "path": "",
+     "score": 16.70795249938965
+    }
+   ],
+   "threshold": 16.64476203918457,
+   "threshold_node": {
+    "cmd": "",
+    "dst_addr": "216.87.162.115",
+    "dst_port": "80",
+    "kind": "netflow_port80",
+    "node_type": "netflow",
+    "node_uuid": "80370C6E-F1BE-D857-A273-500000000040",
+    "path": "",
+    "score": 16.64476203918457
+   },
+   "top_val_nodes": [
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "kind": "netflow_port80",
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-F1BE-D857-A273-500000000040",
+     "path": "",
+     "score": 16.64476203918457
+    },
+    {
+     "cmd": "",
+     "dst_addr": "193.40.5.73",
+     "dst_port": "80",
+     "kind": "netflow_port80",
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-41EB-C128-0549-500000000040",
+     "path": "",
+     "score": 16.637405395507812
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "kind": "dev_pts0",
+     "node_type": "file",
+     "node_uuid": "0B000000-0300-0000-0000-000000000000",
+     "path": "/dev/pts/0",
+     "score": 16.635223388671875
+    }
+   ]
+  },
+  "graphsage_s44": {
+   "n_alerts": 59,
+   "n_true_alerts": 0,
+   "source_sha256": {
+    "test_scores.csv": "f665efc5fa50e1f8eca8d10ebd8e19e2098695dd39c2e759fe3c048d6c76c0fc",
+    "val_scores.csv": "af28519e78b06515cc10a4e8cf47cdff845227edfeb4731fe56fdd63d0a52132"
+   },
+   "test_alerts": [
+    {
+     "cmd": "",
+     "dst_addr": "83.150.97.73",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-15CF-5396-6149-500000000040",
+     "path": "",
+     "score": 26.948904037475586
+    },
+    {
+     "cmd": "",
+     "dst_addr": "83.150.97.73",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-1A96-5396-6149-500000000040",
+     "path": "",
+     "score": 26.948904037475586
+    },
+    {
+     "cmd": "",
+     "dst_addr": "83.150.97.73",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-3AB7-5396-6149-500000000040",
+     "path": "",
+     "score": 26.948904037475586
+    },
+    {
+     "cmd": "",
+     "dst_addr": "83.150.97.73",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-EAC9-5396-6149-500000000040",
+     "path": "",
+     "score": 26.948904037475586
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-8788-4514-31EA-500000000040",
+     "path": "",
+     "score": 25.091341018676758
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-BC88-4514-31EA-500000000040",
+     "path": "",
+     "score": 25.091341018676758
+    },
+    {
+     "cmd": "",
+     "dst_addr": "212.60.66.243",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-79C0-D43C-42F3-500000000040",
+     "path": "",
+     "score": 24.88947105407715
+    },
+    {
+     "cmd": "",
+     "dst_addr": "212.60.66.243",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-95BF-D43C-42F3-500000000040",
+     "path": "",
+     "score": 24.818313598632812
+    },
+    {
+     "cmd": "",
+     "dst_addr": "212.60.66.243",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-8FC3-D43C-42F3-500000000040",
+     "path": "",
+     "score": 24.81437110900879
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-3DDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 24.23926544189453
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-3EDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 24.23926544189453
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-3FDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 24.23926544189453
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-40DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 24.23926544189453
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-41DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 24.23926544189453
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-42DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 24.23926544189453
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-43DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 24.23926544189453
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-44DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 24.23926544189453
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-45DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 24.23926544189453
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-46DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 24.23926544189453
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-47DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 24.23926544189453
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-48DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 24.23926544189453
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-49DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 24.23926544189453
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-4ADE-4514-31EA-500000000040",
+     "path": "",
+     "score": 24.23926544189453
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-4BDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 24.23926544189453
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-4CDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 24.23926544189453
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-4DDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 24.23926544189453
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-4EDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 24.23926544189453
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-4FDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 24.23926544189453
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-50DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 24.23926544189453
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-51DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 24.23926544189453
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-52DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 24.23926544189453
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-53DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 24.23926544189453
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-54DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 24.23926544189453
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-55DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 24.23926544189453
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-56DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 24.23926544189453
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-57DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 24.23926544189453
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-58DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 24.23926544189453
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-59DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 24.23926544189453
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-5ADE-4514-31EA-500000000040",
+     "path": "",
+     "score": 24.23926544189453
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-5BDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 24.23926544189453
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-5CDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 24.23926544189453
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-5DDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 24.23926544189453
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-5EDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 24.23926544189453
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-5FDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 24.23926544189453
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-60DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 24.23926544189453
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-61DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 24.23926544189453
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-62DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 24.23926544189453
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-63DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 24.23926544189453
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-64DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 24.23926544189453
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-65DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 24.23926544189453
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-66DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 24.23926544189453
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-67DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 24.23926544189453
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-68DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 24.23926544189453
+    },
+    {
+     "cmd": "",
+     "dst_addr": "194.90.181.242",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-C9E3-C25A-B5F2-500000000040",
+     "path": "",
+     "score": 23.822782516479492
+    },
+    {
+     "cmd": "",
+     "dst_addr": "194.90.181.242",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-CAE3-C25A-B5F2-500000000040",
+     "path": "",
+     "score": 23.822782516479492
+    },
+    {
+     "cmd": "",
+     "dst_addr": "194.90.181.242",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-62BD-C25A-B5F2-500000000040",
+     "path": "",
+     "score": 23.798686981201172
+    },
+    {
+     "cmd": "",
+     "dst_addr": "194.90.181.242",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-63BD-C25A-B5F2-500000000040",
+     "path": "",
+     "score": 23.798686981201172
+    },
+    {
+     "cmd": "",
+     "dst_addr": "194.90.181.242",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-DEE6-C25A-B5F2-500000000040",
+     "path": "",
+     "score": 23.798686981201172
+    },
+    {
+     "cmd": "",
+     "dst_addr": "194.90.181.242",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-DFE6-C25A-B5F2-500000000040",
+     "path": "",
+     "score": 23.798686981201172
+    }
+   ],
+   "threshold": 23.684917449951172,
+   "threshold_node": {
+    "cmd": "",
+    "dst_addr": "216.87.162.115",
+    "dst_port": "80",
+    "kind": "netflow_port80",
+    "node_type": "netflow",
+    "node_uuid": "80370C6E-F1BE-D857-A273-500000000040",
+    "path": "",
+    "score": 23.684917449951172
+   },
+   "top_val_nodes": [
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "kind": "netflow_port80",
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-F1BE-D857-A273-500000000040",
+     "path": "",
+     "score": 23.684917449951172
+    },
+    {
+     "cmd": "",
+     "dst_addr": "193.40.5.73",
+     "dst_port": "80",
+     "kind": "netflow_port80",
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-41EB-C128-0549-500000000040",
+     "path": "",
+     "score": 23.664018630981445
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "kind": "dev_pts0",
+     "node_type": "file",
+     "node_uuid": "0B000000-0300-0000-0000-000000000000",
+     "path": "/dev/pts/0",
+     "score": 20.425128936767578
+    }
+   ]
+  },
+  "graphsage_s45": {
+   "n_alerts": 45,
+   "n_true_alerts": 0,
+   "source_sha256": {
+    "test_scores.csv": "ed2612105b8f8153a7267b76644b57b73cd4ad2e94430e1aa1ac54e95a3ddbd3",
+    "val_scores.csv": "54f15e94d9b22cea6a11312b10e42f0a510ad807333f655072ffaf28635802e4"
+   },
+   "test_alerts": [
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-854B-1E00-0000-0000A3EED815",
+     "path": "/var/cache/man/fi/29119",
+     "score": 20.849435806274414
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-944B-1E00-0000-0000AFF71516",
+     "path": "/var/cache/man/eo/29119",
+     "score": 20.495933532714844
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-8A4B-1E00-0000-0000A3EED815",
+     "path": "/var/cache/man/sl/29119",
+     "score": 20.470006942749023
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-824B-1E00-0000-0000A3EED815",
+     "path": "/var/cache/man/da/29119",
+     "score": 20.17889976501465
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-834B-1E00-0000-0000A3EED815",
+     "path": "/var/cache/man/uk/29119",
+     "score": 20.17889976501465
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-8C4B-1E00-0000-0000AFF71516",
+     "path": "/var/cache/man/pt/29119",
+     "score": 20.0324764251709
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-934B-1E00-0000-0000AFF71516",
+     "path": "/var/cache/man/zh_CN/29119",
+     "score": 19.98027801513672
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-A34B-1E00-0000-0000BA005316",
+     "path": "/var/cache/man/nl/29119",
+     "score": 19.9393310546875
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-8E4B-1E00-0000-0000AFF71516",
+     "path": "/var/cache/man/ug/29119",
+     "score": 19.656330108642578
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-A24B-1E00-0000-0000BA005316",
+     "path": "/var/cache/man/id/29119",
+     "score": 19.656330108642578
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-9E4B-1E00-0000-0000BA005316",
+     "path": "/var/cache/man/pl/29119",
+     "score": 19.530010223388672
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-8F4B-1E00-0000-0000AFF71516",
+     "path": "/var/cache/man/ko/29119",
+     "score": 19.527507781982422
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-B44B-1E00-0000-00000080FF39",
+     "path": "/var/cache/man/sl/15579",
+     "score": 19.482484817504883
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-AF4B-1E00-0000-00000080FF39",
+     "path": "/var/cache/man/fi/15579",
+     "score": 19.47579002380371
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-8D4B-1E00-0000-0000AFF71516",
+     "path": "/var/cache/man/fr.ISO8859-1/29119",
+     "score": 19.36684226989746
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-9D4B-1E00-0000-0000BA005316",
+     "path": "/var/cache/man/vi/29119",
+     "score": 19.36684226989746
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-A14B-1E00-0000-0000BA005316",
+     "path": "/var/cache/man/ja/29119",
+     "score": 19.20404052734375
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-DA4B-1E00-0000-00000C893C3A",
+     "path": "/var/cache/man/eo/15579",
+     "score": 19.12389373779297
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-864B-1E00-0000-0000A3EED815",
+     "path": "/var/cache/man/pt_BR/29119",
+     "score": 19.047094345092773
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-AD4B-1E00-0000-00000080FF39",
+     "path": "/var/cache/man/da/15579",
+     "score": 18.974355697631836
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-AE4B-1E00-0000-00000080FF39",
+     "path": "/var/cache/man/uk/15579",
+     "score": 18.974355697631836
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-904B-1E00-0000-0000AFF71516",
+     "path": "/var/cache/man/de/29119",
+     "score": 18.915245056152344
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-EF11-1E00-0000-00002C947613",
+     "path": "/var/cache/man/29119",
+     "score": 18.886503219604492
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-884B-1E00-0000-0000A3EED815",
+     "path": "/var/cache/man/el/29119",
+     "score": 18.773935317993164
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-B64B-1E00-0000-00000080FF39",
+     "path": "/var/cache/man/pt/15579",
+     "score": 18.658899307250977
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-874B-1E00-0000-0000A3EED815",
+     "path": "/var/cache/man/zh_TW/29119",
+     "score": 18.59303855895996
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-D94B-1E00-0000-00000C893C3A",
+     "path": "/var/cache/man/zh_CN/15579",
+     "score": 18.58856773376465
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-EE4B-1E00-0000-00000C893C3A",
+     "path": "/var/cache/man/nl/15579",
+     "score": 18.500699996948242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-2512-1E00-0000-0000A3EED815",
+     "path": "/var/cache/man/it/29119",
+     "score": 18.421836853027344
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-B84B-1E00-0000-00000080FF39",
+     "path": "/var/cache/man/ug/15579",
+     "score": 18.293533325195312
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-EC4B-1E00-0000-00000C893C3A",
+     "path": "/var/cache/man/id/15579",
+     "score": 18.293533325195312
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-A44B-1E00-0000-0000BA005316",
+     "path": "/var/cache/man/es/29119",
+     "score": 18.239213943481445
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-D54B-1E00-0000-00000080FF39",
+     "path": "/var/cache/man/ko/15579",
+     "score": 18.04060173034668
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-924B-1E00-0000-0000AFF71516",
+     "path": "/var/cache/man/fr/29119",
+     "score": 18.0245304107666
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-A54B-1E00-0000-0000BA005316",
+     "path": "/var/cache/man/local/29119",
+     "score": 17.959735870361328
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-9C4B-1E00-0000-0000BA005316",
+     "path": "/var/cache/man/hu/29119",
+     "score": 17.959653854370117
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-914B-1E00-0000-0000AFF71516",
+     "path": "/var/cache/man/tr/29119",
+     "score": 17.948530197143555
+    },
+    {
+     "cmd": "",
+     "dst_addr": "212.60.66.243",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-79C0-D43C-42F3-500000000040",
+     "path": "",
+     "score": 17.90987205505371
+    },
+    {
+     "cmd": "",
+     "dst_addr": "212.60.66.243",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-8FC3-D43C-42F3-500000000040",
+     "path": "",
+     "score": 17.889223098754883
+    },
+    {
+     "cmd": "",
+     "dst_addr": "212.60.66.243",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-95BF-D43C-42F3-500000000040",
+     "path": "",
+     "score": 17.88649559020996
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-B74B-1E00-0000-00000080FF39",
+     "path": "/var/cache/man/fr.ISO8859-1/15579",
+     "score": 17.872068405151367
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-DF4B-1E00-0000-00000C893C3A",
+     "path": "/var/cache/man/vi/15579",
+     "score": 17.872068405151367
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-D64B-1E00-0000-00000080FF39",
+     "path": "/var/cache/man/de/15579",
+     "score": 17.7968807220459
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-E74B-1E00-0000-00000C893C3A",
+     "path": "/var/cache/man/pl/15579",
+     "score": 17.77153205871582
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-E84B-1E00-0000-00000C893C3A",
+     "path": "/var/cache/man/ja/15579",
+     "score": 17.724218368530273
+    }
+   ],
+   "threshold": 17.59984588623047,
+   "threshold_node": {
+    "cmd": "",
+    "dst_addr": "",
+    "dst_port": "",
+    "kind": "dev_pts0",
+    "node_type": "file",
+    "node_uuid": "0B000000-0300-0000-0000-000000000000",
+    "path": "/dev/pts/0",
+    "score": 17.59984588623047
+   },
+   "top_val_nodes": [
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "kind": "dev_pts0",
+     "node_type": "file",
+     "node_uuid": "0B000000-0300-0000-0000-000000000000",
+     "path": "/dev/pts/0",
+     "score": 17.59984588623047
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "kind": "netflow_port80",
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-F1BE-D857-A273-500000000040",
+     "path": "",
+     "score": 16.29217529296875
+    },
+    {
+     "cmd": "",
+     "dst_addr": "193.40.5.73",
+     "dst_port": "80",
+     "kind": "netflow_port80",
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-41EB-C128-0549-500000000040",
+     "path": "",
+     "score": 16.28437042236328
+    }
+   ]
+  },
+  "graphsage_s46": {
+   "n_alerts": 211,
+   "n_true_alerts": 0,
+   "source_sha256": {
+    "test_scores.csv": "ba60a30f9a263a059973c6b826aa8abc0cac3a83a9236ddaf24af43c87665a50",
+    "val_scores.csv": "014bdba8411982de327d727a54c0924c17f6f6685a9a2cbfd5d035f03624e808"
+   },
+   "test_alerts": [
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-B64B-1E00-0000-00000080FF39",
+     "path": "/var/cache/man/pt/15579",
+     "score": 29.36356544494629
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-8C4B-1E00-0000-0000AFF71516",
+     "path": "/var/cache/man/pt/29119",
+     "score": 28.840713500976562
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-DA4B-1E00-0000-00000C893C3A",
+     "path": "/var/cache/man/eo/15579",
+     "score": 28.563426971435547
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-AD4B-1E00-0000-00000080FF39",
+     "path": "/var/cache/man/da/15579",
+     "score": 28.387386322021484
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-AE4B-1E00-0000-00000080FF39",
+     "path": "/var/cache/man/uk/15579",
+     "score": 28.387386322021484
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-EE4B-1E00-0000-00000C893C3A",
+     "path": "/var/cache/man/nl/15579",
+     "score": 28.336713790893555
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-824B-1E00-0000-0000A3EED815",
+     "path": "/var/cache/man/da/29119",
+     "score": 28.16956901550293
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-834B-1E00-0000-0000A3EED815",
+     "path": "/var/cache/man/uk/29119",
+     "score": 28.16956901550293
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-944B-1E00-0000-0000AFF71516",
+     "path": "/var/cache/man/eo/29119",
+     "score": 28.005779266357422
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-D94B-1E00-0000-00000C893C3A",
+     "path": "/var/cache/man/zh_CN/15579",
+     "score": 27.89557456970215
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-A34B-1E00-0000-0000BA005316",
+     "path": "/var/cache/man/nl/29119",
+     "score": 27.62371063232422
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-D64B-1E00-0000-00000080FF39",
+     "path": "/var/cache/man/de/15579",
+     "score": 27.262264251708984
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-D54B-1E00-0000-00000080FF39",
+     "path": "/var/cache/man/ko/15579",
+     "score": 27.231094360351562
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-F14B-1E00-0000-00001892793A",
+     "path": "/var/cache/man/local/15579",
+     "score": 27.125959396362305
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-8F4B-1E00-0000-0000AFF71516",
+     "path": "/var/cache/man/ko/29119",
+     "score": 26.846542358398438
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-B14B-1E00-0000-00000080FF39",
+     "path": "/var/cache/man/zh_TW/15579",
+     "score": 26.72035026550293
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-934B-1E00-0000-0000AFF71516",
+     "path": "/var/cache/man/zh_CN/29119",
+     "score": 26.6679630279541
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-B44B-1E00-0000-00000080FF39",
+     "path": "/var/cache/man/sl/15579",
+     "score": 26.48233413696289
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-904B-1E00-0000-0000AFF71516",
+     "path": "/var/cache/man/de/29119",
+     "score": 26.45899200439453
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-E74B-1E00-0000-00000C893C3A",
+     "path": "/var/cache/man/pl/15579",
+     "score": 26.43086814880371
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-F711-1E00-0000-0000771C6037",
+     "path": "/var/cache/man/15579",
+     "score": 26.248979568481445
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-B24B-1E00-0000-00000080FF39",
+     "path": "/var/cache/man/el/15579",
+     "score": 25.88873863220215
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-A54B-1E00-0000-0000BA005316",
+     "path": "/var/cache/man/local/29119",
+     "score": 25.870100021362305
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-8A4B-1E00-0000-0000A3EED815",
+     "path": "/var/cache/man/sl/29119",
+     "score": 25.85264778137207
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-D74B-1E00-0000-00000C893C3A",
+     "path": "/var/cache/man/tr/15579",
+     "score": 25.802932739257812
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-874B-1E00-0000-0000A3EED815",
+     "path": "/var/cache/man/zh_TW/29119",
+     "score": 25.758180618286133
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-9E4B-1E00-0000-0000BA005316",
+     "path": "/var/cache/man/pl/29119",
+     "score": 25.61441421508789
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-914B-1E00-0000-0000AFF71516",
+     "path": "/var/cache/man/tr/29119",
+     "score": 25.55870246887207
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-EF11-1E00-0000-00002C947613",
+     "path": "/var/cache/man/29119",
+     "score": 25.396419525146484
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-DC4B-1E00-0000-00000C893C3A",
+     "path": "/var/cache/man/cs/15579",
+     "score": 25.161712646484375
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-B84B-1E00-0000-00000080FF39",
+     "path": "/var/cache/man/ug/15579",
+     "score": 24.980876922607422
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-EC4B-1E00-0000-00000C893C3A",
+     "path": "/var/cache/man/id/15579",
+     "score": 24.980876922607422
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-784B-1E00-0000-0000F476C239",
+     "path": "/var/cache/man/it/15579",
+     "score": 24.907922744750977
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-884B-1E00-0000-0000A3EED815",
+     "path": "/var/cache/man/el/29119",
+     "score": 24.85820770263672
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-F04B-1E00-0000-00001892793A",
+     "path": "/var/cache/man/es/15579",
+     "score": 24.80072784423828
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-D84B-1E00-0000-00000C893C3A",
+     "path": "/var/cache/man/fr/15579",
+     "score": 24.775087356567383
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-B04B-1E00-0000-00000080FF39",
+     "path": "/var/cache/man/pt_BR/15579",
+     "score": 24.759681701660156
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-E84B-1E00-0000-00000C893C3A",
+     "path": "/var/cache/man/ja/15579",
+     "score": 24.637922286987305
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-B74B-1E00-0000-00000080FF39",
+     "path": "/var/cache/man/fr.ISO8859-1/15579",
+     "score": 24.34897804260254
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-DF4B-1E00-0000-00000C893C3A",
+     "path": "/var/cache/man/vi/15579",
+     "score": 24.34897804260254
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-7A4B-1E00-0000-0000F476C239",
+     "path": "/var/cache/man/sv/15579",
+     "score": 24.342382431030273
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-AF4B-1E00-0000-00000080FF39",
+     "path": "/var/cache/man/fi/15579",
+     "score": 24.32508087158203
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-8E4B-1E00-0000-0000AFF71516",
+     "path": "/var/cache/man/ug/29119",
+     "score": 24.26129150390625
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-A24B-1E00-0000-0000BA005316",
+     "path": "/var/cache/man/id/29119",
+     "score": 24.26129150390625
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-994B-1E00-0000-0000AFF71516",
+     "path": "/var/cache/man/cs/29119",
+     "score": 24.249622344970703
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-2512-1E00-0000-0000A3EED815",
+     "path": "/var/cache/man/it/29119",
+     "score": 24.143171310424805
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-924B-1E00-0000-0000AFF71516",
+     "path": "/var/cache/man/fr/29119",
+     "score": 24.057130813598633
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-854B-1E00-0000-0000A3EED815",
+     "path": "/var/cache/man/fi/29119",
+     "score": 23.75055503845215
+    },
+    {
+     "cmd": "/usr/sbin/apache2 -k start",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "subject",
+     "node_uuid": "E6081700-0000-0000-0000-000000000020",
+     "path": "/usr/lib/apache2/mpm-prefork/apache2",
+     "score": 23.729761123657227
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-8D4B-1E00-0000-0000AFF71516",
+     "path": "/var/cache/man/fr.ISO8859-1/29119",
+     "score": 23.718660354614258
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-9D4B-1E00-0000-0000BA005316",
+     "path": "/var/cache/man/vi/29119",
+     "score": 23.718660354614258
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-864B-1E00-0000-0000A3EED815",
+     "path": "/var/cache/man/pt_BR/29119",
+     "score": 23.6915283203125
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-A44B-1E00-0000-0000BA005316",
+     "path": "/var/cache/man/es/29119",
+     "score": 23.547008514404297
+    },
+    {
+     "cmd": "",
+     "dst_addr": "83.150.97.73",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-15CF-5396-6149-500000000040",
+     "path": "",
+     "score": 23.53824806213379
+    },
+    {
+     "cmd": "",
+     "dst_addr": "83.150.97.73",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-1A96-5396-6149-500000000040",
+     "path": "",
+     "score": 23.53824806213379
+    },
+    {
+     "cmd": "",
+     "dst_addr": "83.150.97.73",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-3AB7-5396-6149-500000000040",
+     "path": "",
+     "score": 23.53824806213379
+    },
+    {
+     "cmd": "",
+     "dst_addr": "83.150.97.73",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-EAC9-5396-6149-500000000040",
+     "path": "",
+     "score": 23.53824806213379
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-A14B-1E00-0000-0000BA005316",
+     "path": "/var/cache/man/ja/29119",
+     "score": 23.504961013793945
+    },
+    {
+     "cmd": "",
+     "dst_addr": "212.60.66.243",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-79C0-D43C-42F3-500000000040",
+     "path": "",
+     "score": 23.420888900756836
+    },
+    {
+     "cmd": "",
+     "dst_addr": "212.60.66.243",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-95BF-D43C-42F3-500000000040",
+     "path": "",
+     "score": 23.399784088134766
+    },
+    {
+     "cmd": "",
+     "dst_addr": "212.60.66.243",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-8FC3-D43C-42F3-500000000040",
+     "path": "",
+     "score": 23.39963722229004
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-2912-1E00-0000-0000A3EED815",
+     "path": "/var/cache/man/sv/29119",
+     "score": 23.27823257446289
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-3DDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.025846481323242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-3EDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.025846481323242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-3FDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.025846481323242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-40DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.025846481323242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-41DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.025846481323242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-42DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.025846481323242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-43DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.025846481323242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-44DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.025846481323242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-45DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.025846481323242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-46DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.025846481323242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-47DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.025846481323242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-48DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.025846481323242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-49DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.025846481323242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-4ADE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.025846481323242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-4BDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.025846481323242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-4CDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.025846481323242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-4DDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.025846481323242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-4EDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.025846481323242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-4FDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.025846481323242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-50DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.025846481323242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-51DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.025846481323242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-52DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.025846481323242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-53DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.025846481323242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-54DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.025846481323242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-55DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.025846481323242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-56DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.025846481323242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-57DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.025846481323242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-58DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.025846481323242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-59DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.025846481323242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-5ADE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.025846481323242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-5BDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.025846481323242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-5CDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.025846481323242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-5DDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.025846481323242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-5EDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.025846481323242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-5FDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.025846481323242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-60DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.025846481323242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-61DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.025846481323242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-62DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.025846481323242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-63DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.025846481323242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-64DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.025846481323242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-65DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.025846481323242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-66DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.025846481323242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-67DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.025846481323242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-68DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.025846481323242
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-B34B-1E00-0000-00000080FF39",
+     "path": "/var/cache/man/fr.UTF-8/15579",
+     "score": 22.788724899291992
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-6AB0-D857-A273-500000000040",
+     "path": "",
+     "score": 22.514862060546875
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-6BB0-D857-A273-500000000040",
+     "path": "",
+     "score": 22.514862060546875
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-6CB0-D857-A273-500000000040",
+     "path": "",
+     "score": 22.514862060546875
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-6DB0-D857-A273-500000000040",
+     "path": "",
+     "score": 22.514862060546875
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-6EB0-D857-A273-500000000040",
+     "path": "",
+     "score": 22.514862060546875
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-6FB0-D857-A273-500000000040",
+     "path": "",
+     "score": 22.514862060546875
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-70B0-D857-A273-500000000040",
+     "path": "",
+     "score": 22.514862060546875
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-71B0-D857-A273-500000000040",
+     "path": "",
+     "score": 22.514862060546875
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-72B0-D857-A273-500000000040",
+     "path": "",
+     "score": 22.514862060546875
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-73B0-D857-A273-500000000040",
+     "path": "",
+     "score": 22.514862060546875
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-74B0-D857-A273-500000000040",
+     "path": "",
+     "score": 22.514862060546875
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-75B0-D857-A273-500000000040",
+     "path": "",
+     "score": 22.514862060546875
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-76B0-D857-A273-500000000040",
+     "path": "",
+     "score": 22.514862060546875
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-77B0-D857-A273-500000000040",
+     "path": "",
+     "score": 22.514862060546875
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-78B0-D857-A273-500000000040",
+     "path": "",
+     "score": 22.514862060546875
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-79B0-D857-A273-500000000040",
+     "path": "",
+     "score": 22.514862060546875
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-7AB0-D857-A273-500000000040",
+     "path": "",
+     "score": 22.514862060546875
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-7BB0-D857-A273-500000000040",
+     "path": "",
+     "score": 22.514862060546875
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-7CB0-D857-A273-500000000040",
+     "path": "",
+     "score": 22.514862060546875
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-7DB0-D857-A273-500000000040",
+     "path": "",
+     "score": 22.514862060546875
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-7EB0-D857-A273-500000000040",
+     "path": "",
+     "score": 22.514862060546875
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-7FB0-D857-A273-500000000040",
+     "path": "",
+     "score": 22.514862060546875
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-80B0-D857-A273-500000000040",
+     "path": "",
+     "score": 22.514862060546875
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-81B0-D857-A273-500000000040",
+     "path": "",
+     "score": 22.514862060546875
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-82B0-D857-A273-500000000040",
+     "path": "",
+     "score": 22.514862060546875
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-83B0-D857-A273-500000000040",
+     "path": "",
+     "score": 22.514862060546875
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-84B0-D857-A273-500000000040",
+     "path": "",
+     "score": 22.514862060546875
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-85B0-D857-A273-500000000040",
+     "path": "",
+     "score": 22.514862060546875
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-86B0-D857-A273-500000000040",
+     "path": "",
+     "score": 22.514862060546875
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-87B0-D857-A273-500000000040",
+     "path": "",
+     "score": 22.514862060546875
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-88B0-D857-A273-500000000040",
+     "path": "",
+     "score": 22.514862060546875
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-7686-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-7786-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-7886-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-7986-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-7A86-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-7B86-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-7C86-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-7D86-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-7E86-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-7F86-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-8086-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-8186-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-8286-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-8386-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-8486-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-8586-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-8686-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-8786-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-8886-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-8986-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-8A86-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-8B86-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-8C86-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-8D86-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-8E86-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-8F86-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-9086-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-9186-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-9286-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-9386-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-9486-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-A0D1-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-A1D1-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-A2D1-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-A3D1-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-A4D1-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-A5D1-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-A6D1-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-A7D1-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-A8D1-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-A9D1-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-AAD1-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-ABD1-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-ACD1-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-ADD1-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-AED1-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-AFD1-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-B0D1-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-B1D1-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-B2D1-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-B3D1-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-B4D1-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-B5D1-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-B6D1-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-B7D1-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-B8D1-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-B9D1-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-BAD1-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-BBD1-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-BCD1-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-BDD1-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-BED1-D857-A273-500000000040",
+     "path": "",
+     "score": 22.50825309753418
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-DB4B-1E00-0000-00000C893C3A",
+     "path": "/var/cache/man/gl/15579",
+     "score": 22.397523880004883
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-894B-1E00-0000-0000A3EED815",
+     "path": "/var/cache/man/fr.UTF-8/29119",
+     "score": 22.321788787841797
+    },
+    {
+     "cmd": "",
+     "dst_addr": "194.90.181.242",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-62BD-C25A-B5F2-500000000040",
+     "path": "",
+     "score": 22.27961540222168
+    },
+    {
+     "cmd": "",
+     "dst_addr": "194.90.181.242",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-63BD-C25A-B5F2-500000000040",
+     "path": "",
+     "score": 22.27961540222168
+    },
+    {
+     "cmd": "",
+     "dst_addr": "194.90.181.242",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-DEE6-C25A-B5F2-500000000040",
+     "path": "",
+     "score": 22.27961540222168
+    },
+    {
+     "cmd": "",
+     "dst_addr": "194.90.181.242",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-DFE6-C25A-B5F2-500000000040",
+     "path": "",
+     "score": 22.27961540222168
+    },
+    {
+     "cmd": "",
+     "dst_addr": "194.90.181.242",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-C9E3-C25A-B5F2-500000000040",
+     "path": "",
+     "score": 22.270471572875977
+    },
+    {
+     "cmd": "",
+     "dst_addr": "194.90.181.242",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-CAE3-C25A-B5F2-500000000040",
+     "path": "",
+     "score": 22.270471572875977
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-8788-4514-31EA-500000000040",
+     "path": "",
+     "score": 22.266403198242188
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-BC88-4514-31EA-500000000040",
+     "path": "",
+     "score": 22.266403198242188
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-DE4B-1E00-0000-00000C893C3A",
+     "path": "/var/cache/man/hu/15579",
+     "score": 21.997024536132812
+    }
+   ],
+   "threshold": 21.97460174560547,
+   "threshold_node": {
+    "cmd": "",
+    "dst_addr": "216.87.162.115",
+    "dst_port": "80",
+    "kind": "netflow_port80",
+    "node_type": "netflow",
+    "node_uuid": "80370C6E-F1BE-D857-A273-500000000040",
+    "path": "",
+    "score": 21.97460174560547
+   },
+   "top_val_nodes": [
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "kind": "netflow_port80",
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-F1BE-D857-A273-500000000040",
+     "path": "",
+     "score": 21.97460174560547
+    },
+    {
+     "cmd": "",
+     "dst_addr": "193.40.5.73",
+     "dst_port": "80",
+     "kind": "netflow_port80",
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-41EB-C128-0549-500000000040",
+     "path": "",
+     "score": 21.925092697143555
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "kind": "dev_pts0",
+     "node_type": "file",
+     "node_uuid": "0B000000-0300-0000-0000-000000000000",
+     "path": "/dev/pts/0",
+     "score": 21.057247161865234
+    }
+   ]
+  },
+  "mlp_s42": {
+   "n_alerts": 7,
+   "n_true_alerts": 0,
+   "source_sha256": {
+    "test_scores.csv": "4a78d86e6fc983cd7c869641ef1d5ba1a6a2dc83cdaf6b88681dedc9e9f12e40",
+    "val_scores.csv": "7ccd7282b94a00c8768ca3077613a3fefe81e9c86cfb9e20e3eb6d73fe7d6b7c"
+   },
+   "test_alerts": [
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-C122-2E00-0000-0000EDF7CE15",
+     "path": "/home/admin/Qt5.10.1/Tools/QtCreator/libexec/qtcreator/sdktool",
+     "score": 19.94437599182129
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0B000000-0500-0000-0000-000000000000",
+     "path": "/dev/pts/2",
+     "score": 19.166080474853516
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-A34B-1E00-0000-0000BA005316",
+     "path": "/var/cache/man/nl/29119",
+     "score": 18.424407958984375
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-9E4B-1E00-0000-0000BA005316",
+     "path": "/var/cache/man/pl/29119",
+     "score": 18.007726669311523
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-934B-1E00-0000-0000AFF71516",
+     "path": "/var/cache/man/zh_CN/29119",
+     "score": 17.930219650268555
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-874B-1E00-0000-0000A3EED815",
+     "path": "/var/cache/man/zh_TW/29119",
+     "score": 17.642059326171875
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-B14B-1E00-0000-00000080FF39",
+     "path": "/var/cache/man/zh_TW/15579",
+     "score": 17.486974716186523
+    }
+   ],
+   "threshold": 17.393787384033203,
+   "threshold_node": {
+    "cmd": "",
+    "dst_addr": "",
+    "dst_port": "",
+    "kind": "dev_pts0",
+    "node_type": "file",
+    "node_uuid": "0B000000-0300-0000-0000-000000000000",
+    "path": "/dev/pts/0",
+    "score": 17.393787384033203
+   },
+   "top_val_nodes": [
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "kind": "dev_pts0",
+     "node_type": "file",
+     "node_uuid": "0B000000-0300-0000-0000-000000000000",
+     "path": "/dev/pts/0",
+     "score": 17.393787384033203
+    },
+    {
+     "cmd": "",
+     "dst_addr": "193.40.5.73",
+     "dst_port": "80",
+     "kind": "netflow_port80",
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-41EB-C128-0549-500000000040",
+     "path": "",
+     "score": 15.033904075622559
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "kind": "netflow_port80",
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-F1BE-D857-A273-500000000040",
+     "path": "",
+     "score": 15.030423164367676
+    }
+   ]
+  },
+  "mlp_s43": {
+   "n_alerts": 1,
+   "n_true_alerts": 0,
+   "source_sha256": {
+    "test_scores.csv": "384c85b10277f48eec9148b385379168d87489a6ca3c6e1f0012cfab9693065e",
+    "val_scores.csv": "ef827d661f336b3224906ed2b416a9036f7da0b7854c68efcdf64261bb1101c0"
+   },
+   "test_alerts": [
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0B000000-0500-0000-0000-000000000000",
+     "path": "/dev/pts/2",
+     "score": 38.64811325073242
+    }
+   ],
+   "threshold": 28.224102020263672,
+   "threshold_node": {
+    "cmd": "",
+    "dst_addr": "",
+    "dst_port": "",
+    "kind": "dev_pts0",
+    "node_type": "file",
+    "node_uuid": "0B000000-0300-0000-0000-000000000000",
+    "path": "/dev/pts/0",
+    "score": 28.224102020263672
+   },
+   "top_val_nodes": [
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "kind": "dev_pts0",
+     "node_type": "file",
+     "node_uuid": "0B000000-0300-0000-0000-000000000000",
+     "path": "/dev/pts/0",
+     "score": 28.224102020263672
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "kind": "netflow_port80",
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-F1BE-D857-A273-500000000040",
+     "path": "",
+     "score": 19.218429565429688
+    },
+    {
+     "cmd": "",
+     "dst_addr": "193.40.5.73",
+     "dst_port": "80",
+     "kind": "netflow_port80",
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-41EB-C128-0549-500000000040",
+     "path": "",
+     "score": 19.20564842224121
+    }
+   ]
+  },
+  "mlp_s44": {
+   "n_alerts": 64,
+   "n_true_alerts": 0,
+   "source_sha256": {
+    "test_scores.csv": "215ef76e8df2d2a8ebe14cc11d5d83ca4541d7c3915979882bde8e644ed04880",
+    "val_scores.csv": "01739457cc2484d1e6639d21b1857d4e307ad6a9cd130996b5817a9ae371bba6"
+   },
+   "test_alerts": [
+    {
+     "cmd": "",
+     "dst_addr": "83.150.97.73",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-15CF-5396-6149-500000000040",
+     "path": "",
+     "score": 24.582164764404297
+    },
+    {
+     "cmd": "",
+     "dst_addr": "83.150.97.73",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-1A96-5396-6149-500000000040",
+     "path": "",
+     "score": 24.582164764404297
+    },
+    {
+     "cmd": "",
+     "dst_addr": "83.150.97.73",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-3AB7-5396-6149-500000000040",
+     "path": "",
+     "score": 24.582164764404297
+    },
+    {
+     "cmd": "",
+     "dst_addr": "83.150.97.73",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-EAC9-5396-6149-500000000040",
+     "path": "",
+     "score": 24.582164764404297
+    },
+    {
+     "cmd": "",
+     "dst_addr": "194.90.181.242",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-62BD-C25A-B5F2-500000000040",
+     "path": "",
+     "score": 24.200143814086914
+    },
+    {
+     "cmd": "",
+     "dst_addr": "194.90.181.242",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-63BD-C25A-B5F2-500000000040",
+     "path": "",
+     "score": 24.200143814086914
+    },
+    {
+     "cmd": "",
+     "dst_addr": "194.90.181.242",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-C9E3-C25A-B5F2-500000000040",
+     "path": "",
+     "score": 24.200143814086914
+    },
+    {
+     "cmd": "",
+     "dst_addr": "194.90.181.242",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-CAE3-C25A-B5F2-500000000040",
+     "path": "",
+     "score": 24.200143814086914
+    },
+    {
+     "cmd": "",
+     "dst_addr": "194.90.181.242",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-DEE6-C25A-B5F2-500000000040",
+     "path": "",
+     "score": 24.200143814086914
+    },
+    {
+     "cmd": "",
+     "dst_addr": "194.90.181.242",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-DFE6-C25A-B5F2-500000000040",
+     "path": "",
+     "score": 24.200143814086914
+    },
+    {
+     "cmd": "",
+     "dst_addr": "162.99.3.50",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-7BC4-A263-0332-500000000040",
+     "path": "",
+     "score": 24.123737335205078
+    },
+    {
+     "cmd": "",
+     "dst_addr": "212.60.66.243",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-79C0-D43C-42F3-500000000040",
+     "path": "",
+     "score": 23.97554588317871
+    },
+    {
+     "cmd": "",
+     "dst_addr": "212.60.66.243",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-8FC3-D43C-42F3-500000000040",
+     "path": "",
+     "score": 23.97554588317871
+    },
+    {
+     "cmd": "",
+     "dst_addr": "212.60.66.243",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-95BF-D43C-42F3-500000000040",
+     "path": "",
+     "score": 23.97554588317871
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0B000000-0500-0000-0000-000000000000",
+     "path": "/dev/pts/2",
+     "score": 23.97414207458496
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-3DDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.50145149230957
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-3EDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.50145149230957
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-3FDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.50145149230957
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-40DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.50145149230957
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-41DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.50145149230957
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-42DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.50145149230957
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-43DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.50145149230957
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-44DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.50145149230957
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-45DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.50145149230957
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-46DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.50145149230957
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-47DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.50145149230957
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-48DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.50145149230957
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-49DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.50145149230957
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-4ADE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.50145149230957
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-4BDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.50145149230957
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-4CDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.50145149230957
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-4DDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.50145149230957
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-4EDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.50145149230957
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-4FDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.50145149230957
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-50DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.50145149230957
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-51DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.50145149230957
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-52DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.50145149230957
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-53DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.50145149230957
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-54DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.50145149230957
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-55DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.50145149230957
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-56DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.50145149230957
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-57DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.50145149230957
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-58DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.50145149230957
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-59DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.50145149230957
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-5ADE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.50145149230957
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-5BDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.50145149230957
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-5CDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.50145149230957
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-5DDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.50145149230957
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-5EDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.50145149230957
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-5FDE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.50145149230957
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-60DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.50145149230957
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-61DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.50145149230957
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-62DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.50145149230957
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-63DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.50145149230957
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-64DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.50145149230957
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-65DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.50145149230957
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-66DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.50145149230957
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-67DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.50145149230957
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-68DE-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.50145149230957
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-8788-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.50145149230957
+    },
+    {
+     "cmd": "",
+     "dst_addr": "69.20.49.234",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-BC88-4514-31EA-500000000040",
+     "path": "",
+     "score": 23.50145149230957
+    },
+    {
+     "cmd": "",
+     "dst_addr": "207.46.73.59",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-8FD4-CF2E-493B-500000000040",
+     "path": "",
+     "score": 22.89981460571289
+    },
+    {
+     "cmd": "",
+     "dst_addr": "207.46.73.59",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-A3D4-CF2E-493B-500000000040",
+     "path": "",
+     "score": 22.89981460571289
+    },
+    {
+     "cmd": "",
+     "dst_addr": "207.46.73.59",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-D0A0-CF2E-493B-500000000040",
+     "path": "",
+     "score": 22.89981460571289
+    }
+   ],
+   "threshold": 22.853321075439453,
+   "threshold_node": {
+    "cmd": "",
+    "dst_addr": "193.40.5.73",
+    "dst_port": "80",
+    "kind": "netflow_port80",
+    "node_type": "netflow",
+    "node_uuid": "80370C6E-41EB-C128-0549-500000000040",
+    "path": "",
+    "score": 22.853321075439453
+   },
+   "top_val_nodes": [
+    {
+     "cmd": "",
+     "dst_addr": "193.40.5.73",
+     "dst_port": "80",
+     "kind": "netflow_port80",
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-41EB-C128-0549-500000000040",
+     "path": "",
+     "score": 22.853321075439453
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "kind": "netflow_port80",
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-F1BE-D857-A273-500000000040",
+     "path": "",
+     "score": 22.850969314575195
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "kind": "dev_pts0",
+     "node_type": "file",
+     "node_uuid": "0B000000-0300-0000-0000-000000000000",
+     "path": "/dev/pts/0",
+     "score": 19.123655319213867
+    }
+   ]
+  },
+  "mlp_s45": {
+   "n_alerts": 24,
+   "n_true_alerts": 4,
+   "source_sha256": {
+    "test_scores.csv": "9da9d8ebf401c0eaceedd4f370eb44dad9abb921f4b30572e73a5c24bbbc2741",
+    "val_scores.csv": "e35f498ee1dc36ae684b368f3e95b903a0784065bd9c3840d3378ce5375c13e0"
+   },
+   "test_alerts": [
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0B000000-0500-0000-0000-000000000000",
+     "path": "/dev/pts/2",
+     "score": 23.807235717773438
+    },
+    {
+     "cmd": "",
+     "dst_addr": "194.90.181.242",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-62BD-C25A-B5F2-500000000040",
+     "path": "",
+     "score": 20.133085250854492
+    },
+    {
+     "cmd": "",
+     "dst_addr": "194.90.181.242",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-63BD-C25A-B5F2-500000000040",
+     "path": "",
+     "score": 20.133085250854492
+    },
+    {
+     "cmd": "",
+     "dst_addr": "194.90.181.242",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-C9E3-C25A-B5F2-500000000040",
+     "path": "",
+     "score": 20.133085250854492
+    },
+    {
+     "cmd": "",
+     "dst_addr": "194.90.181.242",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-CAE3-C25A-B5F2-500000000040",
+     "path": "",
+     "score": 20.133085250854492
+    },
+    {
+     "cmd": "",
+     "dst_addr": "194.90.181.242",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-DEE6-C25A-B5F2-500000000040",
+     "path": "",
+     "score": 20.133085250854492
+    },
+    {
+     "cmd": "",
+     "dst_addr": "194.90.181.242",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-DFE6-C25A-B5F2-500000000040",
+     "path": "",
+     "score": 20.133085250854492
+    },
+    {
+     "cmd": "",
+     "dst_addr": "162.99.3.50",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-7BC4-A263-0332-500000000040",
+     "path": "",
+     "score": 19.846538543701172
+    },
+    {
+     "cmd": "",
+     "dst_addr": "66.252.21.131",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-BCD1-42FC-1583-500000000040",
+     "path": "",
+     "score": 19.682987213134766
+    },
+    {
+     "cmd": "",
+     "dst_addr": "66.252.21.131",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-C3E5-42FC-1583-500000000040",
+     "path": "",
+     "score": 19.682987213134766
+    },
+    {
+     "cmd": "",
+     "dst_addr": "207.46.73.59",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-8FD4-CF2E-493B-500000000040",
+     "path": "",
+     "score": 19.139204025268555
+    },
+    {
+     "cmd": "",
+     "dst_addr": "207.46.73.59",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-A3D4-CF2E-493B-500000000040",
+     "path": "",
+     "score": 19.139204025268555
+    },
+    {
+     "cmd": "",
+     "dst_addr": "207.46.73.59",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-D0A0-CF2E-493B-500000000040",
+     "path": "",
+     "score": 19.139204025268555
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 1,
+     "node_type": "file",
+     "node_uuid": "0100D00F-A84B-1E00-0000-00008C1CB31C",
+     "path": "/var/log/mail",
+     "score": 18.871082305908203
+    },
+    {
+     "cmd": "/var/log/mail",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 1,
+     "node_type": "subject",
+     "node_uuid": "283847BC-0200-0000-0000-000000000020",
+     "path": "/var/log/mail",
+     "score": 18.142602920532227
+    },
+    {
+     "cmd": "/var/log/mail",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 1,
+     "node_type": "subject",
+     "node_uuid": "293847BC-0200-0000-0000-000000000020",
+     "path": "/var/log/mail",
+     "score": 18.142602920532227
+    },
+    {
+     "cmd": "/var/log/mail",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 1,
+     "node_type": "subject",
+     "node_uuid": "4D38FABD-0200-0000-0000-000000000020",
+     "path": "/var/log/mail",
+     "score": 18.142602920532227
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-784B-1E00-0000-0000F476C239",
+     "path": "/var/cache/man/it/15579",
+     "score": 17.664154052734375
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-2512-1E00-0000-0000A3EED815",
+     "path": "/var/cache/man/it/29119",
+     "score": 17.486669540405273
+    },
+    {
+     "cmd": "",
+     "dst_addr": "212.190.125.38",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-4DB4-D4BE-7D26-500000000040",
+     "path": "",
+     "score": 17.313289642333984
+    },
+    {
+     "cmd": "",
+     "dst_addr": "212.190.125.38",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-4EB4-D4BE-7D26-500000000040",
+     "path": "",
+     "score": 17.313289642333984
+    },
+    {
+     "cmd": "",
+     "dst_addr": "212.190.125.38",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-4FB4-D4BE-7D26-500000000040",
+     "path": "",
+     "score": 17.313289642333984
+    },
+    {
+     "cmd": "",
+     "dst_addr": "212.190.125.38",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-50B4-D4BE-7D26-500000000040",
+     "path": "",
+     "score": 17.313289642333984
+    },
+    {
+     "cmd": "",
+     "dst_addr": "207.25.80.123",
+     "dst_port": "80",
+     "label": 0,
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-B7B5-CF19-507B-500000000040",
+     "path": "",
+     "score": 17.313289642333984
+    }
+   ],
+   "threshold": 17.248493194580078,
+   "threshold_node": {
+    "cmd": "",
+    "dst_addr": "",
+    "dst_port": "",
+    "kind": "dev_pts0",
+    "node_type": "file",
+    "node_uuid": "0B000000-0300-0000-0000-000000000000",
+    "path": "/dev/pts/0",
+    "score": 17.248493194580078
+   },
+   "top_val_nodes": [
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "kind": "dev_pts0",
+     "node_type": "file",
+     "node_uuid": "0B000000-0300-0000-0000-000000000000",
+     "path": "/dev/pts/0",
+     "score": 17.248493194580078
+    },
+    {
+     "cmd": "",
+     "dst_addr": "216.87.162.115",
+     "dst_port": "80",
+     "kind": "netflow_port80",
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-F1BE-D857-A273-500000000040",
+     "path": "",
+     "score": 17.23314666748047
+    },
+    {
+     "cmd": "",
+     "dst_addr": "193.40.5.73",
+     "dst_port": "80",
+     "kind": "netflow_port80",
+     "node_type": "netflow",
+     "node_uuid": "80370C6E-41EB-C128-0549-500000000040",
+     "path": "",
+     "score": 17.230348587036133
+    }
+   ]
+  },
+  "mlp_s46": {
+   "n_alerts": 10,
+   "n_true_alerts": 0,
+   "source_sha256": {
+    "test_scores.csv": "3526c898fcd686819a6e0b95d317ee8f9bd15cdae09e6a5658315d12dc27809a",
+    "val_scores.csv": "9cdd908bb8d1e1bfdc4cd83d182dcb265e7f6eaf9e89584feade8917991c81fb"
+   },
+   "test_alerts": [
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0B000000-0500-0000-0000-000000000000",
+     "path": "/dev/pts/2",
+     "score": 27.759748458862305
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-784B-1E00-0000-0000F4C5B602",
+     "path": "/var/cache/salt/minion/proc/20180412072932032554",
+     "score": 21.119632720947266
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-A64B-1E00-0000-000011894D03",
+     "path": "/var/cache/salt/minion/proc/20180412092932051802",
+     "score": 21.119632720947266
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-F24B-1E00-0000-00001DCF9802",
+     "path": "/var/cache/salt/minion/proc/20180413132932037349",
+     "score": 21.119632720947266
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-A64B-1E00-0000-0000573E6D03",
+     "path": "/var/cache/salt/minion/proc/20180413012932051234",
+     "score": 20.412548065185547
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-A64B-1E00-0000-00009A8F6103",
+     "path": "/var/cache/salt/minion/proc/20180413062932049899",
+     "score": 20.244659423828125
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-784B-1E00-0000-00009CF36103",
+     "path": "/var/cache/salt/minion/proc/20180412002932050619",
+     "score": 19.741363525390625
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-A64B-1E00-0000-0000B4F78403",
+     "path": "/var/cache/salt/minion/proc/20180412232932051430",
+     "score": 19.689964294433594
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-F24B-1E00-0000-00008404D101",
+     "path": "/var/cache/salt/minion/proc/20180413142932025675",
+     "score": 19.677820205688477
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "label": 0,
+     "node_type": "file",
+     "node_uuid": "0100D00F-784B-1E00-0000-0000718A5903",
+     "path": "/var/cache/salt/minion/proc/20180412012932051107",
+     "score": 19.109949111938477
+    }
+   ],
+   "threshold": 18.96881675720215,
+   "threshold_node": {
+    "cmd": "",
+    "dst_addr": "",
+    "dst_port": "",
+    "kind": "dev_pts0",
+    "node_type": "file",
+    "node_uuid": "0B000000-0300-0000-0000-000000000000",
+    "path": "/dev/pts/0",
+    "score": 18.96881675720215
+   },
+   "top_val_nodes": [
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "kind": "dev_pts0",
+     "node_type": "file",
+     "node_uuid": "0B000000-0300-0000-0000-000000000000",
+     "path": "/dev/pts/0",
+     "score": 18.96881675720215
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "kind": "other",
+     "node_type": "file",
+     "node_uuid": "0100D00F-E74B-1E00-0000-00008329443A",
+     "path": "/var/cache/salt/minion/proc/20180409121451972020",
+     "score": 18.26255226135254
+    },
+    {
+     "cmd": "",
+     "dst_addr": "",
+     "dst_port": "",
+     "kind": "other",
+     "node_type": "file",
+     "node_uuid": "0100D00F-E74B-1E00-0000-0000DF9BE139",
+     "path": "/var/cache/salt/minion/proc/20180409111451967434",
+     "score": 18.20085906982422
+    }
+   ]
+  }
+ }
+}
