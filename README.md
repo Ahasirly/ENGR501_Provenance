@@ -107,7 +107,7 @@ Tests: `PYTHONPATH=src .venv/bin/python -m unittest discover -s tests`.
 | Data export re-run from the database | 675/675 files bit-identical to the original export |
 | All 10 archived models re-scored in a new job | every node score, threshold and metric identical |
 | Seed 42 retrained from scratch, both models | checkpoints, loss histories and score files bit-identical |
-| Notebook Parts A and B in a fresh clone with a new environment | completed; Part A reproduces every reported number (0 differences); retraining is bit-identical |
+| Notebook Parts A and B in a fresh clone with a new environment (commit `e560220`) | completed without errors; Part A reproduces every reported number (0 of 980 differ); retraining bit-identical; 43/43 tests pass |
 
 Seeds 43–46 were not retrained; their archived models were re-scored. Records are in `results/verification/`; see
 [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) §5 and §7 (determinism).
