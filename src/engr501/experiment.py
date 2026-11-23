@@ -1,4 +1,4 @@
-"""One training/scoring/evaluation path for both architectures. CPU Slurm first."""
+"""One training/scoring/evaluation path for both architectures (CPU; runs on any machine)."""
 import argparse
 import csv
 import json
@@ -21,8 +21,7 @@ def save_json(path, value):
 
 def source_hashes():
     root = Path(__file__).resolve().parents[2]
-    return {str(p.relative_to(root)): sha256(p) for folder in ('src', 'scripts')
-            for p in sorted((root / folder).rglob('*.py'))}
+    return {str(p.relative_to(root)): sha256(p) for p in sorted((root / 'src').rglob('*.py'))}
 
 
 def setup(config):
@@ -133,11 +132,6 @@ def _save_atomic(torch, value, path):
 
 
 def train(args):
-    # Full-size training belongs on a Slurm compute node. The CPU quick-start demo opts in
-    # explicitly with ENGR501_ALLOW_LOCAL=1; the training computation is the same either way.
-    if not os.environ.get('SLURM_JOB_ID') and os.environ.get('ENGR501_ALLOW_LOCAL') != '1':
-        raise RuntimeError('Training must run on a Slurm compute node (slurm/train.sbatch), '
-                           'or set ENGR501_ALLOW_LOCAL=1 for the small local demo')
     config = load_config(args.config)
     torch = setup(config)
     out = Path(args.out).resolve()

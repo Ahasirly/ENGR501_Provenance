@@ -1,31 +1,34 @@
 # Does graph context help? MLP vs. GraphSAGE for node anomaly detection on DARPA THEIA_E3
 
-ENGR 501 Deep Learning course project, UBC Okanagan. A controlled comparison of two benign-trained node
-anomaly detectors on a real provenance graph. They share data, features, objective, training and
+ENGR 501 Deep Learning course project, UBC Okanagan. A controlled comparison of two node anomaly detectors
+trained only on benign activity, on a real provenance graph. Both share data, features, objective, training and
 threshold. **The only difference is whether the encoder can aggregate neighbours inside each 15-minute
-window.** Every reported number is regenerated from archived artifacts. The data export and a full
-retraining were re-run and reproduced bit for bit.
+window.**
+
+**The complete reproduction pipeline is one Jupyter notebook: [`notebooks/reproduce.ipynb`](notebooks/reproduce.ipynb).**
+It runs on an ordinary computer with a CPU; no GPU or cluster is needed.
 
 | Deliverable | Location |
 |---|---|
-| Technical report (IEEE two-column, source + PDF) | [`report/main.tex`](report/main.tex), `report/main.pdf`, number provenance [`docs/REPORT_PROVENANCE.md`](docs/REPORT_PROVENANCE.md) |
-| 3-minute presentation (deck, narration script, timing) | [`presentation/`](presentation/README.md) |
-| Results | [`docs/RESULTS.md`](docs/RESULTS.md), tables/figures/numbers in [`results/final/`](results/final/README.md) |
-| Reproduction guide | [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) |
-| Experiment design | [`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md) |
-| Submission status | [`SUBMISSION_CHECKLIST.md`](SUBMISSION_CHECKLIST.md) |
+| Technical report (IEEE two-column; LaTeX source and PDF) | [`report/main.tex`](report/main.tex), `report/main.pdf` |
+| Reproduction pipeline | [`notebooks/reproduce.ipynb`](notebooks/reproduce.ipynb) + the package [`src/engr501/`](src/engr501/) |
+| Trained models | [`models/<model>_s<seed>/best.pt`](models/) (ten checkpoints, SHA-256 in `results/runs/*/run.json`) |
+| Results | [`docs/RESULTS.md`](docs/RESULTS.md); tables, figures, numbers in [`results/final/`](results/final/README.md) |
+| Presentation (deck, narration, timing) | [`presentation/`](presentation/README.md) |
+| Details | [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md), [`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md), [`docs/REPORT_PROVENANCE.md`](docs/REPORT_PROVENANCE.md), [`SUBMISSION_CHECKLIST.md`](SUBMISSION_CHECKLIST.md) |
 
 ## Research question
 
-Provenance-based intrusion detectors model what benign system activity looks like and flag deviations.
-Many recent ones use graph neural networks, but a large re-evaluation (PIDSMaker) found that simple
-designs are often competitive and that results vary with the random seed. This project asks:
+Provenance-based intrusion detectors model normal system activity (processes, files and network connections
+linked by system calls) and flag deviations. Many recent detectors use graph neural networks. A large
+re-evaluation (PIDSMaker) found that simple designs are often competitive and that results vary with the random
+seed. This project asks:
 
 > Does in-window neighbourhood context (two-layer mean **GraphSAGE**) improve offline node-level anomaly
-> detection over an **MLP** that sees exactly the same node attributes but no graph, when both are trained
-> only on benign activity with the same objective and evaluated with the same PIDSMaker threshold?
+> detection over an **MLP** that sees exactly the same node attributes but no graph, when both are trained only
+> on benign activity with the same objective and evaluated with the same PIDSMaker threshold?
 
-## Method in one picture
+## Method
 
 ```mermaid
 flowchart LR
@@ -41,15 +44,14 @@ flowchart LR
     N --> D
 ```
 
-- **Data:** DARPA TC Engagement 3, THEIA host, from PIDSMaker's PostgreSQL dump. Train 2018-04-03..05,
-  benign validation 04-09, test 04-10/12/13. Test: 701,313 nodes, 118 attack nodes (Orthrus labels).
-- **Shared:** 355-d stateless hashed attribute features, operation-prediction objective (15 classes),
-  time-ordered batches of 1,024 edge groups, Adam (lr 1e-3), 10 epochs, seeds 42–46, best-validation
-  checkpoint, `max_val_loss` threshold with strict `>`.
-- **Different:** GraphSAGE's neighbour aggregation (and the parameter count it adds: 58,895 vs 32,079).
-- Detection is **offline**: the encoder sees the whole 15-minute window. It is not causal streaming detection.
-
-Full design and every difference from PIDSMaker: [`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md).
+- **Data.** DARPA TC Engagement 3, THEIA host, from PIDSMaker's PostgreSQL dump. Training 2018-04-03..05,
+  benign validation 04-09, test 04-10/12/13. The test set has 701,313 nodes, 118 of them attack nodes (Orthrus labels).
+- **Shared by both models.** 355-d stateless hashed attribute features; a self-supervised task (predict each
+  event's operation, 15 classes); time-ordered batches of 1,024 edge groups; Adam (lr 1e-3); 10 epochs;
+  seeds 42–46; best-validation checkpoint; `max_val_loss` threshold with strict `>`.
+- **Different.** GraphSAGE's neighbour aggregation, and the parameters it adds (58,895 vs 32,079).
+- **Setting.** Detection is offline: the encoder sees the whole 15-minute window. It is not causal streaming
+  detection. Design and every difference from PIDSMaker: [`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md).
 
 ## Key findings (five paired seeds)
 
@@ -58,157 +60,102 @@ Full design and every difference from PIDSMaker: [`docs/EXPERIMENTS.md`](docs/EX
 | | MLP | GraphSAGE | GraphSAGE better in |
 |---|---|---|---|
 | Best benign validation loss | 1.235 ± 0.055 | **1.004 ± 0.051** | **5/5 seeds** |
-| Test PR-AUC | 0.0058 ± 0.0070 | 0.0104 ± 0.0102 | 4/5 (difference < its std) |
+| Test PR-AUC | 0.0058 ± 0.0070 | 0.0104 ± 0.0102 | 4/5 (difference smaller than its std) |
 | Test ROC-AUC | 0.858 ± 0.046 | 0.880 ± 0.057 | 3/5 |
-| Recall in top 1,000 test nodes | 0.080 ± 0.128 | 0.202 ± 0.135 | 4/5 + 1 tie |
-| True positives at `max_val_loss` (all seeds) | 4 (one run) | 0 | — |
+| Recall in the top 1,000 test nodes | 0.080 ± 0.128 | 0.202 ± 0.135 | 4/5 + 1 tie |
+| True positives at `max_val_loss`, all seeds | 4 (in one run) | 0 | — |
 
 1. **GraphSAGE consistently models benign behaviour better.** Its validation loss is lower in every seed.
-2. **It tends to retrieve more attack nodes at the top of the ranking.** Seven attack artifacts (implant
-   files, connections to the attacker's address) are in its top 1,000 in all seeds; for the MLP, none are.
-3. **PR-AUC advantages vary strongly by seed.** Seed 42, the first configuration run, was GraphSAGE's best
-   seed on every ranking metric and overstated the gap about 18×.
+2. **It tends to retrieve more attack nodes at the top of the ranking.** Seven attack artifacts are in its top
+   1,000 in all seeds; for the MLP, none are.
+3. **PR-AUC advantages vary strongly with the seed.** Seed 42 alone overstated the gap about 18×.
 4. **The primary threshold yields almost no detections.** 9 of 10 runs have F1 = 0.
-5. **Calibration is the bottleneck.** In every run the threshold is the score of a single rare benign
-   validation node, for example `/dev/pts/0` with an operation that never occurs in training. Benign
-   behaviour also shifts between days.
+5. **Calibration is the bottleneck.** In every run the threshold is set by a single rare benign validation
+   node, and benign behaviour shifts between days.
 6. **A better benign model is not automatically a better threshold-based detector.**
-
-Details, per-run tables and secondary analyses: [`docs/RESULTS.md`](docs/RESULTS.md).
-
-## Installation
-
-Requirements: Linux x86-64 (verified: Rocky Linux 9, Python 3.9.25), Python 3.9–3.12, bash, internet
-access for `pip`. CPU only. macOS is supported by the setup script but untested.
-
-```bash
-scripts/setup_env.sh --kind full .venv-engr501     # torch 2.5.1 (CPU), numpy 1.26.4, matplotlib 3.9.4
-.venv-engr501/bin/python scripts/check_env.py --strict
-```
-
-Pins: [`requirements.txt`](requirements.txt). Exact verified install: [`requirements-lock.txt`](requirements-lock.txt).
-The archived Slurm jobs used [`requirements-cpu.txt`](requirements-cpu.txt); their per-job lock is in
-`results/runs/*/environment.lock.txt`.
 
 ## Reproduce
 
-### A. Quick start: synthetic data, any CPU, about 3 minutes plus install
-
 ```bash
-scripts/quickstart.sh            # → outputs/quickstart/SUMMARY.md
+git clone <this repository> && cd <repository>
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt        # Python 3.9–3.12; CPU-only PyTorch 2.5.1
+.venv/bin/jupyter lab notebooks/reproduce.ipynb  # then Run All
 ```
 
-This creates the environment, generates a deterministic synthetic export in the THEIA schema, validates
-it, builds features and window graphs, trains both models, calibrates, evaluates, writes metrics, tables
-and plots, checks that retraining is bit-identical, and runs the tests. **All outputs are labelled
-SYNTHETIC DEMO: they demonstrate the pipeline and are not benchmark results.**
+| Notebook part | What it does | Needs | Time |
+|---|---|---|---|
+| A. Results from the archive | regenerates every table, figure and number of the report from the archived runs, after checking hashes and recomputing each run's threshold and metrics exactly | nothing | ≈ 2 min |
+| B. Pipeline demo | runs the whole pipeline (data → features → graphs → training → threshold → evaluation → figures) on a small synthetic dataset; the outputs are labelled SYNTHETIC DEMO and are not benchmark results | nothing | ≈ 3 min |
+| C. Full reproduction | exports the THEIA_E3 database, trains and evaluates both models for 1–5 seeds, aggregates the results and compares every number with the report; it can also evaluate the archived trained models without training | your own copy of the THEIA_E3 database and the Orthrus labels | ≈ 15 min + 25–35 min per model and seed |
 
-### B. Full THEIA_E3 reproduction (Slurm cluster, dataset access)
+Data for Part C (not redistributed here): download PIDSMaker's `theia_e3.dump` and restore it into PostgreSQL,
+and take the Orthrus labels from the PIDSMaker repository. Then set the `psql` command and the label folder in the
+notebook's settings cell. Details: [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) §2.
 
-```bash
-cp configs/site/site.env.example configs/site/site.env   # paths, Slurm account, dump, labels, DB helper
-scripts/reproduce_full.sh --dry-run all                  # validate everything, print every command
-scripts/reproduce_full.sh submit                         # export + 10 train/evaluate jobs (≤ 2 concurrent)
-scripts/reproduce_full.sh wait,verify-export,collect,results
-```
+**Configuration used for the reported results:** one CPU node per run on the UBC ARC Sockeye cluster, with 8
+cores (Intel Xeon Gold 6130), at most 1.3 GB of memory used, Python 3.9.25 and PyTorch 2.5.1+cpu; no GPU. MLP
+trained in 25–27 min, GraphSAGE in 33–36 min. The Slurm scripts used, mapped to the notebook steps, are in
+[`cluster/`](cluster/README.md).
 
-This takes about 15 minutes for the export and about 3.8 hours for the two job chains. The last stage compares every
-regenerated number with [`results/final/numbers.json`](results/final/numbers.json). Data access (the
-PIDSMaker dump and Orthrus labels are not redistributed here), stages, resources, manual `sbatch`
-commands and troubleshooting: [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md).
-
-### C. Results only: no training, no dataset, about 2 minutes
-
-```bash
-python scripts/reproduce_results.py --compare results/final/numbers.json   # needs numpy + matplotlib
-```
-
-This checks every archived file's SHA-256 and recomputes each run's threshold and metrics from the
-archived scores, requiring an exact match with the archived evaluation. It then regenerates all tables,
-figures and the `\res{...}` number macros used by the report and slides.
-
-### Tests
-
-```bash
-PYTHONPATH=src .venv-engr501/bin/python -m unittest discover -s tests
-```
-
-The 39 tests cover:
-
-- features: dimensionality and determinism
-- data: schema and manifest validation, temporal batching and multiplicity, split isolation, no label
-  access during training
-- models: output shapes, finite gradients, checkpoint save/load/resume
-- thresholds and alerts: threshold computation, strict alerting
-- reproducibility: bit-identical retraining, archive integrity and losslessness, agreement with the
-  original analyses, driver dry runs, failure on missing or tampered inputs, documentation links
+Tests: `PYTHONPATH=src .venv/bin/python -m unittest discover -s tests`.
 
 ## What was verified
 
-| Check | Result | Evidence |
-|---|---|---|
-| Export regenerated from the dump with the final driver | 675/675 files bit-identical | `results/verification/export_reproduction_14119891.json` |
-| All 10 committed checkpoints re-scored with the final code | every node score, threshold and metric identical | `results/verification/rescore_14119886.json` |
-| Seed 42 retrained from scratch with the final code (both models) | checkpoints, loss histories and score files bit-identical | `results/verification/rerun_*_s42_*.json` |
-| Workflow A from a fresh clone and a new virtual environment | completed; retraining bit-identical | `SUBMISSION_CHECKLIST.md` |
-| Workflow C on the committed archive | 0 differing numbers; matches the original CSV-based analyses | `tests/test_reproducibility.py` |
+| Check | Result |
+|---|---|
+| Data export re-run from the database | 675/675 files bit-identical to the original export |
+| All 10 archived models re-scored in a new job | every node score, threshold and metric identical |
+| Seed 42 retrained from scratch, both models | checkpoints, loss histories and score files bit-identical |
+| Notebook Parts A and B in a fresh clone with a new environment | completed; Part A reproduces every reported number (0 differences); retraining is bit-identical |
 
-The remaining eight runs (seeds 43–46) were **not** retrained; their checkpoints were re-scored.
+Seeds 43–46 were not retrained; their archived models were re-scored. Records are in `results/verification/`; see
+[`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) §5 and §7 (determinism).
 
 ## Repository structure
 
 ```
-src/engr501/        data loader (strict schema, checksums, calendar split), features, models, metrics,
-                    experiment (train / evaluate entry point)
-tools/export_theia/ read-only SQL export from the PIDSMaker PostgreSQL dump
-tools/pgdb/         PostgreSQL helper interface and template for the export job
-tools/inspect_theia/ dataset inspection queries used before the experiment (historical)
-configs/            core.json + core_seed43..46.json (archived protocol), export_core.json, quickstart.json,
-                    pilot/smoke configs, site/site.env.example, Orthrus label hashes
-slurm/              export, train, rescore, probe, diagnose, smoke batch scripts
-scripts/            reproduce_full.sh (workflow B), quickstart.sh (A), reproduce_results.py (C),
-                    collect_run.py, verify_checkpoints.py, compare_exports.py, compare_rerun.py,
-                    validate_export.py, make_synthetic_export.py, node_context.py, check_env.py,
-                    setup_env.sh, build_docs.sh, plus the original analysis scripts
-tests/              unit and integration tests
-models/<model>_s<seed>/best.pt     the ten trained checkpoints (SHA-256 in results/runs/*/run.json)
-results/runs/       per-run records: config, metadata, history, threshold, evaluation, env lock, test log,
-                    lossless compact scores, run.json with hashes, job, commit
-results/final/      regenerated tables, figures, numbers.json / numbers.tex, provenance.json
-results/export/     archived export manifest, queries, validation totals (job 14049209)
-results/diagnostics/ node-level context (threshold nodes, alerts, positive ranks, operation mix)
-results/verification/ reproduction evidence (export, rescore, retraining)
+notebooks/reproduce.ipynb   the reproduction pipeline (entry point)
+src/engr501/                project code used by the notebook
+  data.py features.py models.py metrics.py experiment.py   loader, features, models, metrics, training/evaluation
+  export.py      read-only database export      synthetic.py   synthetic demo data
+  validate.py    export validation               archive.py     run archiving (lossless compact scores)
+  results.py     tables, figures, numbers         verify.py / compare.py   checks against the archive
+  pipeline.py    notebook-level steps            envcheck.py    environment check
+configs/        core.json + core_seed43..46.json (reported runs), export_core.json, quickstart.json, label hashes
+models/         the ten trained checkpoints
+results/runs/   per-run records of the reported runs (config, history, threshold, evaluation, scores, hashes)
+results/final/  tables, figures, numbers.json / numbers.tex used by the report and slides
+results/export/ manifest, queries and totals of the export used (job 14049209)
+results/diagnostics/, results/verification/   node-level context; reproduction evidence
 results/core_seed42, core_seeds, pilot_*, smoke_*, inspection/   historical records (2026-11-12..16)
-report/             LaTeX source, bibliography, IEEEtran class, architecture figure
-presentation/       Beamer deck, narration script, outline and timing, video assembly script
-docs/               EXPERIMENTS, RESULTS, REPRODUCIBILITY, REPORT_PROVENANCE, dataset documents;
-                    docs/development/ = proposal, plan, progress log and drafts (history)
+cluster/        how the author ran the same steps on a Slurm cluster (scripts, configuration, job IDs)
+tests/          unit and integration tests
+report/         LaTeX source, bibliography, IEEE class, build script
+presentation/   slide deck, narration script, timing
+docs/           EXPERIMENTS, RESULTS, REPRODUCIBILITY, REPORT_PROVENANCE, dataset notes; docs/development/ = history
 ```
 
 ## Limitations
 
-- One dataset (THEIA_E3) with two attacks and 118 positive nodes. Five seeds show the size of the
-  seed variance but cannot establish small detection differences, and no significance is claimed.
+- One dataset (THEIA_E3) with two attacks and 118 attack nodes. Five seeds show the size of the seed variance,
+  but cannot establish small detection differences; no significance is claimed.
 - Offline full-window context: not causal or streaming detection.
 - Orthrus labels are not exhaustive, so false positives are *apparent* false positives.
-- Node attributes are static final-state values. Long-lived entities later labelled malicious are also
-  present in training.
-- GraphSAGE has about 1.8× the MLP's parameters (neighbour weights). This is disclosed, not matched.
-- Simplifications relative to PIDSMaker: hashed features instead of word2vec, a node-level objective
-  instead of edge-type prediction, no dropout or early stopping. See [`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md).
+- Node attributes are static final-state values.
+- GraphSAGE has about 1.8× the MLP's parameters. This is disclosed, not matched.
+- Simplifications relative to PIDSMaker: hashed features instead of word2vec, a node-level objective, and no
+  dropout or early stopping.
 
 ## References and attribution
 
-- PIDSMaker: T. Bilot, B. Jiang, T. Pasquier, *PIDSMaker: Building and Evaluating Provenance-based
-  Intrusion Detection Systems*, arXiv:2601.22983, 2026; and T. Bilot et al., *Sometimes Simpler is Better*,
-  USENIX Security 2025. <https://github.com/ubc-provenance/PIDSMaker> (Apache-2.0). This project uses
-  PIDSMaker's THEIA_E3 database dump, its Orthrus ground truth, and its evaluation conventions
-  (`max_val_loss`, intra-window edge batching). It does not contain PIDSMaker code.
+- PIDSMaker: T. Bilot, B. Jiang, T. Pasquier, *PIDSMaker*, arXiv:2601.22983, 2026; T. Bilot et al., *Sometimes
+  Simpler is Better*, USENIX Security 2025. <https://github.com/ubc-provenance/PIDSMaker> (Apache-2.0). This project uses
+  PIDSMaker's THEIA_E3 database dump, its Orthrus ground truth and its evaluation conventions; it contains no
+  PIDSMaker code.
 - Orthrus ground truth: B. Jiang et al., *ORTHRUS*, USENIX Security 2025.
-- DARPA Transparent Computing Engagement 3 data release (THEIA): <https://github.com/darpa-i2o/Transparent-Computing>.
+- DARPA Transparent Computing Engagement 3 data: <https://github.com/darpa-i2o/Transparent-Computing>.
 - GraphSAGE: W. Hamilton, R. Ying, J. Leskovec, NeurIPS 2017. Full bibliography: [`report/references.bib`](report/references.bib).
-- `report/IEEEtran.cls` and `IEEEtran.bst` are the IEEE LaTeX class files (LPPL), included unmodified.
+- `report/IEEEtran.cls` / `IEEEtran.bst`: IEEE LaTeX class files (LPPL), included unmodified.
 
-The dataset dump, the raw export, and the score CSVs (42 MB per run) are not included. Their checksums
-and regeneration commands are. Course guidance recorded from the instructor: workflow completeness and
-quality matter more than high detection performance.
+Course guidance from the instructor: workflow completeness and quality matter more than high detection performance.

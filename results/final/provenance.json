@@ -1,14 +1,14 @@
 {
-  "generator": "scripts/reproduce_results.py",
-  "generator_sha256": "c84357b83c628385275657db9445acf8ed71ae9d5d2cf3a5aceb532b899825d7",
+  "generator": "src/engr501/results.py",
+  "generator_sha256": "6ab2ac567359789576eae2f4fe4a8409f8d39607a8edcf5e606300f76fef9034",
   "metrics_module_sha256": "544c45b69efc7a586a81bd180e3ab0607d17dc8af6aa7cd5dc8b62fdbed37678",
   "label": null,
   "python": "3.9.25",
   "numpy": "1.26.4",
   "matplotlib": "3.9.4",
-  "archive": "/arc/home/USERNAME/coursework/ENGR501_Provenance/results",
+  "archive": "results",
   "export": {
-    "path": "/arc/home/USERNAME/coursework/ENGR501_Provenance/results/export/core_14049209/manifest.json",
+    "path": "results/export/core_14049209/manifest.json",
     "sha256": "7b7ed55d5f6d7a5c66d787453a943171a503a6182b6737ab8bff4678a03db03e",
     "dump_md5": "ec1448a25269b0b903c1cfdf182c42c1",
     "repo_commit_base": "ee6b55a24ddc52aab0783bdf508e6e54baf59b27"
@@ -124,7 +124,7 @@
   "consistency": "threshold and primary metrics recomputed from archived scores; exact match with evaluation.json",
   "outputs": {
     "numbers.json": "1f398736cc7f99c550830cc9c2313bbf02fadf34ed9c6f62b4c96a05ea213742",
-    "numbers.tex": "1aa2d8ca58a103aa7bcd85e5a7bc70785b649fad5b0cd45086a3ad5f48ba319d",
+    "numbers.tex": "6e269593e9af57330b486812f9708fc014f75102374081cb855bab059a09a08a",
     "tables/calibration.csv": "1c6e57e1491b73ed47a8fb8ec42a2e41bd72a70e9985808ef15f3e39aeabce84",
     "tables/calibration.md": "736e149ca6ce7d0b6fdafdca62a11ef68922bfd3bc4b51608332ce843d8430d8",
     "tables/calibration.tex": "e8ef077cc7c63b8ffb920f0f5f95d7ab0824d2a20f31d955aad102eb0bb58530",

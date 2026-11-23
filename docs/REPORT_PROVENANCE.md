@@ -2,12 +2,12 @@
 
 The report (`report/main.tex`) and the slides (`presentation/slides.tex`) contain **no typed result
 numbers**. Each result is a macro `\res{key}` defined in `results/final/numbers.tex`, which
-`scripts/reproduce_results.py` generates together with `results/final/numbers.json` (the same keys, raw
+`engr501.results.generate` (notebook Part A) generates together with `results/final/numbers.json` (the same keys, raw
 values). An unknown key stops the LaTeX build. The chain for any number is:
 
 ```
 \res{key} ─ results/final/numbers.json[key]
-          ─ scripts/reproduce_results.py (SHA-256 in results/final/provenance.json)
+          ─ src/engr501/results.py (SHA-256 in results/final/provenance.json)
           ─ results/runs/<model>_s<seed>/  (files verified against run.json SHA-256 list)
                run.json: Slurm job, source commit, config SHA-256, checkpoint SHA-256,
                          export manifest SHA-256, original score-file SHA-256
@@ -39,7 +39,7 @@ All ten use export job 14049209 and environment torch 2.5.1+cpu / numpy 1.26.4 /
 | §V-A text, Fig. 2 | `*.mean/std.best_val_loss`, `paired.best_val_loss.*`, `data.uniform_loss`; figure `fig_loss_curves.pdf` from every `history.jsonl` |
 | §V-B text, Table II | `*.s{42..46}.{threshold,alerts,tp,f1,pr_auc,roc_auc}`, `runs.*`, `mlp.s45.*`; each run's primary metrics are recomputed from its archived scores and must equal its `evaluation.json` exactly. "Implant file `/var/log/mail` and three processes executing it": `results/diagnostics/threshold_nodes.json` → `runs.mlp_s45.test_alerts` |
 | §V-C text, Table III, Fig. 3 | `paired.{pr_auc,roc_auc,recall_at_1000}.*`, `*.mean/std.*`, `stability.*` (`results/diagnostics/positive_ranks.json`, cross-checked against the archived scores), `s42.ratio_pr_auc`, `graphsage.best_seed.*`, `*.{min,max}.{distinct_positive_scores,largest_positive_tie}`; attack artifact names: `positive_ranks.json` → `nodes` |
-| §V-D text, Fig. 4 | `threshold_node.*.runs` (`threshold_nodes.json`, written by `scripts/node_context.py` from the original score CSVs and `nodes.csv`, source hashes recorded), `mix.*.share` (`results/diagnostics/operation_mix.json` ← diagnostics job 14049488), `runs.max_positive_below_threshold`. Event-level statement for seed 42: `results/core_seed42/diagnostics/{mlp,graphsage}/val_top_and_positive_nodes.csv` (rank 1 = `/dev/pts/0`, `EVENT_MODIFY_FILE_ATTRIBUTES`). `/dev/pts/0` validation events: export `events/*.csv` (query in `docs/REPRODUCIBILITY.md` §6) |
+| §V-D text, Fig. 4 | `threshold_node.*.runs` (`threshold_nodes.json`, written by `cluster/tools/node_context.py` from the original score CSVs and `nodes.csv`, source hashes recorded), `mix.*.share` (`results/diagnostics/operation_mix.json` ← diagnostics job 14049488), `runs.max_positive_below_threshold`. Event-level statement for seed 42: `results/core_seed42/diagnostics/{mlp,graphsage}/val_top_and_positive_nodes.csv` (rank 1 = `/dev/pts/0`, `EVENT_MODIFY_FILE_ATTRIBUTES`). `/dev/pts/0` validation events: export `events/*.csv` (query in `docs/REPRODUCIBILITY.md` §6) |
 | §V-D quantile grid, Fig. 5 | `paired.q0.999.*`, `*.q0.999.{mean,min,max}.*`; table `results/final/tables/threshold_sensitivity.*` |
 | §V-E (discussion) | `*.spearman_valloss_prauc` |
 | §VI reproducibility claims | `results/verification/export_reproduction_14119891.json` (675/675 identical), `results/verification/rescore_14119886.json` (all ten runs identical), `results/verification/rerun_{mlp,graphsage}_s42_*.json` (bit-identical retraining) |
@@ -53,6 +53,6 @@ number. Rounded spoken values ("about 17 to 28", "twenty percent") are roundings
 ## Regenerating
 
 ```bash
-python scripts/reproduce_results.py --compare results/final/numbers.json   # numbers, tables, figures
-scripts/build_docs.sh                                                      # report and slides PDFs
+# notebook Part A, or: PYTHONPATH=src python -m engr501.results --compare results/final/numbers.json
+report/build.sh                     # report and slides PDFs
 ```

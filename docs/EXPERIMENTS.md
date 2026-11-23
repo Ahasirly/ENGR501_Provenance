@@ -98,7 +98,7 @@ neighbour aggregation", not a capacity-matched one.
 - **Threshold-free ranking:** ROC-AUC (Mann–Whitney, ties ½), positive rank quantiles (ties take
   the best rank), recall within the top 100 / 1,000 / 10,000 test nodes, precision@1,000.
 - **Benign-quantile threshold grid:** validation quantiles 0.999, 0.99, 0.95 in addition to the
-  primary 1.0, with the same strict rule (`scripts/threshold_sensitivity.py`, written before seed
+  primary 1.0, with the same strict rule (`cluster/tools/threshold_sensitivity.py`, written before seed
   results were examined).
 - **Calibration diagnostics:** which validation node sets the threshold, how far it lies above the
   second-highest validation score and the highest attack-node score; benign operation mix per split.

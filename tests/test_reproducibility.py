@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
-sys.path.insert(0, str(ROOT / 'scripts'))
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # check_links
 
 HAS_TORCH = importlib.util.find_spec('torch') is not None
 HAS_NUMPY = importlib.util.find_spec('numpy') is not None
@@ -37,7 +37,7 @@ def run(cmd, env=None, check=True):
 
 
 def synthetic(folder, seed=0):
-    run([sys.executable, str(ROOT / 'scripts/make_synthetic_export.py'), '--out', str(folder), '--seed', str(seed)])
+    run([sys.executable, '-m', 'engr501.synthetic', '--out', str(folder), '--seed', str(seed)])
     return Path(folder)
 
 
@@ -55,7 +55,7 @@ QUICK = dict(seed=42, epochs=4, hidden_dim=16, learning_rate=0.005, weight_decay
 
 class EnvironmentTests(unittest.TestCase):
     def test_requirement_pins_parse_and_python_supported(self):
-        from check_env import pins
+        from engr501.envcheck import pins
         p = pins(ROOT / 'requirements.txt')
         self.assertEqual(p['numpy'], '1.26.4')
         self.assertTrue(p['torch'].startswith('2.5.1'))
@@ -63,7 +63,7 @@ class EnvironmentTests(unittest.TestCase):
 
     @unittest.skipUnless(HAS_TORCH and HAS_NUMPY, 'needs torch and numpy')
     def test_installed_versions_match_pins_and_torch_api(self):
-        p = run([sys.executable, str(ROOT / 'scripts/check_env.py'), '--strict',
+        p = run([sys.executable, '-m', 'engr501.envcheck', '--strict',
                  '--requirements', str(ROOT / 'requirements-cpu.txt')], check=False)
         report = json.loads(p.stdout)
         self.assertEqual(p.returncode, 0, report['problems'])
@@ -86,7 +86,7 @@ class SyntheticDataTests(unittest.TestCase):
         self.assertEqual(manifest['purpose'], 'synthetic_functional_demo')
 
     def test_validation_passes_and_rejects_broken_exports(self):
-        from validate_export import validate
+        from engr501.validate import validate
         data = synthetic(self.tmp / 'd')
         report = validate(data)
         self.assertTrue(report['ok'])
@@ -143,7 +143,6 @@ class SyntheticWorkflowTests(unittest.TestCase):
         cls.data = synthetic(cls.tmp / 'data')
         cls.config = cls.tmp / 'quick.json'
         cls.config.write_text(json.dumps(QUICK))
-        os.environ['ENGR501_ALLOW_LOCAL'] = '1'
         from engr501 import experiment
         cls.experiment = experiment
         for m in ('mlp', 'graphsage'):
@@ -232,10 +231,10 @@ class SyntheticWorkflowTests(unittest.TestCase):
 
     @unittest.skipUnless(HAS_MPL, 'needs matplotlib for figures')
     def test_archive_results_and_integrity_checks(self):
-        from collect_run import read_npy_gz
+        from engr501.archive import read_npy_gz
         archive = self.tmp / 'archive'
         for m in ('mlp', 'graphsage'):
-            run([sys.executable, str(ROOT / 'scripts/collect_run.py'), '--job-root', str(self.tmp / 'a' / m),
+            run([sys.executable, '-m', 'engr501.archive', '--job-root', str(self.tmp / 'a' / m),
                  '--model', m, '--archive', str(archive), '--models', str(archive / 'models')])
         # Lossless: archived scores are exactly the CSV scores (sorted).
         import csv
@@ -243,7 +242,7 @@ class SyntheticWorkflowTests(unittest.TestCase):
                         reverse=True)
         self.assertEqual(read_npy_gz(archive / 'runs/mlp_s42/scores/test_score.npy.gz').astype(float).tolist(), scores)
         out = self.tmp / 'final'
-        cmd = [sys.executable, str(ROOT / 'scripts/reproduce_results.py'), '--archive', str(archive), '--out', str(out),
+        cmd = [sys.executable, '-m', 'engr501.results', '--archive', str(archive), '--out', str(out),
                '--label', 'SYNTHETIC DEMO', '--export-manifest', '', '--diagnostics', '']
         run(cmd)
         for f in ('numbers.json', 'numbers.tex', 'provenance.json', 'tables/seed_summary.tex',
@@ -254,7 +253,7 @@ class SyntheticWorkflowTests(unittest.TestCase):
         self.assertEqual(numbers['graphsage.s42.pr_auc'], ev['pr_auc'])
         self.assertIn('SYNTHETIC DEMO', (out / 'README.md').read_text())
         # Regenerating and comparing against itself gives zero differences.
-        run(cmd[:5] + [str(self.tmp / 'final2')] + cmd[6:] + ['--compare', str(out / 'numbers.json')])
+        run(cmd[:6] + [str(self.tmp / 'final2')] + cmd[7:] + ['--compare', str(out / 'numbers.json')])
         # Any modified artifact is detected through run.json hashes.
         (archive / 'runs/mlp_s42/evaluation.json').write_text('{}')
         p = run(cmd, check=False)
@@ -264,14 +263,14 @@ class SyntheticWorkflowTests(unittest.TestCase):
     def test_checkpoint_verification_detects_matching_and_wrong_checkpoints(self):
         archive = self.tmp / 'archive_verify'
         for m in ('mlp', 'graphsage'):
-            run([sys.executable, str(ROOT / 'scripts/collect_run.py'), '--job-root', str(self.tmp / 'a' / m),
+            run([sys.executable, '-m', 'engr501.archive', '--job-root', str(self.tmp / 'a' / m),
                  '--model', m, '--archive', str(archive), '--models', str(archive / 'models')])
         report = self.tmp / 'verify.json'
-        run([sys.executable, str(ROOT / 'scripts/verify_checkpoints.py'), '--data', str(self.data), '--archive', str(archive),
+        run([sys.executable, '-m', 'engr501.verify', '--data', str(self.data), '--archive', str(archive),
              '--models-dir', str(archive / 'models'), '--out', str(report), '--threads', '1'])
         self.assertTrue(json.loads(report.read_text())['all_ok'])
         shutil.copyfile(self.tmp / 'b/graphsage/graphsage/best.pt', archive / 'models/mlp_s42/best.pt')
-        p = run([sys.executable, str(ROOT / 'scripts/verify_checkpoints.py'), '--data', str(self.data), '--archive',
+        p = run([sys.executable, '-m', 'engr501.verify', '--data', str(self.data), '--archive',
                  str(archive), '--models-dir', str(archive / 'models'), '--out', str(report), '--runs', 'mlp_s42'],
                 check=False)
         self.assertNotEqual(p.returncode, 0)
@@ -286,7 +285,7 @@ class ArchivedResultsTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.tmp = Path(tempfile.mkdtemp())
-        run([sys.executable, str(ROOT / 'scripts/reproduce_results.py'), '--out', str(cls.tmp / 'final'), '--no-figures',
+        run([sys.executable, '-m', 'engr501.results', '--out', str(cls.tmp / 'final'), '--no-figures',
              '--compare', str(ROOT / 'results/final/numbers.json')])
         cls.numbers = json.loads((cls.tmp / 'final/numbers.json').read_text())
 
@@ -355,7 +354,7 @@ class DriverTests(unittest.TestCase):
         shutil.rmtree(self.tmp)
 
     def driver(self, *args):
-        return run(['bash', str(ROOT / 'scripts/reproduce_full.sh'), '--site', str(self.site), '--skip-md5', *args],
+        return run(['bash', str(ROOT / 'cluster/run_on_slurm.sh'), '--site', str(self.site), '--skip-md5', *args],
                    env=self.env, check=False)
 
     @unittest.skipUnless(shutil.which('git') and HAS_TORCH and HAS_NUMPY, 'needs git and the experiment packages')
@@ -363,10 +362,10 @@ class DriverTests(unittest.TestCase):
         p = self.driver('--dry-run', 'all')
         self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
         plan = '\n'.join(l for l in (p.stdout + p.stderr).splitlines() if l.startswith('DRY-RUN:'))
-        self.assertEqual(plan.count('slurm/train.sbatch'), 10)
-        self.assertEqual(plan.count('slurm/export.sbatch'), 1)
-        self.assertEqual(plan.count('collect_run.py'), 10)
-        self.assertIn('reproduce_results.py', plan)
+        self.assertEqual(plan.count('cluster/train.sbatch'), 10)
+        self.assertEqual(plan.count('cluster/export.sbatch'), 1)
+        self.assertEqual(plan.count('engr501.archive'), 10)
+        self.assertIn('engr501.results', plan)
         self.assertEqual(plan.count('afterany:'), 8)   # two chains of five seeds
         self.assertEqual(plan.count('--account=test-account'), 11)
         self.assertNotIn('must not run', plan)
@@ -377,11 +376,11 @@ class DriverTests(unittest.TestCase):
         p = self.driver('--dry-run', 'check')
         self.assertNotEqual(p.returncode, 0)
         self.assertIn('ENGR501_ACCOUNT is not set', p.stderr)
-        p = run(['bash', str(ROOT / 'scripts/reproduce_full.sh'), '--site', str(self.tmp / 'nope.env'), 'check'], check=False)
+        p = run(['bash', str(ROOT / 'cluster/run_on_slurm.sh'), '--site', str(self.tmp / 'nope.env'), 'check'], check=False)
         self.assertNotEqual(p.returncode, 0)
 
     def test_help(self):
-        p = run(['bash', str(ROOT / 'scripts/reproduce_full.sh'), '--help'])
+        p = run(['bash', str(ROOT / 'cluster/run_on_slurm.sh'), '--help'])
         for stage in ('check', 'export', 'verify-export', 'train', 'collect', 'results', '--dry-run'):
             self.assertIn(stage, p.stdout)
 
@@ -390,6 +389,34 @@ class DocumentationTests(unittest.TestCase):
     def test_relative_markdown_links_resolve(self):
         from check_links import broken_links
         self.assertEqual(broken_links(ROOT), [])
+
+
+class NotebookAndPipelineTests(unittest.TestCase):
+    def test_notebook_is_valid_and_every_code_cell_compiles(self):
+        import ast
+        nb = json.loads((ROOT / 'notebooks/reproduce.ipynb').read_text())
+        self.assertEqual(nb['nbformat'], 4)
+        code = [''.join(c['source']) for c in nb['cells'] if c['cell_type'] == 'code']
+        self.assertGreater(len(code), 10)
+        for src in code:
+            ast.parse('\n'.join(l for l in src.splitlines() if not l.lstrip().startswith(('%', '!'))))
+        self.assertTrue(all(not c.get('outputs') for c in nb['cells'] if c['cell_type'] == 'code'),
+                        'commit the notebook without outputs')
+
+    def test_per_run_comparison_with_archived_numbers(self):
+        from engr501.pipeline import compare_numbers
+        ref = json.loads((ROOT / 'results/final/numbers.json').read_text())
+        mine = {k: v for k, v in ref.items() if k.startswith('mlp.s42.')}
+        rows, diffs = compare_numbers(mine, seeds=(42,), models=('mlp',))
+        self.assertEqual(diffs, [])
+        self.assertEqual(rows[0]['pr_auc_paper'], rows[0]['pr_auc_yours'])
+        mine['mlp.s42.pr_auc'] += 0.01
+        self.assertEqual([d[0] for d in compare_numbers(mine, seeds=(42,), models=('mlp',))[1]], ['mlp.s42.pr_auc'])
+
+    def test_cluster_scripts_parse(self):
+        for f in sorted((ROOT / 'cluster').glob('*.s*')):
+            if f.suffix in ('.sbatch', '.sh'):
+                self.assertEqual(subprocess.run(['bash', '-n', str(f)]).returncode, 0, f)
 
 
 if __name__ == '__main__':

@@ -1,6 +1,8 @@
 import argparse
 import csv
 import importlib.util
+import os
+import stat
 import json
 import sqlite3
 import tempfile
@@ -10,10 +12,23 @@ from pathlib import Path
 from helpers import fixture, write_csv
 from engr501.data import Dataset, read_csv
 
-path = Path(__file__).resolve().parents[1] / 'tools/export_theia/export.py'
-spec = importlib.util.spec_from_file_location('theia_export', path)
-export = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(export)
+from engr501 import export
+
+# Stand-in for the `psql` client: answers each prepared query with canned CSV output, so the
+# whole export_from_database() path (prepare, query, split, finalize) runs without a database.
+FAKE_PSQL = '''#!/usr/bin/env python3
+import re, sys
+sql = open(sys.argv[sys.argv.index('-f') + 1]).read()
+if 'node_uuid, node_type, path, cmd' in sql:
+    print('node_uuid,node_type,path,cmd,src_addr,src_port,dst_addr,dst_port')
+    print('f,file,/tmp/demo,,,,,')
+    print('p,subject,/usr/bin/demo,demo --safe,,,,')
+else:
+    t0, t1 = map(int, re.search(r'timestamp_rec >= (\\d+) AND timestamp_rec < (\\d+)', sql).groups())
+    print('window_id,src_uuid,dst_uuid,event_type,timestamp,count')
+    for t in range(t0, t1, 900_000_000_000):
+        print(f'{t // 900_000_000_000},f,p,EVENT_READ,{t + 5},3')
+'''
 
 
 class ExportTests(unittest.TestCase):
@@ -126,3 +141,25 @@ class ExportTests(unittest.TestCase):
         config['ranges'].append(config['ranges'][0])
         with self.assertRaises(ValueError):
             export.selected_windows(config)
+
+
+class ExportFromDatabaseTests(unittest.TestCase):
+    def test_export_from_database_with_stand_in_psql(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            psql = tmp / 'psql'
+            psql.write_text(FAKE_PSQL)
+            psql.chmod(psql.stat().st_mode | stat.S_IEXEC)
+            gt = tmp / 'gt'
+            gt.mkdir()
+            (gt / 'node_Firefox_Backdoor_Drakon_In_Memory.csv').write_text('p\n')
+            (gt / 'node_Browser_Extension_Drakon_Dropper.csv').write_text('f\n')
+            config = tmp / 'export.json'
+            config.write_text(json.dumps(ExportTests.config(None)))
+            out = export.export_from_database(tmp / 'out', [str(psql)], gt, config=config, log=lambda *_: None)
+            dataset = Dataset(out)  # full schema/checksum validation of the result
+            self.assertEqual(sum(w.event_count for w in dataset.iter_split('train')), 6)
+            self.assertFalse((out / 'raw').exists())
+            self.assertEqual(len((out / 'raw_ranges.sha256').read_text().splitlines()), 3)
+            self.assertEqual(len(read_csv(out / 'labels.csv')), 2)
+
