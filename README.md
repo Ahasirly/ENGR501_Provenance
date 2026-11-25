@@ -147,12 +147,42 @@ docs/           EXPERIMENTS, RESULTS, REPRODUCIBILITY, REPORT_PROVENANCE, datase
 
 ## References and attribution
 
-- PIDSMaker: T. Bilot, B. Jiang, T. Pasquier, *PIDSMaker*, arXiv:2601.22983, 2026; T. Bilot et al., *Sometimes
-  Simpler is Better*, USENIX Security 2025. <https://github.com/ubc-provenance/PIDSMaker> (Apache-2.0). This project uses
-  PIDSMaker's THEIA_E3 database dump, its Orthrus ground truth and its evaluation conventions; it contains no
+- PIDSMaker: T. Bilot, B. Jiang and T. Pasquier, "PIDSMaker: Building and Evaluating Provenance-based Intrusion
+  Detection Systems," KDD '26, 2026; and T. Bilot, B. Jiang, Z. Li, N. El Madhoun, K. Al Agha, A. Zouaoui and
+  T. Pasquier, "Sometimes Simpler is Better: A Comprehensive Analysis of State-of-the-Art Provenance-Based Intrusion
+  Detection Systems," USENIX Security 2025. <https://github.com/ubc-provenance/PIDSMaker> (Apache-2.0). This project
+  uses PIDSMaker's THEIA_E3 database dump, its Orthrus ground truth and its evaluation conventions; it contains no
   PIDSMaker code.
-- Orthrus ground truth: B. Jiang et al., *ORTHRUS*, USENIX Security 2025.
+- Orthrus ground truth: B. Jiang, T. Bilot, N. El Madhoun, K. Al Agha, A. Zouaoui, S. Iqbal, X. Han and T. Pasquier,
+  "ORTHRUS: Achieving High Quality of Attribution in Provenance-based Intrusion Detection Systems," USENIX Security
+  2025. <https://github.com/ubc-provenance/orthrus>
 - DARPA Transparent Computing Engagement 3 data: <https://github.com/darpa-i2o/Transparent-Computing>.
 - GraphSAGE: W. Hamilton, R. Ying, J. Leskovec, NeurIPS 2017. The full bibliography is in the report.
+
+If you build on this project, please also cite the works it relies on. The citations requested by
+the PIDSMaker and Orthrus repositories are:
+
+```bibtex
+@inproceedings{bilot2026pidsmaker,
+  title={PIDSMaker: Building and Evaluating Provenance-based Intrusion Detection Systems},
+  author={Bilot, Tristan and Jiang, Baoxiang and Pasquier, Thomas},
+  booktitle={Proceedings of the 32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD '26)},
+  year={2026}
+}
+@inproceedings{bilot2025simpler,
+  title={{Sometimes Simpler is Better: A Comprehensive Analysis of State-of-the-Art Provenance-Based Intrusion Detection Systems}},
+  author={Bilot, Tristan and Jiang, Baoxiang and Li, Zefeng and El Madhoun, Nour and Al Agha, Khaldoun and Zouaoui, Anis and Pasquier, Thomas},
+  booktitle={Security Symposium (USENIX Sec'25)},
+  year={2025},
+  organization={USENIX}
+}
+@inproceedings{jiang2025orthrus,
+  title={{ORTHRUS: Achieving High Quality of Attribution in Provenance-based Intrusion Detection Systems}},
+  author={Jiang, Baoxiang and Bilot, Tristan and El Madhoun, Nour and Al Agha, Khaldoun and Zouaoui, Anis and Iqbal, Shahrear and Han, Xueyuan and Pasquier, Thomas},
+  booktitle={Security Symposium (USENIX Sec'25)},
+  year={2025},
+  organization={USENIX}
+}
+```
 
 Course guidance from the instructor: workflow completeness and quality matter more than high detection performance.
