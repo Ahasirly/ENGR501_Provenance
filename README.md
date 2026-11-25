@@ -77,7 +77,7 @@ flowchart LR
 ## Reproduce
 
 ```bash
-git clone <this repository> && cd <repository>
+git clone https://github.com/Ahasirly/ENGR501_Provenance.git && cd ENGR501_Provenance
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt        # Python 3.9–3.12; CPU-only PyTorch 2.5.1
 .venv/bin/jupyter lab notebooks/reproduce.ipynb  # then Run All
