@@ -220,6 +220,9 @@ because that changes the arithmetic and would no longer reproduce the archived m
 
 ## 9. Rebuilding the report and slides
 
+The `report/` and `presentation/` folders are not yet published in this repository; this section applies once
+they are added.
+
 `report/build.sh` runs pdflatex and bibtex for `report/main.tex` and `presentation/slides.tex`. It needs TeX Live
 with TikZ, booktabs and beamer. Both documents read numbers only through `\res{key}` macros from
 `results/final/numbers.tex` and figures only from `results/final/figures/`, so regenerating the results (Part A,

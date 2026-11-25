@@ -10,11 +10,10 @@ It runs on an ordinary computer with a CPU; no GPU or cluster is needed.
 
 | Deliverable | Location |
 |---|---|
-| Technical report (IEEE two-column; LaTeX source and PDF) | [`report/main.tex`](report/main.tex), `report/main.pdf` |
+| Technical report and presentation | not yet in this repository; they will be added as `report/` and `presentation/` |
 | Reproduction pipeline | [`notebooks/reproduce.ipynb`](notebooks/reproduce.ipynb) + the package [`src/engr501/`](src/engr501/) |
 | Trained models | [`models/<model>_s<seed>/best.pt`](models/) (ten checkpoints, SHA-256 in `results/runs/*/run.json`) |
 | Results | [`docs/RESULTS.md`](docs/RESULTS.md); tables, figures, numbers in [`results/final/`](results/final/README.md) |
-| Presentation (deck, narration, timing) | [`presentation/`](presentation/README.md) |
 | Details | [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md), [`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md), [`docs/REPORT_PROVENANCE.md`](docs/REPORT_PROVENANCE.md), [`SUBMISSION_CHECKLIST.md`](SUBMISSION_CHECKLIST.md) |
 
 ## Research question
@@ -109,7 +108,8 @@ Tests: `PYTHONPATH=src .venv/bin/python -m unittest discover -s tests`.
 | Seed 42 retrained from scratch, both models | checkpoints, loss histories and score files bit-identical |
 | Notebook Parts A and B in a fresh clone with a new environment (commit `e560220`) | completed without errors; Part A reproduces every reported number (0 of 980 differ); retraining bit-identical; 43/43 tests pass |
 
-Seeds 43–46 were not retrained; their archived models were re-scored. Records are in `results/verification/`; see
+Commit IDs cited in the docs and run records are the original ones; see [`docs/COMMIT_IDS.md`](docs/COMMIT_IDS.md) for
+their IDs in this history. Seeds 43–46 were not retrained; their archived models were re-scored. Records are in `results/verification/`; see
 [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) §5 and §7 (determinism).
 
 ## Repository structure
@@ -131,8 +131,6 @@ results/diagnostics/, results/verification/   node-level context; reproduction e
 results/core_seed42, core_seeds, pilot_*, smoke_*, inspection/   historical records (2026-11-12..16)
 cluster/        how the author ran the same steps on a Slurm cluster (scripts, configuration, job IDs)
 tests/          unit and integration tests
-report/         LaTeX source, bibliography, IEEE class, build script
-presentation/   slide deck, narration script, timing
 docs/           EXPERIMENTS, RESULTS, REPRODUCIBILITY, REPORT_PROVENANCE, dataset notes; docs/development/ = history
 ```
 
@@ -155,7 +153,6 @@ docs/           EXPERIMENTS, RESULTS, REPRODUCIBILITY, REPORT_PROVENANCE, datase
   PIDSMaker code.
 - Orthrus ground truth: B. Jiang et al., *ORTHRUS*, USENIX Security 2025.
 - DARPA Transparent Computing Engagement 3 data: <https://github.com/darpa-i2o/Transparent-Computing>.
-- GraphSAGE: W. Hamilton, R. Ying, J. Leskovec, NeurIPS 2017. Full bibliography: [`report/references.bib`](report/references.bib).
-- `report/IEEEtran.cls` / `IEEEtran.bst`: IEEE LaTeX class files (LPPL), included unmodified.
+- GraphSAGE: W. Hamilton, R. Ying, J. Leskovec, NeurIPS 2017. The full bibliography is in the report.
 
 Course guidance from the instructor: workflow completeness and quality matter more than high detection performance.
