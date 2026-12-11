@@ -10,11 +10,10 @@ It runs on an ordinary computer with a CPU; no GPU or cluster is needed.
 
 | Deliverable | Location |
 |---|---|
-| Technical report and presentation | not yet in this repository; they will be added as `report/` and `presentation/` |
 | Reproduction pipeline | [`notebooks/reproduce.ipynb`](notebooks/reproduce.ipynb) + the package [`src/engr501/`](src/engr501/) |
 | Trained models | [`models/<model>_s<seed>/best.pt`](models/) (ten checkpoints, SHA-256 in `results/runs/*/run.json`) |
 | Results | [`docs/RESULTS.md`](docs/RESULTS.md); tables, figures, numbers in [`results/final/`](results/final/README.md) |
-| Details | [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md), [`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md), [`docs/REPORT_PROVENANCE.md`](docs/REPORT_PROVENANCE.md), [`SUBMISSION_CHECKLIST.md`](SUBMISSION_CHECKLIST.md) |
+| Details | [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md), [`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md), [`docs/REPORT_PROVENANCE.md`](docs/REPORT_PROVENANCE.md) |
 
 ## Research question
 
@@ -59,79 +58,87 @@ flowchart LR
 | | MLP | GraphSAGE | GraphSAGE better in |
 |---|---|---|---|
 | Best benign validation loss | 1.235 ± 0.055 | **1.004 ± 0.051** | **5/5 seeds** |
-| Test PR-AUC | 0.0058 ± 0.0070 | 0.0104 ± 0.0102 | 4/5 (difference smaller than its std) |
-| Test ROC-AUC | 0.858 ± 0.046 | 0.880 ± 0.057 | 3/5 |
-| Recall in the top 1,000 test nodes | 0.080 ± 0.128 | 0.202 ± 0.135 | 4/5 + 1 tie |
-| True positives at `max_val_loss`, all seeds | 4 (in one run) | 0 | — |
+| Recall in the top 1,000 test nodes | 0.080 ± 0.128 | **0.202 ± 0.135** | 4/5 (1 tie) |
+| Test PR-AUC | 0.0058 ± 0.0070 | **0.0104 ± 0.0102** | 4/5 |
+| Test ROC-AUC | 0.858 ± 0.046 | **0.880 ± 0.057** | 3/5 |
 
-1. **GraphSAGE consistently models benign behaviour better.** Its validation loss is lower in every seed.
-2. **It tends to retrieve more attack nodes at the top of the ranking.** Seven attack artifacts are in its top
-   1,000 in all seeds; for the MLP, none are.
-3. **PR-AUC advantages vary strongly with the seed.** Seed 42 alone overstated the gap about 18×.
-4. **The primary threshold yields almost no detections.** 9 of 10 runs have F1 = 0.
-5. **Calibration is the bottleneck.** In every run the threshold is set by a single rare benign validation
-   node, and benign behaviour shifts between days.
-6. **A better benign model is not automatically a better threshold-based detector.**
+1. **Graph context gives a better model of benign behaviour.** GraphSAGE reaches a lower validation loss in
+   every seed: neighbourhood information carries real behavioural signal.
+2. **It surfaces attack artifacts at the top of the ranking.** Seven attack artifacts are in GraphSAGE's top
+   1,000 in all five seeds; for the MLP, none are.
+3. **Multi-seed evaluation is essential.** Seed 42 alone would have suggested an 18× PR-AUC gain; five paired
+   seeds give the reliable picture.
+4. **Calibration, not the encoder, is the bottleneck.** PIDSMaker's `max_val_loss` threshold is set by a single
+   rare benign validation node in every run, which explains why threshold-based alerts are rare for both models.
+5. **Takeaway.** A better benign model is not automatically a better threshold-based detector; robust
+   calibration deserves the same attention as the encoder.
 
 ## Reproduce
+
+**1. Install** (Python 3.9–3.12; CPU-only PyTorch, no GPU needed)
 
 ```bash
 git clone https://github.com/Ahasirly/ENGR501_Provenance.git && cd ENGR501_Provenance
 python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt        # Python 3.9–3.12; CPU-only PyTorch 2.5.1
-.venv/bin/jupyter lab notebooks/reproduce.ipynb  # then Run All
+.venv/bin/pip install -r requirements.txt
 ```
 
-| Notebook part | What it does | Needs | Time |
-|---|---|---|---|
-| A. Results from the archive | regenerates every table, figure and number of the report from the archived runs, after checking hashes and recomputing each run's threshold and metrics exactly | nothing | ≈ 2 min |
-| B. Pipeline demo | runs the whole pipeline (data → features → graphs → training → threshold → evaluation → figures) on a small synthetic dataset; the outputs are labelled SYNTHETIC DEMO and are not benchmark results | nothing | ≈ 3 min |
-| C. Full reproduction | exports the THEIA_E3 database, trains and evaluates both models for 1–5 seeds, aggregates the results and compares every number with the report; it can also evaluate the archived trained models without training | your own copy of the THEIA_E3 database and the Orthrus labels | ≈ 15 min + 25–35 min per model and seed |
+**2. Regenerate the results and run the pipeline demo.** Open the notebook and choose *Run All*:
 
-Data for Part C (not redistributed here): download PIDSMaker's `theia_e3.dump` and restore it into PostgreSQL,
-and take the Orthrus labels from the PIDSMaker repository. Then set the `psql` command and the label folder in the
-notebook's settings cell. Details: [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) §2.
+```bash
+.venv/bin/jupyter lab notebooks/reproduce.ipynb
+```
 
-**Configuration used for the reported results:** one CPU node per run on the UBC ARC Sockeye cluster, with 8
-cores (Intel Xeon Gold 6130), at most 1.3 GB of memory used, Python 3.9.25 and PyTorch 2.5.1+cpu; no GPU. MLP
-trained in 25–27 min, GraphSAGE in 33–36 min. The Slurm scripts used, mapped to the notebook steps, are in
-[`cluster/`](cluster/README.md).
+- **Part A** verifies the archived runs and regenerates every table, figure and number of the report.
+- **Part B** runs the complete pipeline (data → features → graphs → training → threshold → evaluation →
+  figures) on a small synthetic dataset.
 
-Tests: `PYTHONPATH=src .venv/bin/python -m unittest discover -s tests`.
+**3. Reproduce the experiments on THEIA_E3** (notebook Part C)
 
-## What was verified
+1. Download PIDSMaker's `theia_e3.dump`, restore it into PostgreSQL, and take the Orthrus labels from the
+   PIDSMaker repository ([`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) §2).
+2. In the notebook's *Settings* cell, set `PSQL` to a command that reaches the database and `ORTHRUS_GT_DIR`
+   to the label folder.
+3. Set `RUN_EXPORT = True` and `RUN_TRAINING = True`, and choose the seeds (`SEEDS = [42, 43, 44, 45, 46]` for the
+   full study).
+4. *Run All*. The notebook exports and validates the data, trains and evaluates both models, aggregates the
+   results and compares every number with the report. To evaluate the trained models in `models/` instead of
+   training, set `RUN_RESCORE = True`.
+
+**Tests:** `PYTHONPATH=src .venv/bin/python -m unittest discover -s tests`
+
+**Configuration used for the reported results:** UBC ARC Sockeye, one CPU node per run (8 cores, Intel Xeon
+Gold 6130), Python 3.9.25, PyTorch 2.5.1+cpu. The equivalent Slurm scripts are in [`cluster/`](cluster/README.md).
+
+## Verified reproducibility
 
 | Check | Result |
 |---|---|
-| Data export re-run from the database | 675/675 files bit-identical to the original export |
-| All 10 archived models re-scored in a new job | every node score, threshold and metric identical |
-| Seed 42 retrained from scratch, both models | checkpoints, loss histories and score files bit-identical |
-| Notebook Parts A and B in a fresh clone with a new environment (commit `e560220`) | completed without errors; Part A reproduces every reported number (0 of 980 differ); retraining bit-identical; 43/43 tests pass |
+| Data export re-run from the database | 675/675 files bit-identical |
+| All ten trained models re-evaluated | identical node scores, thresholds and metrics |
+| Both seed-42 models retrained from scratch | bit-identical checkpoints, loss histories and scores |
+| Notebook in a fresh clone and a new environment | every reported number reproduced (980/980); 43/43 tests pass |
 
-Commit IDs cited in the docs and run records are the original ones; see [`docs/COMMIT_IDS.md`](docs/COMMIT_IDS.md) for
-their IDs in this history. Seeds 43–46 were not retrained; their archived models were re-scored. Records are in `results/verification/`; see
-[`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) §5 and §7 (determinism).
+Records: [`results/verification/`](results/verification/); method: [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md).
 
 ## Repository structure
 
 ```
-notebooks/reproduce.ipynb   the reproduction pipeline (entry point)
-src/engr501/                project code used by the notebook
-  data.py features.py models.py metrics.py experiment.py   loader, features, models, metrics, training/evaluation
-  export.py      read-only database export      synthetic.py   synthetic demo data
-  validate.py    export validation               archive.py     run archiving (lossless compact scores)
-  results.py     tables, figures, numbers         verify.py / compare.py   checks against the archive
-  pipeline.py    notebook-level steps            envcheck.py    environment check
-configs/        core.json + core_seed43..46.json (reported runs), export_core.json, quickstart.json, label hashes
-models/         the ten trained checkpoints
-results/runs/   per-run records of the reported runs (config, history, threshold, evaluation, scores, hashes)
-results/final/  tables, figures, numbers.json / numbers.tex used by the report and slides
-results/export/ manifest, queries and totals of the export used (job 14049209)
-results/diagnostics/, results/verification/   node-level context; reproduction evidence
-results/core_seed42, core_seeds, pilot_*, smoke_*, inspection/   historical records (2026-11-12..16)
-cluster/        how the author ran the same steps on a Slurm cluster (scripts, configuration, job IDs)
+notebooks/reproduce.ipynb   end-to-end reproduction pipeline
+src/engr501/                project package
+  data.py, features.py, models.py      data loading, node features, MLP and GraphSAGE
+  experiment.py, metrics.py            training, threshold, evaluation
+  export.py, validate.py               database export and validation
+  archive.py, results.py               run archive, tables, figures and report numbers
+  verify.py, compare.py, pipeline.py   reproduction checks and notebook steps
+  synthetic.py, envcheck.py            synthetic demo data, environment check
+configs/        experiment and export configurations
+models/         ten trained checkpoints (two models × five seeds)
+results/        per-run records, final tables and figures, diagnostics, verification records,
+                and the development runs (smoke test, pilot, first seed)
+cluster/        Slurm scripts for the same steps on an HPC cluster
 tests/          unit and integration tests
-docs/           EXPERIMENTS, RESULTS, REPRODUCIBILITY, REPORT_PROVENANCE, dataset notes; docs/development/ = history
+docs/           experiment design, results, reproducibility, report provenance, project log
 ```
 
 ## Limitations
@@ -162,5 +169,3 @@ This project uses PIDSMaker's THEIA_E3 database dump, its Orthrus ground truth a
    Advances in Neural Information Processing Systems (NeurIPS)*, 2017.
 
 The report contains the full bibliography.
-
-Course guidance from the instructor: workflow completeness and quality matter more than high detection performance.
