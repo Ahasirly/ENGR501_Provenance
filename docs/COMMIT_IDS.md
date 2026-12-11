@@ -4,8 +4,8 @@ On 2026-11-25, before the first push, the history was rewritten with `git filter
 kept its message and dates, but the following were changed:
 
 1. **Author.** The author and committer became `Luke`, with no e-mail address.
-2. **Unpublished folders.** `report/` and `presentation/` were removed from every commit; they are not yet
-   published.
+2. **Report and slides.** `report/` and `presentation/` were removed from every commit; they are submitted
+   separately.
 3. **Cluster account names.** The cluster allocation and the user name were replaced by the words
    `ALLOCATION` and `USERNAME` in every text file, for example `/scratch/ALLOCATION/USERNAME/engr501/...`.
 4. **Hashes.** Where a SHA-256 of an edited file is recorded in another file, it was replaced by the hash

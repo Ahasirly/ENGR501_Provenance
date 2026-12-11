@@ -110,37 +110,6 @@ python3 -m venv .venv
 **Configuration used for the reported results:** UBC ARC Sockeye, one CPU node per run (8 cores, Intel Xeon
 Gold 6130), Python 3.9.25, PyTorch 2.5.1+cpu. The equivalent Slurm scripts are in [`cluster/`](cluster/README.md).
 
-## Verified reproducibility
-
-| Check | Result |
-|---|---|
-| Data export re-run from the database | 675/675 files bit-identical |
-| All ten trained models re-evaluated | identical node scores, thresholds and metrics |
-| Both seed-42 models retrained from scratch | bit-identical checkpoints, loss histories and scores |
-| Notebook in a fresh clone and a new environment | every reported number reproduced (980/980); 43/43 tests pass |
-
-Records: [`results/verification/`](results/verification/); method: [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md).
-
-## Repository structure
-
-```
-notebooks/reproduce.ipynb   end-to-end reproduction pipeline
-src/engr501/                project package
-  data.py, features.py, models.py      data loading, node features, MLP and GraphSAGE
-  experiment.py, metrics.py            training, threshold, evaluation
-  export.py, validate.py               database export and validation
-  archive.py, results.py               run archive, tables, figures and report numbers
-  verify.py, compare.py, pipeline.py   reproduction checks and notebook steps
-  synthetic.py, envcheck.py            synthetic demo data, environment check
-configs/        experiment and export configurations
-models/         ten trained checkpoints (two models × five seeds)
-results/        per-run records, final tables and figures, diagnostics, verification records,
-                and the development runs (smoke test, pilot, first seed)
-cluster/        Slurm scripts for the same steps on an HPC cluster
-tests/          unit and integration tests
-docs/           experiment design, results, reproducibility, report provenance, project log
-```
-
 ## Limitations
 
 - One dataset (THEIA_E3) with two attacks and 118 attack nodes. Five seeds show the size of the seed variance,

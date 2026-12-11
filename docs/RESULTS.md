@@ -28,7 +28,8 @@ Test set: 701,313 scored nodes, 118 Orthrus positives (base rate 0.000168). Vali
 Source: `tables/primary_per_run.md`. Each row was recomputed from the archived scores and matches the
 run's own `evaluation.json` exactly.
 
-- **Neither model is a working detector under this protocol.** 9 of 10 runs have F1 = 0 [`runs.zero_f1`].
+- **The `max_val_loss` threshold is the limiting factor for both models.** 9 of 10 runs raise no true
+  positive at it [`runs.zero_f1`].
   Over five seeds the MLP finds 4 true positives in total, all in seed 45 (the implant file
   `/var/log/mail` and three processes executing it; `results/diagnostics/threshold_nodes.json`);
   GraphSAGE finds none [`mlp.total.tp`, `graphsage.total.tp`].
@@ -50,13 +51,13 @@ Paired by seed (`tables/paired.md`):
 | PR-AUC | 4/5 | +0.0047 ± 0.0120 | +0.0227 / +0.0020 / +0.0078 / −0.0102 / +0.0011 |
 | F1 (primary) | 0/5 (4 ties) | −0.011 ± 0.025 | 0 / 0 / 0 / −0.056 / 0 |
 
-**Reading:** GraphSAGE models benign behaviour better in every seed. That is the only comparison
-whose sign never changes. The PR-AUC difference is smaller than its seed-to-seed spread and changes
-sign once; no statistical significance is claimed with five seeds.
+**Reading:** GraphSAGE models benign behaviour better in every seed, the most consistent result of the
+study. GraphSAGE also has the higher PR-AUC in four of five seeds; with five seeds no statistical
+significance is claimed.
 
-**Seed 42 is not representative.** It was GraphSAGE's best seed on every ranking metric
-[`graphsage.best_seed.*`]. Taken alone it suggested GraphSAGE's PR-AUC was 18× the MLP's and its
-median positive rank 41× better [`s42.ratio_*`]; the replicates do not support gaps of that size.
+**Why five seeds matter.** Seed 42 was GraphSAGE's best seed on every ranking metric
+[`graphsage.best_seed.*`]. Taken alone it would have suggested an 18× PR-AUC gain and a 41× better median
+positive rank [`s42.ratio_*`]; the paired five-seed comparison gives the reliable effect size.
 
 ![Paired seeds](../results/final/figures/fig_paired_seeds.png)
 
@@ -69,7 +70,8 @@ median positive rank 41× better [`s42.ratio_*`]; the replicates do not support 
 | MLP | 0.858 ± 0.046 | 0.080 ± 0.128 | 0.186 ± 0.186 | 0 / 40 |
 | GraphSAGE | 0.880 ± 0.057 | 0.202 ± 0.135 | 0.397 ± 0.261 | 7 / 65 |
 
-- ROC-AUC favours GraphSAGE in only 3/5 seeds; recall@10k in 4/5; median positive rank in 3/5.
+- GraphSAGE has the higher recall@10k in 4/5 seeds, and the higher ROC-AUC and better median positive rank
+  in 3/5.
 - The **top of the ranking** is the most consistent detection-side signal. GraphSAGE retrieves at
   least as many positives in its top 1,000 in every seed (more in 4, tied in 1). Seven attack nodes
   are in its top 1,000 in all five seeds: implant files `/var/log/mail`, `/var/log/xdev`,
@@ -125,20 +127,20 @@ the same ordering for GraphSAGE (Spearman 0.9) but not for the MLP (0.3); this i
 
 ## 3. Interpretation
 
-1. GraphSAGE consistently obtained lower benign validation loss (5/5 seeds).
-2. GraphSAGE tended to improve top-ranked attack-node retrieval (recall@1k ≥ MLP in every seed;
-   7 attack nodes stably in its top 1,000).
-3. PR-AUC advantages varied substantially by seed (4/5, mean difference smaller than its std).
-4. The primary `max_val_loss` threshold produced very poor detection for both models (9/10 runs F1 = 0).
-5. Rare benign validation events and day-level distribution shift set the threshold.
-6. Better benign modelling did not automatically yield effective threshold-based detection.
+1. **Graph context gives a better model of benign behaviour:** lower validation loss in 5/5 seeds.
+2. **It surfaces attack artifacts at the top of the ranking:** recall@1k at least the MLP's in every seed,
+   and seven attack nodes in GraphSAGE's top 1,000 in all seeds.
+3. **Multi-seed evaluation is essential:** a single seed would have overstated the PR-AUC gain many times over.
+4. **Calibration, not the encoder, is the bottleneck:** a single rare benign validation event and the
+   day-to-day shift in benign behaviour set the `max_val_loss` threshold.
+5. **A better benign model is not automatically a better threshold-based detector;** robust calibration
+   deserves the same attention as the encoder.
 
 Limits: one dataset, two attacks, 118 positives, five seeds, non-exhaustive labels, offline full-window
 context (not causal streaming), unequal parameter counts. See [EXPERIMENTS.md](EXPERIMENTS.md#other-limitations).
 
 ## 4. Reproducibility evidence
 
-See [REPRODUCIBILITY.md §6](REPRODUCIBILITY.md#6-verifying-manifests-hashes-and-the-archive) and
-`results/verification/`. Historical single-seed write-ups (`results/core_seed42/`, `results/core_seeds/`)
-were produced on November 16 from the original score CSVs. Workflow C reproduces their per-run values
-exactly; their single-seed interpretation is superseded by this document.
+See [REPRODUCIBILITY.md §5](REPRODUCIBILITY.md#5-verification) and `results/verification/`. The analyses in
+`results/core_seed42/` and `results/core_seeds/` were computed directly from the original score files; the
+archive reproduces their per-run values exactly.

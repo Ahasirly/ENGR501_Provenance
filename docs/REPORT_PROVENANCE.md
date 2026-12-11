@@ -1,7 +1,6 @@
 # Provenance of every reported number
 
-The report (`report/main.tex`) and the slides (`presentation/slides.tex`; both not yet published in this
-repository) contain **no typed result
+The report and the slides (submitted separately) contain **no typed result
 numbers**. Each result is a macro `\res{key}` defined in `results/final/numbers.tex`, which
 `engr501.results.generate` (notebook Part A) generates together with `results/final/numbers.json` (the same keys, raw
 values). An unknown key stops the LaTeX build. The chain for any number is:

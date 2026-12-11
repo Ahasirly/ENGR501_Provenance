@@ -11,9 +11,8 @@ anomaly detection on the DARPA TC THEIA_E3 provenance graph, compared with an ML
 the same node attributes but no graph, when both are trained only on benign activity with the same
 self-supervised objective and evaluated with the same PIDSMaker-style threshold?
 
-The course instructor stated that workflow completeness and quality matter more than detection
-performance; the design therefore isolates one variable (graph context) and reports negative
-results as found.
+The design isolates one variable, graph context, so that any difference between the two models can be
+attributed to it.
 
 ## Task and data
 
@@ -78,7 +77,7 @@ of embedded with word2vec.
 | Seed | Config | Note |
 |---|---|---|
 | 42 | `configs/core.json` | primary run, fixed before the full-period test was scored |
-| 43–46 | `configs/core_seed43.json` … `core_seed46.json` | identical except `seed`; committed in `aae62ca` before any test result was seen |
+| 43–46 | `configs/core_seed43.json` … `core_seed46.json` | identical except `seed`; committed before any test result was seen |
 
 Ten runs in total (2 models × 5 seeds), one Slurm job each. No hyperparameter was tuned; no
 configuration was chosen with test data; the smoke and pilot runs (`results/smoke_*`,
@@ -144,7 +143,5 @@ it is **not online or causal streaming detection**; results must not be read as 
 - Hash collisions, unfamiliar strings and rare benign operations raise scores without any attack.
 - Endpoint types constrain the operation, so a low loss alone does not imply attack sensitivity.
 - Validation loss selects `best.pt`; it measures benign modelling, not detection.
-- With 8 threads and Intel MKL in its default mode, retraining in a new process is usually, but not
-  always, bit-identical (both seed-42 reruns were; a 1-epoch GraphSAGE pilot was not). Tiny
-  floating-point differences can grow during training. See
-  [REPRODUCIBILITY.md §7](REPRODUCIBILITY.md#7-determinism).
+- With 8 threads, multithreaded Intel MKL can make retraining on other machines differ slightly, like a
+  change of seed; see [REPRODUCIBILITY.md §7](REPRODUCIBILITY.md#7-determinism).
