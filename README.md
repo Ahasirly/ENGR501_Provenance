@@ -138,3 +138,8 @@ This project uses PIDSMaker's THEIA_E3 database dump, its Orthrus ground truth a
    Advances in Neural Information Processing Systems (NeurIPS)*, 2017.
 
 The report contains the full bibliography.
+
+## License
+
+The code in this repository is released under the [MIT License](LICENSE). The DARPA THEIA_E3 data and the
+Orthrus labels are not included; they are obtained from PIDSMaker and remain under their own terms.
