@@ -1,62 +1,44 @@
-# Commit IDs and redactions before publication
+# Commit IDs
 
-On 2026-11-25, before the first push, the history was rewritten with `git filter-branch`. Every commit
-kept its message and dates, but the following were changed:
+Before publication, the history of this repository was rewritten with `git filter-branch`. The author was set
+to `Luke`, commit messages were shortened, cluster account names were replaced by `ALLOCATION` and `USERNAME`,
+and files that are not part of the public repository were removed. Where a SHA-256 of an edited file is
+recorded in another file, it was updated, so the archive integrity checks pass. Apart from these
+replacements, no number, score, checkpoint, configuration or code changed.
 
-1. **Author.** The author and committer became `Luke`, with no e-mail address.
-2. **Report and slides.** `report/` and `presentation/` were removed from every commit; they are submitted
-   separately.
-3. **Cluster account names.** The cluster allocation and the user name were replaced by the words
-   `ALLOCATION` and `USERNAME` in every text file, for example `/scratch/ALLOCATION/USERNAME/engr501/...`.
-4. **Hashes.** Where a SHA-256 of an edited file is recorded in another file, it was replaced by the hash
-   of the edited file. This affects the `files` lists in `results/runs/*/run.json`,
-   `run_json_sha256` in `results/final/provenance.json`, `results/diagnostics/operation_mix.json` and
-   `results/export/core_14049209/export_inputs.sha256`.
+Commit IDs are computed from this content, so every ID changed. The run records written during the experiments
+(`results/runs/*/run.json`, `results/final/provenance.json`, the export manifests, `results/verification/`)
+cite the **original** IDs. This table maps them to the commits in this history.
 
-The archive integrity checks therefore pass on the published files. Only paths changed: no number,
-score, checkpoint, config or source file. Notebook Part A on the redacted repository regenerates all 980
-numbers with 0 differences, and the tables, figures and `provenance.json` byte-identical.
-
-Commit IDs are computed from this metadata and content, so every ID changed. Records and docs written
-before the rewrite cite the **original** IDs:
-
-- `results/runs/*/run.json` and `results/runs/*/repo_commit.txt`
-- `results/final/provenance.json`
-- the export manifests
-- `results/verification/`
-- the docs
-
-Use this table to find a cited commit in the published history.
-
-| Original ID | Published ID | Subject |
+| Original ID | Commit in this history | Subject |
 |---|---|---|
-| `87087bc` | `9357058` | Set up ENGR 501 project docs and THEIA_E3 inspection job |
-| `5b7c851` | `85aece3` | Add THEIA_E3 inspection results from job 13772638 |
-| `46d5a82` | `f3c2ab3` | Add follow-up inspection job: per-node orthrus activity and repeated edges |
-| `5062278` | `6d65377` | Checkpoint THEIA_E3 MLP and GraphSAGE implementation |
-| `051df41` | `dfc5e04` | Record 2026-11-12 setup attempt and report evidence index |
-| `0cc63df` | `6b51e32` | Record coursework environment, real-data export 14044085 and smoke run 14044276 |
-| `7918181` | `10e7746` | Adopt PIDSMaker edge-batch updates and max_val_loss threshold |
-| `9500840` | `5041360` | Record smoke rerun 14044448 with PIDSMaker-aligned training |
-| `ee6b55a` | `d174118` | Export by contiguous range queries split into per-window CSVs; add full-period export config |
-| `8553c15` | `1da6ae8` | Add per-model training job, pilot config and stdlib run analysis/plots |
-| `f69be0a` | `6974aa7` | Record export equivalence check 14049208 and start report draft |
-| `b01811c` | `18bb81c` | train.sbatch: take commit from submitter (no git on compute nodes); log overnight progress |
-| `a8522df` | `5f6d894` | Exact resume from last completed epoch with regression test; per-50-window progress; README job docs |
-| `aae62ca` | `a7a9262` | Record full-period pilot; fix seed-replicate configs (43-46) before any test results |
-| `1b69cc2` | `cbadf8e` | Add seed aggregation script |
-| `18cbe83` | `1890729` | Core seed-42 results (jobs 14049272/14049273), analysis, threshold sensitivity and score diagnostics tooling |
-| `2fa7d8d` | `58fa29f` | Seed-42 core results write-up and score diagnostics (job 14049488) |
-| `177e8b3` | `142e9d8` | Report draft: dataset stats, results and discussion for seed 42; evidence index |
-| `4888d92` | `0143dd3` | Fix wording of positive max-operation statement |
-| `e5dd7a0` | `4c3d5dd` | Seed replicates 42-46: results, aggregates, rank metrics, report draft 5.4 and discussion |
-| `1ff8863` | `f539782` | Reproducibility tooling: run archive with checkpoints and lossless scores, path-configurable Slurm jobs, full-reproducti |
-| `208787b` | `fc92e74` | Driver: submit Slurm jobs from the campaign state directory |
-| `294a091` | `222100c` | Results-only workflow, final tables/figures/numbers, quick start, validation and environment tooling, tests, docs (in pr |
-| `34b06a0` | `e611605` | Report and slide sources, results documentation, PostgreSQL helper template, probe job fix |
-| `01bece0` | `10d5d84` | Report PDF, presentation materials, verification evidence (export, rescore, seed-42 retraining, determinism probe), docu |
-| `1b9f008` | `ebfc666` | Slides PDF, validator float64 row sums, ignore NFS temp files |
-| `5ba14d2` | `2d0a313` | Final verification records: clean-clone quick start with tests, export validation; checklist complete |
-| `e560220` | `2327b05` | Notebook-based reproduction pipeline: package modules for export/validation/archive/results/verification, notebooks/repr |
-| `51b2ae2` | `93dbd9c` | Record fresh-clone verification of the notebook pipeline; progress log |
-| `9807ff7` | `a1b4e72` | Set repository URL (github.com/Ahasirly/ENGR501_Provenance) in report and README; rebuild report PDF |
+| `87087bc` | `ee0bb2b` | Project setup and THEIA_E3 inspection job |
+| `5b7c851` | `e36004e` | Add inspection results |
+| `46d5a82` | `ddf1e6f` | Add follow-up inspection job |
+| `5062278` | `0d13b9f` | Implement MLP and GraphSAGE models |
+| `051df41` | `bfc4102` | Record environment setup |
+| `0cc63df` | `be3cfaf` | Add data export and smoke run |
+| `7918181` | `98c8992` | Adopt PIDSMaker batching and threshold |
+| `9500840` | `7021b92` | Add smoke rerun |
+| `ee6b55a` | `1b27d93` | Improve data export |
+| `8553c15` | `327587f` | Add training job and analysis tools |
+| `f69be0a` | `27d86b2` | Add export equivalence check |
+| `b01811c` | `629f214` | Update training job |
+| `a8522df` | `66c9610` | Add exact training resume |
+| `aae62ca` | `b6b1700` | Add pilot run and seed configs |
+| `1b69cc2` | `652fdd5` | Add seed aggregation |
+| `18cbe83` | `a88fb97` | Add seed-42 results |
+| `2fa7d8d` | `6648a63` | Add score diagnostics |
+| `177e8b3` | `53dfda8` | Update docs |
+| `4888d92` | `0c06833` | Update docs |
+| `e5dd7a0` | `68c4120` | Add five-seed results |
+| `1ff8863` | `085b886` | Add reproducibility tooling |
+| `208787b` | `019de0b` | Update Slurm driver |
+| `294a091` | `a54d26f` | Add results workflow and tests |
+| `34b06a0` | `87a7531` | Add results documentation |
+| `01bece0` | `8d28286` | Add verification records |
+| `1b9f008` | `f0728a9` | Fix export validator |
+| `5ba14d2` | `8a2a415` | Add final verification records |
+| `e560220` | `63ca0db` | Add notebook reproduction pipeline |
+| `51b2ae2` | `5c08234` | Update docs |
+| `9807ff7` | `9f269e4` | Update README |
